@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelly Bank Admin</title><script src="https://cdn.tailwindcss.com"></script>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input{outline:none}button{cursor:pointer}</style>
+</head>
+<body class="bg-[#f2f3f5] text-black min-h-screen">
+
+<div id="loginScreen" class="w-full max-w-[420px] mx-auto pt-14 px-4">
+<div class="flex flex-col items-center mb-6">
+<div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">👑</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY ADMIN</div></div></div>
+<h1 class="text-3xl font-extrabold">Admin Login</h1>
+<p class="text-sm text-gray-500 mt-1">Only Kelly Bank CEO fit enter</p></div>
+<div class="space-y-4">
+<input id="phone" type="tel" placeholder="Admin Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="password" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login as Admin</button>
+<a href="index.html" class="block text-center text-sm font-bold text-[#B8860B]">‹ Back to Kelly Bank</a></div>
+<p id="msg" class="text-center text-sm mt-4 font-bold"></p></div>
+
+<div id="adminScreen" class="hidden w-full max-w-[1100px] mx-auto px-3 md:px-6 pb-16">
+<div class="flex justify-between items-center py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">👑</div>
+<div><h1 class="text-xl md:text-2xl font-extrabold">Kelly Bank Admin</h1>
+<p class="text-sm text-gray-500">Welcome, <b id="adminName">CEO</b></p></div></div>
+<div class="flex gap-2">
+<button onclick="loadUsers()" class="px-4 py-2 rounded-full bg-[#FFD700] font-extrabold text-sm">↻ Refresh</button>
+<button onclick="logout()" class="px-4 py-2 rounded-full bg-white text-red-500 font-extrabold text-sm">Logout</button></div></div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-black text-white rounded-3xl p-5"><p class="text-sm text-gray-300">👥 Total Users</p><h2 id="statUsers" class="text-2xl md:text-3xl font-extrabold text-[#FFD700] mt-1">0</h2></div>
+<div class="bg-white rounded-3xl p-5"><p class="text-sm text-gray-500">💰 Total Balance</p><h2 id="statBalance" class="text-xl md:text-2xl font-extrabold mt-1">₦0.00</h2></div>
+<div class="bg-white rounded-3xl p-5"><p class="text-sm text-gray-500">🪙 Total Savings</p><h2 id="statSavings" class="text-xl md:text-2xl font-extrabold mt-1">₦0.00</h2></div>
+<div class="bg-white rounded-3xl p-5"><p class="text-sm text-gray-500">🤲 Total Loans</p><h2 id="statLoans" class="text-xl md:text-2xl font-extrabold mt-1">₦0.00</h2></div></div>
+
+<input id="search" oninput="renderUsers(this.value)" placeholder="🔍 Search user by name, phone or account number" class="w-full px-5 py-4 rounded-full bg-white mt-4">
+<p id="userCount" class="text-sm text-gray-500 font-semibold py-3"></p>
+<div id="userList" class="grid md:grid-cols-2 gap-3"></div>
+
+<div id="userDetail" class="hidden bg-white rounded-3xl mt-5 p-5">
+<div class="flex justify-between items-center">
+<h2 class="font-extrabold text-lg">👤 User Details</h2>
+<button onclick="closeDetail()" class="px-4 py-2 rounded-full bg-[#f2f3f5] font-extrabold text-sm">Close ✕</button></div>
+<div id="detailBody"></div>
+<h3 class="font-extrabold mt-6">🧾 Transactions</h3>
+<div id="detailTx"></div></div>
+<p id="adminMsg" class="text-center text-sm mt-4 font-bold"></p>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,collection,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const ADMIN_ACCOUNT="3090933487";
+let users=[];
+const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
+const row=(a,b)=>`<div class="flex justify-between gap-4 bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${a}</span><b class="text-right break-all">${b}</b></div>`;
+window.logout=async()=>{try{await signOut(auth);}catch(e){}location.reload();};
+window.closeDetail=()=>$("userDetail").classList.add("hidden");
+window.loadUsers=async()=>{
+$("adminMsg").innerText="⏳ Loading users...";
+const snap=await getDocs(collection(db,"users"));
+users=snap.docs.map(d=>({id:d.id,...d.data()}));
+$("statUsers").innerText=users.length;
+$("statBalance").innerText=money(users.reduce((s,u)=>s+Number(u.balance||0),0));
+$("statSavings").innerText=money(users.reduce((s,u)=>s+Number(u.savings||0),0));
+$("statLoans").innerText=money(users.reduce((s,u)=>s+Number(u.loan||0),0));
+renderUsers($("search").value);
+$("adminMsg").innerText="✅ Users loaded";};
+window.renderUsers=(f="")=>{
+const list=users.filter(u=>(u.fullName+" "+u.phone+" "+u.accountNumber).toLowerCase().includes(f.toLowerCase()));
+$("userCount").innerText=list.length+" user(s) found. Click a user to see details and transactions.";
+$("userList").innerHTML=list.length?list.map(u=>`
+<button onclick="viewUser('${u.id}')" class="flex items-center gap-3 bg-white hover:bg-[#fff8d6] p-4 rounded-3xl text-left">
+<div class="w-12 h-12 shrink-0 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold overflow-hidden">${u.profilePic?`<img src="${u.profilePic}" class="w-full h-full object-cover">`:String(u.fullName||"K").charAt(0).toUpperCase()}</div>
+<div class="flex-1 min-w-0"><b class="block truncate">${u.fullName}</b>
+<p class="text-xs text-gray-500">${u.accountNumber} • ${u.phone} • Tier ${u.tier||1}</p></div>
+<div class="text-right shrink-0"><b>${money(u.balance)}</b><p class="text-xs text-gray-400">View ›</p></div>
+</button>`).join(''):"<p class='text-center py-10 text-gray-500'>No user found</p>";};
+window.viewUser=async id=>{
+const u=users.find(x=>x.id===id);if(!u)return;
+$("userDetail").classList.remove("hidden");
+$("detailBody").innerHTML=`
+${row("Full Name",u.fullName)}
+${row("Phone",u.phone)}
+${row("Account Number",u.accountNumber)}
+${row("Tier","Tier "+(u.tier||1))}
+${row("Main Balance",money(u.balance))}
+${row("Savings",money(u.savings))}
+${row("KWealth",money(u.wealth))}
+${row("Loan Debt",money(u.loan))}
+${row("Points",u.points||0)}
+${row("BVN",u.bvn?"✅ Verified":"❌ Not verified")}
+${row("NIN",u.nin?"✅ Verified":"❌ Not verified")}
+${row("Electricity Bill",u.electricityVerified?"✅ Verified":"❌ Not verified")}
+${row("Transfer PIN",u.transferPin?"✅ Set":"❌ Not set")}
+${row("Card Status",u.cardFrozen?"❄️ Frozen":"✅ Active")}`;
+$("detailTx").innerHTML="<p class='text-center py-6'>⏳ Loading transactions...</p>";
+$("userDetail").scrollIntoView({behavior:"smooth"});
+const snap=await getDocs(query(collection(db,"users",id,"transactions"),orderBy("createdAt","desc")));
+const tx=snap.docs.map(d=>d.data());
+$("detailTx").innerHTML=tx.length?tx.map(t=>{const credit=t.type==="credit";return`
+<div class="flex justify-between items-center gap-3 bg-[#f8f8f8] p-4 rounded-2xl mt-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 shrink-0 rounded-full ${credit?"bg-green-100 text-green-600":"bg-red-100 text-red-500"} flex items-center justify-center font-extrabold">${credit?"↓":"↑"}</div>
+<div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div></div>
+<b class="${credit?"text-green-600":"text-red-500"}">${credit?"+":"-"}${money(t.amount)}</b></div>`}).join('')
+:"<p class='text-center py-6 text-gray-500'>No transactions yet</p>";};
+$("loginBtn").onclick=async()=>{
+const phone=$("phone").value.trim(),password=$("password").value;
+if(!phone||!password)return $("msg").innerText="⚠️ Enter phone and password";
+$("loginBtn").innerText="Logging in...";
+try{
+const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
+const cred=await signInWithEmailAndPassword(auth,email,password);
+const snap=await getDoc(doc(db,"users",cred.user.uid));
+const me=snap.data();
+if(!me||String(me.accountNumber)!==ADMIN_ACCOUNT){
+await signOut(auth);
+$("msg").innerText="❌ Access denied. This account is not admin.";
+$("loginBtn").innerText="Login as Admin";return;}
+$("adminName").innerText=me.fullName;
+$("loginScreen").classList.add("hidden");
+$("adminScreen").classList.remove("hidden");
+loadUsers();
+}catch(e){$("msg").innerText="❌ Wrong phone or password";$("loginBtn").innerText="Login as Admin";}};
+</script></body></html>
