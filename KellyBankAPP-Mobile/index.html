@@ -232,7 +232,7 @@ await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});await
 
 function renderReceiptPage(r){
 lastReceiptData=r;
-lastReceipt=`KELLY BANK RECEIPT\n${r.title}\nAmount: ${r.sign}${money(r.amount)}\nType: ${r.typeLabel}\nDescription: ${r.desc}\nAccount: ${data.fullName} (${data.accountNumber})\nReference: ${r.ref}\nDate: ${r.date}\nStatus: Successful\nBalance: ${money(data.balance)}`;
+lastReceipt=`KELLY BANK RECEIPT\n${r.title}\nAmount: ${r.sign}${money(r.amount)}\nType: ${r.typeLabel}\nDescription: ${r.desc}\nAccount: ${data.fullName} (${data.accountNumber})\nReference: ${r.ref}\nDate: ${r.date}\nStatus: Successful`;
 showPage("Receipt",`
 <div class="max-w-[520px] mx-auto">
 <div class="text-center py-6">
@@ -248,8 +248,7 @@ ${row("Account Name",data.fullName)}
 ${row("Account Number",data.accountNumber)}
 ${row("Reference",r.ref)}
 ${row("Date",r.date)}
-${row("Status","✅ Successful")}
-${row("Current Balance",money(data.balance))}</div>
+${row("Status","✅ Successful")}</div>
 ${btn("⬇️ Download Receipt","downloadReceipt()")}
 <button onclick="shareReceipt()" class="w-full mt-3 py-4 rounded-full bg-[#FFD700] font-extrabold">↗️ Share Receipt</button>
 <button onclick="openPage('transactions')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Back to Transactions</button>
@@ -271,9 +270,9 @@ sign:credit?"+":"-",
 ref:"KB"+String(t.createdAt||Date.now()).slice(-10),
 date:new Date(t.createdAt).toLocaleString()});};
 function receiptCanvas(){
-const r=lastReceiptData,c=document.createElement("canvas");c.width=900;c.height=1250;
+const r=lastReceiptData,c=document.createElement("canvas");c.width=900;c.height=1160;
 const x=c.getContext("2d");
-x.fillStyle="#ffffff";x.fillRect(0,0,900,1250);
+x.fillStyle="#ffffff";x.fillRect(0,0,900,1160);
 x.fillStyle="#000000";x.fillRect(0,0,900,190);
 x.fillStyle="#FFD700";x.font="bold 52px Arial";x.textAlign="center";
 x.fillText("KELLY BANK",450,85);
@@ -286,8 +285,7 @@ x.fillStyle=r.type==="credit"?"#16a34a":"#B8860B";x.font="bold 56px Arial";
 x.fillText(r.sign+money(r.amount).replace("₦","NGN "),450,510);
 const lines=[["Type",r.typeLabel],["Description",r.desc],
 ["Account Name",data.fullName],["Account Number",data.accountNumber],
-["Reference",r.ref],["Date",r.date],["Status","Successful"],
-["Current Balance",money(data.balance).replace("₦","NGN ")]];
+["Reference",r.ref],["Date",r.date],["Status","Successful"]];
 let y=610;x.textAlign="left";
 lines.forEach(([a,b])=>{
 x.fillStyle="#f2f3f5";x.fillRect(70,y-42,760,72);
@@ -296,7 +294,7 @@ x.fillStyle="#000000";x.font="bold 26px Arial";x.textAlign="right";
 let v=String(b);if(v.length>34)v=v.slice(0,34)+"...";
 x.fillText(v,805,y);x.textAlign="left";y+=88;});
 x.fillStyle="#888888";x.font="24px Arial";x.textAlign="center";
-x.fillText("Thank you for banking with Kelly Bank",450,1210);
+x.fillText("Thank you for banking with Kelly Bank",450,1120);
 return c;}
 window.downloadReceipt=()=>{
 const a=document.createElement("a");
