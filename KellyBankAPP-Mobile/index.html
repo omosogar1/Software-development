@@ -2,7 +2,13 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelly Bank</title><script src="https://cdn.tailwindcss.com"></script>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,select{outline:none}button{cursor:pointer}</style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,select{outline:none}button{cursor:pointer}
+.card-wrap{perspective:1200px;cursor:pointer}
+.card-inner{position:relative;width:100%;aspect-ratio:1.58;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.2,.2,1)}
+.card-inner.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;overflow:hidden}
+.card-back{transform:rotateY(180deg)}
+</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
@@ -193,6 +199,7 @@ const answers={"Successful but not credited":"Please share the amount, date and 
 "Account Theft":"Freeze your card in Bank Card/Account, change your PIN in Settings, then tell us immediately so we can secure your account."};
 $("chatBox").innerHTML+=`<div class="bg-black text-white p-3 rounded-2xl mt-3 ml-10">${topic}</div><div class="bg-[#f2f3f5] p-3 rounded-2xl mt-3 mr-10">🤖 ${answers[topic]||"I understand. Please give me more details and our support team will help you."}</div>`;
 await addDoc(collection(db,"users",uid,"support"),{topic,createdAt:Date.now()});};
+window.flipCard=()=>document.getElementById('kellyCard').classList.toggle('flipped');
 window.openPage=async page=>{
 if(page==="limits")showPage("Account Limits",`
 <div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Account Tier</p><h2 class="text-2xl font-extrabold">Tier 3</h2></div>
@@ -246,7 +253,8 @@ if(page==="loan")showPage("My Loan",`<div class="bg-[#fff8d6] p-5 rounded-3xl"><
 if(page==="rewards")showPage("Rewards",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="text-2xl font-extrabold mt-3">${data.points||0} Points</h2><p class="text-gray-500">Check in daily to earn 10 points</p></div>${btn("Daily Check In +10","checkIn()")}<button onclick="playGame()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🎮 Play4aChild - Win Points</button>`);
 if(page==="wealth")showPage("KWealth",`<div class="bg-black text-white p-5 rounded-3xl"><p>Investment Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.wealth||0)}</h2><p class="text-sm">Returns up to 25% p.a.</p></div>${inp("amount","Invest Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Invest Now","invest()")}`);
 if(page==="cards")showPage("Bank Card/Account",`
-<div class="relative overflow-hidden bg-black text-white p-6 rounded-[28px] shadow-2xl aspect-[1.58]">
+<div class="card-wrap" onclick="flipCard()"><div id="kellyCard" class="card-inner shadow-2xl">
+<div class="card-face bg-black text-white p-6">
 <div class="absolute -right-10 -top-16 w-56 h-56 rotate-45 border border-[#FFD700]/60"></div>
 <div class="absolute -right-20 top-10 w-56 h-56 rotate-12 border border-[#FFD700]/40"></div>
 <div class="absolute -left-16 -bottom-24 w-56 h-56 rotate-45 border border-[#FFD700]/50"></div>
@@ -260,6 +268,21 @@ if(page==="cards")showPage("Bank Card/Account",`
 <div><p class="text-[9px] text-gray-400">CARDHOLDER NAME</p><p class="tracking-widest">${data.fullName.toUpperCase()}</p></div>
 <div><p class="text-[9px] text-gray-400">EXPIRES</p><p>12/31</p></div>
 <div class="text-right"><p class="text-[#FFD700] font-bold">DEBIT</p><p class="text-[10px] tracking-widest">PREMIUM</p></div></div></div>
+<div class="card-face card-back bg-black text-white">
+<div class="h-12 bg-[#1a1a1a] mt-5 border-y border-[#FFD700]/40"></div>
+<div class="p-6 pt-4">
+<div class="flex items-center gap-3">
+<div class="flex-1 bg-white text-black rounded px-3 py-2 italic font-bold truncate">${data.fullName}</div>
+<div class="bg-white text-black rounded px-3 py-2 text-center"><p class="text-[8px] leading-none">CVV</p><b>${String(data.accountNumber).slice(-3)}</b></div></div>
+<p class="text-[10px] text-gray-400 mt-1">Authorized Signature • Not valid unless signed</p>
+<div class="flex justify-between items-end mt-5">
+<div class="text-[11px] leading-relaxed"><p class="text-[#FFD700] font-bold tracking-widest">KELLY BANK</p>
+<p>Customer Care: 0700-KELLY-BANK</p><p>USSD: *53559# • kellybank.ng</p>
+<p class="text-gray-400">If found, please return to any Kelly Bank branch.</p></div>
+<div class="w-14 h-14 shrink-0 rounded-full bg-gradient-to-br from-[#ffe680] via-[#FFD700] to-[#B8860B] flex items-center justify-center text-black font-extrabold text-2xl border-2 border-white/40">K</div>
+</div></div></div>
+</div></div>
+<p class="text-center text-sm text-gray-500 mt-3 font-semibold">👆 Tap card to rotate / see back</p>
 ${row("Account Number",data.accountNumber)}${row("Account Name",data.fullName)}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
 ${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
 <button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Account Number</button>
