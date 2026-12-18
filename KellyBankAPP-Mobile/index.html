@@ -5,69 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelly Bank</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}.no-scrollbar::-webkit-scrollbar{display:none}</style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
-<!-- AUTH SCREEN -->
+<!-- AUTH -->
 <div id="authScreen" class="max-w-[400px] mx-auto pt-10 px-4">
   <div class="flex flex-col items-center mb-6">
     <div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">🛡️</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY BANK</div></div></div>
     <h1 id="title" class="text-3xl font-extrabold">Create Account</h1>
   </div>
   <div class="flex bg-white rounded-2xl p-1 mb-6">
-    <button id="tabCreate" class="flex-1 py-3 rounded-xl bg-[#FFD700] text-black font-bold text-sm">Create Account</button>
+    <button id="tabCreate" class="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm">Create Account</button>
     <button id="tabLogin" class="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm">Login</button>
   </div>
   <div id="createForm" class="space-y-4">
-    <input id="fullName" placeholder="Full Name e.g Kelly Osaro" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none focus:border-[#FFD700]">
-    <input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none focus:border-[#FFD700]">
-    <input id="password" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none focus:border-[#FFD700]">
-    <input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none focus:border-[#FFD700]">
+    <input id="fullName" placeholder="Full Name e.g Kelly Osaro" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
+    <input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
+    <input id="password" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
+    <input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
     <button id="createBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Create Account</button>
   </div>
   <div id="loginForm" class="space-y-4 hidden">
-    <input id="loginPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none focus:border-[#FFD700]">
-    <input id="loginPassword" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none focus:border-[#FFD700]">
+    <input id="loginPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
+    <input id="loginPassword" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
     <button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login</button>
   </div>
   <p id="msg" class="text-center text-sm mt-4"></p>
 </div>
 
-<!-- DASHBOARD / WELCOME -->
+<!-- DASHBOARD -->
 <div id="dashboard" class="max-w-[430px] mx-auto hidden pb-24 px-3">
   <div class="flex justify-between items-center py-4 px-1">
-    <div class="flex items-center gap-2">
-      <div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div>
-      <h2 class="font-bold">Hi, <span id="dashName">Kelly</span></h2>
-    </div>
-    <div class="flex items-center gap-5 text-xl">
-      <button onclick="soon()">🎧</button>
-      <button onclick="soon()">▦</button>
-      <button onclick="soon()" class="relative">🔔<span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] px-1 rounded-full">99</span></button>
-    </div>
+    <div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><h2 class="font-bold">Hi, <span id="dashName">Kelly</span></h2></div>
+    <div class="flex gap-5 text-xl"><button onclick="soon()">🎧</button><button onclick="soon()">▦</button><button onclick="soon()" class="relative">🔔<span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] px-1 rounded-full">99</span></button></div>
   </div>
 
-  <div class="rounded-3xl p-5 bg-gradient-to-br from-[#FFD700] to-[#B8860B] text-black shadow">
-    <div class="flex justify-between items-center">
-      <p class="font-semibold">🛡️ Available <button id="eyeBtn">👁️</button></p>
-      <button id="copyBtn" class="border border-black/30 px-4 py-2 rounded-full font-bold">+ Add Money</button>
-    </div>
+  <div class="rounded-3xl p-5 bg-gradient-to-br from-[#FFD700] to-[#B8860B] shadow">
+    <div class="flex justify-between"><p class="font-semibold">🛡️ Available <button id="eyeBtn">👁️</button></p><button id="copyBtn" class="border border-black/30 px-4 py-2 rounded-full font-bold">+ Add Money</button></div>
     <h1 id="dashBalance" class="text-3xl font-extrabold my-3">₦0.00</h1>
-    <div class="flex justify-between text-sm font-semibold">
-      <p>KELLY BANK • <span id="dashAcct">30--------</span></p>
-      <p>Earned Today ₦0.00</p>
-    </div>
+    <div class="flex justify-between text-sm font-semibold"><p>KELLY BANK • <span id="dashAcct">30--------</span></p><p>Earned Today ₦0.00</p></div>
   </div>
-
-  <button onclick="soon()" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-b-2xl text-sm">
-    <span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span>
-    <b>Transactions ›</b>
-  </button>
-
-  <button onclick="soon()" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm">
-    <span>🏪 Business Service - Today's Sales: <b class="text-[#B8860B]">₦0.00</b></span><span>›</span>
-  </button>
+  <button onclick="soon()" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-b-2xl text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
+  <button onclick="soon()" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm"><span>🏪 Business Service - Today's Sales: <b class="text-[#B8860B]">₦0.00</b></span><span>›</span></button>
 
   <div class="grid grid-cols-4 bg-white rounded-3xl mt-3 py-5 text-center text-sm font-semibold">
     <button onclick="soon()"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">K</div><p class="mt-2">To Kelly</p></button>
@@ -84,73 +64,94 @@
     <button onclick="soon()">🔒<p class="mt-1">Fixed</p></button>
     <button onclick="soon()">💰<p class="mt-1">Loan Center</p></button>
     <button onclick="soon()">👥<p class="mt-1">Invitation</p></button>
-    <button id="settingsBtn">▦<p class="mt-1">More</p></button>
-  </div>
-
-  <div id="pinBox" class="hidden mt-3 p-5 rounded-3xl bg-white border-2 border-[#FFD700]">
-    <h3 id="pinTitle" class="font-extrabold">⚙️ Settings - Set Transfer PIN</h3>
-    <p class="text-sm text-gray-500 my-2">Create 4-digit PIN for transfers</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****" class="w-full text-center text-2xl tracking-[10px] px-5 py-4 rounded-2xl bg-[#f2f3f5] outline-none">
-    <button id="savePinBtn" class="w-full mt-3 py-3 rounded-full bg-black text-[#FFD700] font-extrabold">Save PIN</button>
-    <button id="logoutBtn" class="w-full mt-3 py-3 rounded-full bg-red-50 text-red-500 font-extrabold">Logout</button>
+    <button id="moreBtn">▦<p class="mt-1">More</p></button>
   </div>
 
   <div class="bg-gradient-to-r from-[#fff8d6] to-white rounded-3xl mt-3 p-5">
-    <h3 class="font-extrabold">Big Friday, Bigger Returns!</h3>
-    <div class="border-t border-dashed my-4"></div>
-    <div class="flex justify-between items-center">
-      <div><b>Fixed Savings</b><p class="text-xs text-gray-500">Save & earn up to 25% p.a. returns</p></div>
-      <button onclick="soon()" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button>
-    </div>
+    <h3 class="font-extrabold">Big Friday, Bigger Returns!</h3><div class="border-t border-dashed my-4"></div>
+    <div class="flex justify-between"><div><b>Fixed Savings</b><p class="text-xs text-gray-500">Save & earn up to 25% p.a. returns</p></div><button onclick="soon()" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div>
   </div>
-
-  <div class="flex justify-between items-center bg-white rounded-3xl mt-3 p-5">
+  <div class="flex justify-between bg-white rounded-3xl mt-3 p-5">
     <div><b>Share Kelly Bank with Others</b><p class="text-xs text-gray-500">Help a loved one get their own account in minutes</p></div>
     <button onclick="soon()" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button>
   </div>
-
   <p id="dashMsg" class="text-center text-sm mt-4 font-bold"></p>
 
-  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3">
-    <button class="font-extrabold">🏠<br>Home</button>
-    <button onclick="soon()">🎁<br>Rewards</button>
-    <button onclick="soon()">📈<br>Wealth</button>
-    <button onclick="soon()">💳<br>Cards</button>
-    <button id="meBtn">👤<br>Me</button>
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
+    <button class="font-extrabold">🏠<br>Home</button><button onclick="soon()">🎁<br>Rewards</button><button onclick="soon()">📈<br>Wealth</button><button onclick="soon()">💳<br>Cards</button><button id="meBtn">👤<br>Me</button>
   </div>
+</div>
+
+<!-- ALL SERVICE / MORE -->
+<div id="allService" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-10">
+  <div class="flex justify-between items-center py-5 sticky top-0 bg-white z-10">
+    <button id="backBtn" class="text-2xl font-bold">‹</button>
+    <h2 class="font-extrabold text-lg">All Service</h2>
+    <button onclick="soon2()" class="text-xl">🔍</button>
+  </div>
+  <div id="serviceList"></div>
+
+  <h3 class="font-extrabold mt-8 mb-4">Settings</h3>
+  <div class="grid grid-cols-4 gap-y-6 text-center text-[13px]">
+    <button id="settingsBtn">⚙️<p class="mt-1">Transfer PIN</p></button>
+    <button id="logoutBtn">🚪<p class="mt-1">Logout</p></button>
+  </div>
+  <div id="pinBox" class="hidden mt-5 p-5 rounded-3xl bg-[#f2f3f5] border-2 border-[#FFD700]">
+    <h3 id="pinTitle" class="font-extrabold">🔐 Set Transfer PIN</h3>
+    <p class="text-sm text-gray-500 my-2">Create 4-digit PIN for transfers</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****" class="w-full text-center text-2xl tracking-[10px] px-5 py-4 rounded-2xl bg-white outline-none">
+    <button id="savePinBtn" class="w-full mt-3 py-3 rounded-full bg-black text-[#FFD700] font-extrabold">Save PIN</button>
+  </div>
+  <p id="serviceMsg" class="text-center text-sm mt-4 font-bold"></p>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 let currentUser=null,currentData=null,showBal=true;
 const $=id=>document.getElementById(id),msg=$('msg');
 window.soon=()=>$('dashMsg').innerText="🚧 Coming soon";
+window.soon2=()=>$('serviceMsg').innerText="🚧 Coming soon";
 
-function showCreate(){$('createForm').classList.remove('hidden');$('loginForm').classList.add('hidden');$('tabCreate').className="flex-1 py-3 rounded-xl bg-[#FFD700] text-black font-bold text-sm";$('tabLogin').className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$('title').innerText="Create Account";}
-function showLogin(){$('loginForm').classList.remove('hidden');$('createForm').classList.add('hidden');$('tabLogin').className="flex-1 py-3 rounded-xl bg-[#FFD700] text-black font-bold text-sm";$('tabCreate').className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$('title').innerText="Welcome Back";}
+/* ALL SERVICE DATA */
+const sections=[
+["Recently Used",[["🛍️","Temu"],["🎓","School & Exam"],["💳","Physical Card"],["📈","KWealth"]]],
+["E-commerce",[["🛍️","Temu"],["🛒","AliExpress"],["🎁","Gift Cards"],["🍔","Chowdeck"]]],
+["International Services",[["🌍","Remit"]]],
+["Bills Payment",[["🎓","Tuition Payment"],["💡","Electricity"],["☀️","Solar"],["🧾","Products and Services"],["🏫","School & Exam"],["🌐","Internet Services"],["🏦","Financial Services"],["🧾","Invoice Payments"],["🤲","Aid Grants and Donations"],["🙏","Religious"],["🏛️","Government Payments"],["🏢","Embassies"],["📺","TV(Others)"],["🛒","Shopping"],["💻","Online Shopping"],["🏪","Merchant Payments"],["📱","Blackberry"],["💳","PayChoice"],["🤝","Commerce Retail Trade"],["🎫","Prepaid Card Services"],["✈️","International Airtime"],["🚗","Transport & Toll"],["🏨","Travel & Hotel"]]],
+["Finance",[["📈","KWealth"],["🔒","Fixed"],["🔐","SafeBox"],["🎯","Targets"],["🪙","Spend & Save"]]],
+["Rewards",[["📅","Daily Check In"],["🎮","Play4aChild"],["👥","Invitation"]]],
+["Others",[["💳","Physical Card"],["💳","Virtual Card"]]]
+];
+$('serviceList').innerHTML=sections.map(([title,items])=>`
+  <h3 class="font-extrabold mt-7 mb-4">${title}</h3>
+  <div class="grid grid-cols-4 gap-y-7 text-center text-[13px] leading-tight">
+    ${items.map(([icon,name])=>`<button onclick="soon2()"><div class="text-3xl">${icon}</div><p class="mt-1">${name}</p></button>`).join('')}
+  </div>`).join('');
+
+function openMore(){$('dashboard').classList.add('hidden');$('allService').classList.remove('hidden');window.scrollTo(0,0);}
+$('moreBtn').onclick=openMore; $('meBtn').onclick=openMore;
+$('backBtn').onclick=()=>{$('allService').classList.add('hidden');$('dashboard').classList.remove('hidden');};
+$('settingsBtn').onclick=()=>{$('pinBox').classList.toggle('hidden');$('pinBox').scrollIntoView({behavior:'smooth'});};
+
+function showCreate(){$('createForm').classList.remove('hidden');$('loginForm').classList.add('hidden');$('tabCreate').className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$('tabLogin').className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$('title').innerText="Create Account";}
+function showLogin(){$('loginForm').classList.remove('hidden');$('createForm').classList.add('hidden');$('tabLogin').className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$('tabCreate').className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$('title').innerText="Welcome Back";}
 $('tabCreate').onclick=showCreate;$('tabLogin').onclick=showLogin;
-
 function renderBal(){$('dashBalance').innerText=showBal?"₦"+Number(currentData.balance||0).toLocaleString(undefined,{minimumFractionDigits:2}):"****";}
 $('eyeBtn').onclick=()=>{showBal=!showBal;renderBal();};
 
 async function openDashboard(uid){
-  const snap=await getDoc(doc(db,"users",uid)); if(!snap.exists())return;
+  const snap=await getDoc(doc(db,"users",uid));if(!snap.exists())return;
   currentData=snap.data();currentUser=uid;
   $('authScreen').classList.add('hidden');$('dashboard').classList.remove('hidden');
   $('dashName').innerText=currentData.fullName.toUpperCase();
-  $('dashAcct').innerText=currentData.accountNumber; renderBal();
-  $('pinBox').classList.add('hidden');
-  $('pinTitle').innerText=currentData.transferPin?"⚙️ Settings - Change Transfer PIN":"⚙️ Settings - Set Transfer PIN";
+  $('dashAcct').innerText=currentData.accountNumber;renderBal();
+  $('pinTitle').innerText=currentData.transferPin?"🔐 Change Transfer PIN":"🔐 Set Transfer PIN";
 }
 onAuthStateChanged(auth,user=>{if(user)openDashboard(user.uid);});
-
-$('settingsBtn').onclick=()=>{$('pinBox').classList.toggle('hidden');$('pinBox').scrollIntoView({behavior:'smooth'});};
-$('meBtn').onclick=()=>$('settingsBtn').click();
 
 $('createBtn').onclick=async()=>{
   const fullName=$('fullName').value.trim(),phone=$('phone').value.trim(),password=$('password').value,confirm=$('confirmPassword').value;
@@ -164,23 +165,19 @@ $('createBtn').onclick=async()=>{
     openDashboard(cred.user.uid);
   }catch(e){msg.innerText="❌ "+e.message;msg.className="text-center text-sm mt-4 text-red-500";$('createBtn').innerText="Create Account";}
 };
-
 $('loginBtn').onclick=async()=>{
-  const phone=$('loginPhone').value.trim(),password=$('loginPassword').value;
-  $('loginBtn').innerText="Logging in...";
+  const phone=$('loginPhone').value.trim(),password=$('loginPassword').value;$('loginBtn').innerText="Logging in...";
   try{
     const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
-    const cred=await signInWithEmailAndPassword(auth,email,password);
-    openDashboard(cred.user.uid);
+    const cred=await signInWithEmailAndPassword(auth,email,password);openDashboard(cred.user.uid);
   }catch(e){msg.innerText="❌ "+e.message;msg.className="text-center text-sm mt-4 text-red-500";$('loginBtn').innerText="Login";}
 };
-
 $('savePinBtn').onclick=async()=>{
   const pin=$('pinInput').value.trim();
-  if(pin.length!==4){$('dashMsg').innerText="⚠️ PIN must be 4 digits";return;}
+  if(pin.length!==4){$('serviceMsg').innerText="⚠️ PIN must be 4 digits";return;}
   await updateDoc(doc(db,"users",currentUser),{transferPin:pin});
   currentData.transferPin=pin;$('pinInput').value='';
-  $('pinBox').classList.add('hidden');$('dashMsg').innerText="✅ Transfer PIN saved!";
+  $('pinBox').classList.add('hidden');$('serviceMsg').innerText="✅ Transfer PIN saved!";
 };
 $('copyBtn').onclick=()=>{navigator.clipboard.writeText(currentData.accountNumber);$('dashMsg').innerText="✅ Account number copied: "+currentData.accountNumber;};
 $('logoutBtn').onclick=async()=>{await signOut(auth);location.reload();};
