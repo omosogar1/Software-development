@@ -50,8 +50,10 @@
     </div>
   </div>
 
+  <button id="settingsBtn" class="w-full mt-5 py-3 rounded-2xl bg-[#1e1e1e] text-[#FFD700] font-extrabold border border-[#FFD700]">⚙️ Settings</button>
+
   <div id="pinBox" class="hidden mt-5 p-5 rounded-3xl bg-[#1e1e1e] border border-[#FFD700]">
-    <h3 class="font-extrabold text-[#FFD700]">🔐 Set Transfer PIN</h3>
+    <h3 id="pinTitle" class="font-extrabold text-[#FFD700]">🔐 Set Transfer PIN</h3>
     <p class="text-sm text-gray-400 my-2">Create 4-digit PIN for transfers</p>
     <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****" class="w-full text-center text-2xl tracking-[10px] px-5 py-4 rounded-2xl bg-black border border-[#2a2a2a] outline-none">
     <button id="savePinBtn" class="w-full mt-3 py-3 rounded-2xl bg-[#FFD700] text-black font-extrabold">Save PIN</button>
@@ -71,7 +73,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",
   authDomain: "kelly-bank-36766.firebaseapp.com",
@@ -97,9 +98,12 @@ async function openDashboard(uid){
   $('dashName').innerText=currentData.fullName;
   $('dashAcct').innerText=currentData.accountNumber;
   $('dashBalance').innerText="₦"+Number(currentData.balance||0).toLocaleString(undefined,{minimumFractionDigits:2});
-  if(!currentData.transferPin) $('pinBox').classList.remove('hidden');
+  $('pinBox').classList.add('hidden');
+  $('pinTitle').innerText=currentData.transferPin ? "🔐 Change Transfer PIN" : "🔐 Set Transfer PIN";
 }
 onAuthStateChanged(auth,user=>{ if(user) openDashboard(user.uid); });
+
+$('settingsBtn').onclick=()=>$('pinBox').classList.toggle('hidden');
 
 $('createBtn').onclick=async()=>{
   const fullName=$('fullName').value.trim(),phone=$('phone').value.trim(),password=$('password').value,confirm=$('confirmPassword').value;
@@ -128,6 +132,8 @@ $('savePinBtn').onclick=async()=>{
   const pin=$('pinInput').value.trim();
   if(pin.length!==4){$('dashMsg').innerText="⚠️ PIN must be 4 digits";return;}
   await updateDoc(doc(db,"users",currentUser),{transferPin:pin});
+  currentData.transferPin=pin;
+  $('pinInput').value='';
   $('pinBox').classList.add('hidden'); $('dashMsg').innerText="✅ Transfer PIN saved!";
 };
 $('copyBtn').onclick=()=>{navigator.clipboard.writeText(currentData.accountNumber);$('dashMsg').innerText="✅ Account number copied!";};
