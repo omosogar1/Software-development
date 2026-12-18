@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelly Bank Admin</title><script src="https://cdn.tailwindcss.com"></script>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input{outline:none}button{cursor:pointer}</style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,select{outline:none}button{cursor:pointer}</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
@@ -43,6 +43,27 @@
 <h2 class="font-extrabold text-lg">👤 User Details</h2>
 <button onclick="closeDetail()" class="px-4 py-2 rounded-full bg-[#f2f3f5] font-extrabold text-sm">Close ✕</button></div>
 <div id="detailBody"></div>
+
+<div class="bg-[#fff8d6] border-2 border-[#FFD700] rounded-3xl mt-6 p-5">
+<h3 class="font-extrabold text-lg">👑 Admin Powers</h3>
+
+<h4 class="font-extrabold mt-5">💰 Credit / Debit User</h4>
+<input id="adminAmount" type="number" placeholder="Amount ₦ e.g 5000" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
+<input id="adminReason" placeholder="Reason e.g Bonus, Correction, Refund" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
+<div class="grid grid-cols-2 gap-3 mt-3">
+<button onclick="adminMoney('credit')" class="py-4 rounded-full bg-green-600 text-white font-extrabold">↓ Credit User</button>
+<button onclick="adminMoney('debit')" class="py-4 rounded-full bg-red-500 text-white font-extrabold">↑ Debit User</button></div>
+
+<h4 class="font-extrabold mt-7">💳 Card Control</h4>
+<button id="freezeBtn" onclick="adminFreeze()" class="w-full mt-3 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Freeze Card</button>
+
+<h4 class="font-extrabold mt-7">⬆️ Change Tier</h4>
+<div class="flex gap-3 mt-3">
+<select id="adminTier" class="flex-1 px-5 py-4 rounded-2xl bg-white">
+<option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+<button onclick="adminTier()" class="px-6 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Update Tier</button></div>
+<p id="actionMsg" class="text-center text-sm mt-4 font-bold"></p></div>
+
 <h3 class="font-extrabold mt-6">🧾 Transactions</h3>
 <div id="detailTx"></div></div>
 <p id="adminMsg" class="text-center text-sm mt-4 font-bold"></p>
@@ -51,15 +72,17 @@
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,getDoc,collection,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,getDoc,updateDoc,collection,addDoc,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const ADMIN_ACCOUNT="3090933487";
-let users=[];
+const DAILY={1:50000,2:200000,3:2000000};
+let users=[],selectedId=null;
 const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
 const row=(a,b)=>`<div class="flex justify-between gap-4 bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${a}</span><b class="text-right break-all">${b}</b></div>`;
+const selectedUser=()=>users.find(u=>u.id===selectedId);
 window.logout=async()=>{try{await signOut(auth);}catch(e){}location.reload();};
-window.closeDetail=()=>$("userDetail").classList.add("hidden");
+window.closeDetail=()=>{$("userDetail").classList.add("hidden");selectedId=null;};
 window.loadUsers=async()=>{
 $("adminMsg").innerText="⏳ Loading users...";
 const snap=await getDocs(collection(db,"users"));
@@ -77,11 +100,12 @@ $("userList").innerHTML=list.length?list.map(u=>`
 <button onclick="viewUser('${u.id}')" class="flex items-center gap-3 bg-white hover:bg-[#fff8d6] p-4 rounded-3xl text-left">
 <div class="w-12 h-12 shrink-0 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold overflow-hidden">${u.profilePic?`<img src="${u.profilePic}" class="w-full h-full object-cover">`:String(u.fullName||"K").charAt(0).toUpperCase()}</div>
 <div class="flex-1 min-w-0"><b class="block truncate">${u.fullName}</b>
-<p class="text-xs text-gray-500">${u.accountNumber} • ${u.phone} • Tier ${u.tier||1}</p></div>
+<p class="text-xs text-gray-500">${u.accountNumber} • ${u.phone} • Tier ${u.tier||1}${u.cardFrozen?" • ❄️ Frozen":""}</p></div>
 <div class="text-right shrink-0"><b>${money(u.balance)}</b><p class="text-xs text-gray-400">View ›</p></div>
 </button>`).join(''):"<p class='text-center py-10 text-gray-500'>No user found</p>";};
 window.viewUser=async id=>{
-const u=users.find(x=>x.id===id);if(!u)return;
+selectedId=id;
+const u=selectedUser();if(!u)return;
 $("userDetail").classList.remove("hidden");
 $("detailBody").innerHTML=`
 ${row("Full Name",u.fullName)}
@@ -98,6 +122,9 @@ ${row("NIN",u.nin?"✅ Verified":"❌ Not verified")}
 ${row("Electricity Bill",u.electricityVerified?"✅ Verified":"❌ Not verified")}
 ${row("Transfer PIN",u.transferPin?"✅ Set":"❌ Not set")}
 ${row("Card Status",u.cardFrozen?"❄️ Frozen":"✅ Active")}`;
+$("freezeBtn").innerText=u.cardFrozen?"✅ Unfreeze Card":"❄️ Freeze Card";
+$("adminTier").value=String(u.tier||1);
+$("actionMsg").innerText="";
 $("detailTx").innerHTML="<p class='text-center py-6'>⏳ Loading transactions...</p>";
 $("userDetail").scrollIntoView({behavior:"smooth"});
 const snap=await getDocs(query(collection(db,"users",id,"transactions"),orderBy("createdAt","desc")));
@@ -109,6 +136,32 @@ $("detailTx").innerHTML=tx.length?tx.map(t=>{const credit=t.type==="credit";retu
 <div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div></div>
 <b class="${credit?"text-green-600":"text-red-500"}">${credit?"+":"-"}${money(t.amount)}</b></div>`}).join('')
 :"<p class='text-center py-6 text-gray-500'>No transactions yet</p>";};
+async function refreshSelected(msg){
+await loadUsers();await viewUser(selectedId);
+$("actionMsg").innerText=msg;}
+window.adminMoney=async type=>{
+const u=selectedUser();if(!u)return;
+const amount=Number($("adminAmount").value),reason=$("adminReason").value.trim()||"Admin adjustment";
+if(!amount||amount<=0)return $("actionMsg").innerText="⚠️ Enter valid amount";
+if(type==="debit"&&amount>Number(u.balance||0))return $("actionMsg").innerText="❌ User balance no reach. Balance: "+money(u.balance);
+if(!confirm((type==="credit"?"Credit ":"Debit ")+money(amount)+(type==="credit"?" to ":" from ")+u.fullName+"?"))return;
+$("actionMsg").innerText="⏳ Processing...";
+const newBalance=Number(u.balance||0)+(type==="credit"?amount:-amount);
+await updateDoc(doc(db,"users",u.id),{balance:newBalance});
+await addDoc(collection(db,"users",u.id,"transactions"),{
+type,amount,desc:(type==="credit"?"Admin Credit - ":"Admin Debit - ")+reason,createdAt:Date.now()});
+await refreshSelected("✅ "+(type==="credit"?"Credited ":"Debited ")+money(amount)+". New balance: "+money(newBalance));};
+window.adminFreeze=async()=>{
+const u=selectedUser();if(!u)return;
+if(!confirm((u.cardFrozen?"Unfreeze ":"Freeze ")+u.fullName+" card?"))return;
+await updateDoc(doc(db,"users",u.id),{cardFrozen:!u.cardFrozen});
+await refreshSelected(u.cardFrozen?"✅ Card unfrozen":"❄️ Card frozen");};
+window.adminTier=async()=>{
+const u=selectedUser();if(!u)return;
+const tier=Number($("adminTier").value);
+if(!confirm("Change "+u.fullName+" to Tier "+tier+"?"))return;
+await updateDoc(doc(db,"users",u.id),{tier,dailyLimit:DAILY[tier]});
+await refreshSelected("✅ Tier updated to Tier "+tier);};
 $("loginBtn").onclick=async()=>{
 const phone=$("phone").value.trim(),password=$("password").value;
 if(!phone||!password)return $("msg").innerText="⚠️ Enter phone and password";
