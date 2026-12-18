@@ -18,7 +18,6 @@
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
-<!-- AUTH -->
 <div id="authScreen" class="w-full max-w-[400px] md:max-w-[520px] mx-auto pt-10 px-4">
 <div class="flex flex-col items-center mb-6">
 <div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">🛡️</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY BANK</div></div></div>
@@ -48,7 +47,6 @@
 <button id="backToLogin" class="w-full text-center text-sm font-bold text-[#B8860B] py-1">‹ Back to Login</button></div>
 <p id="msg" class="text-center text-sm mt-4"></p></div>
 
-<!-- DASHBOARD -->
 <div id="dashboard" class="w-full max-w-[430px] md:max-w-[1100px] mx-auto hidden pb-24 px-3 md:px-6">
 <div class="flex justify-between items-center py-4 px-1">
 <button onclick="openMe()" class="flex items-center gap-2 text-left"><div class="avatarK w-10 h-10 md:w-12 md:h-12 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><div><h2 class="font-bold leading-tight">Hi, <span id="dashName">Kelly</span></h2><span id="dashTier" class="bg-[#fff3b0] text-[#8a6d00] text-[10px] font-bold px-2 py-0.5 rounded-full">Tier 1</span></div></button>
@@ -58,7 +56,7 @@
 <h1 id="dashBalance" class="text-3xl md:text-5xl font-extrabold my-3">₦1,500,000.00</h1>
 <div class="flex justify-between text-sm font-semibold"><button id="copyBtn">KELLY BANK • <span id="dashAcct">30--------</span> 📋</button><button onclick="openPage('save')">Savings <span id="dashSavings">₦0.00</span></button></div></div>
 <button id="tierBanner" onclick="openPage('profileInfo')" class="w-full flex justify-between bg-black text-white px-4 py-3 rounded-b-2xl text-sm"><span>⬆️ Upgrade your account tier</span><b class="text-[#FFD700]">Verify ›</b></button>
-<button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-2xl mt-3 text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
+<button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-2xl mt-3 text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Tap any transaction to view receipt</span><b>Transactions ›</b></button>
 <button onclick="openPage('business')" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm"><span>🏪 Business Service - Today's Sales: <b id="bizSales" class="text-[#B8860B]">₦0.00</b></span><span>›</span></button>
 <div class="grid grid-cols-4 bg-white rounded-3xl mt-3 py-5 text-center text-sm font-semibold">
 <button onclick="openService('To Kelly')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">K</div><p class="mt-2">To Kelly</p></button>
@@ -81,7 +79,6 @@
 <p id="dashMsg" class="text-center text-sm mt-4 font-bold"></p>
 </div>
 
-<!-- ME PAGE -->
 <div id="meScreen" class="w-full max-w-[430px] md:max-w-[1100px] mx-auto hidden pb-24 px-3 md:px-6">
 <div class="flex justify-between items-center py-4 px-1">
 <button onclick="openPage('profileInfo')" class="flex items-center gap-3 text-left">
@@ -116,7 +113,6 @@
 <button onclick="logout()" class="w-full bg-white rounded-3xl mt-3 py-4 text-red-500 font-bold">Sign Out</button>
 </div>
 
-<!-- MORE -->
 <div id="allService" class="w-full max-w-[430px] md:max-w-[1100px] mx-auto hidden bg-white min-h-screen px-4 md:px-8 pb-24">
 <div class="flex justify-between items-center py-5 sticky top-0 bg-white z-10"><button onclick="closeMore()" class="text-2xl font-bold px-2">‹</button><h2 class="font-extrabold text-lg">All Service</h2><button onclick="searchService()" class="text-xl px-2">🔍</button></div>
 <input id="searchInput" oninput="filterServices(this.value)" placeholder="Search service..." class="hidden w-full px-5 py-3 rounded-full bg-[#f2f3f5] mb-2">
@@ -132,7 +128,6 @@
 <button onclick="savePin()" class="w-full mt-3 py-3 rounded-full bg-black text-[#FFD700] font-extrabold">Save PIN</button></div>
 <p id="serviceMsg" class="text-center text-sm mt-4 font-bold"></p></div>
 
-<!-- GENERIC PAGE -->
 <div id="page" class="w-full max-w-[430px] md:max-w-[900px] mx-auto hidden bg-white min-h-screen px-4 md:px-8 pb-24">
 <div class="flex items-center gap-4 py-5 sticky top-0 bg-white z-10"><button onclick="closePage()" class="text-2xl font-bold px-2">‹</button><h2 id="pageTitle" class="font-extrabold text-lg">Page</h2></div>
 <div id="pageBody"></div><p id="pageMsg" class="text-center text-sm mt-4 font-bold"></p></div>
@@ -145,7 +140,6 @@
 <button data-nav="me" onclick="openMe()">👤<br>Me</button>
 </div>
 
-<!-- TRANSFER PIN POPUP: SHOWS WHEN YOU CLICK PAY NOW -->
 <div id="pinModal" class="hidden fixed inset-0 z-[100] bg-black/60 flex items-end md:items-center justify-center px-3 pb-3 md:pb-0">
 <div class="bg-white w-full max-w-[430px] rounded-[28px] p-6 text-center shadow-2xl">
 <div class="w-16 h-16 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-3xl">🔐</div>
@@ -165,7 +159,7 @@ import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut
 import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,getDocs,query,where,orderBy,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let uid=null,data=null,showBal=true,currentService='',returnTo='dashboard',lastReceipt='',pendingPinAction=null;
+let uid=null,data=null,showBal=true,currentService='',returnTo='dashboard',lastReceipt='',lastReceiptData=null,pendingPinAction=null,txList=[];
 const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
 const inp=(id,ph,type="text",val="")=>`<input id="${id}" type="${type}" value="${val}" placeholder="${ph}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">`;
 const btn=(txt,fn)=>`<button onclick="${fn}" class="w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">${txt}</button>`;
@@ -235,27 +229,89 @@ if(!checkLimits(amount))return false;
 if(!checkPin())return false;
 if(amount>Number(data.balance||0)){pmsg("❌ Insufficient balance. Add Money first");return false;}
 await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});await record("debit",amount,desc);await refresh();return true;}
-window.showReceipt=(title,amount,receiver,detail)=>{
-closePinModal();
-const ref="KB"+Date.now().toString().slice(-10),date=new Date().toLocaleString();
-lastReceipt=`KELLY BANK RECEIPT\n${title} Successful\nAmount: ${money(amount)}\nReceiver: ${receiver}\nDetails: ${detail}\nSender: ${data.fullName} (${data.accountNumber})\nReference: ${ref}\nDate: ${date}\nNew Balance: ${money(data.balance)}`;
+
+function renderReceiptPage(r){
+lastReceiptData=r;
+lastReceipt=`KELLY BANK RECEIPT\n${r.title}\nAmount: ${r.sign}${money(r.amount)}\nType: ${r.typeLabel}\nDescription: ${r.desc}\nAccount: ${data.fullName} (${data.accountNumber})\nReference: ${r.ref}\nDate: ${r.date}\nStatus: Successful\nBalance: ${money(data.balance)}`;
 showPage("Receipt",`
 <div class="max-w-[520px] mx-auto">
 <div class="text-center py-6">
-<div class="w-20 h-20 mx-auto rounded-full bg-green-500 text-white flex items-center justify-center text-4xl font-extrabold">✓</div>
-<h2 class="text-2xl font-extrabold mt-4">${title} Successful</h2>
-<h3 class="text-3xl font-extrabold text-[#B8860B] mt-2">${money(amount)}</h3></div>
+<div class="w-20 h-20 mx-auto rounded-full ${r.type==="credit"?"bg-green-500":"bg-black"} text-white flex items-center justify-center text-4xl font-extrabold">${r.type==="credit"?"↓":"✓"}</div>
+<h2 class="text-2xl font-extrabold mt-4">${r.title}</h2>
+<h3 class="text-3xl font-extrabold ${r.type==="credit"?"text-green-600":"text-[#B8860B]"} mt-2">${r.sign}${money(r.amount)}</h3></div>
 <div class="bg-[#f8f8f8] rounded-3xl p-5">
-${row("Receiver",receiver)}${row("Details",detail)}
-${row("Sender",data.fullName)}${row("Sender Account",data.accountNumber)}
-${row("Reference",ref)}${row("Date",date)}${row("Status","✅ Successful")}
-${row("New Balance",money(data.balance))}</div>
-${btn("Share Receipt","shareReceipt()")}
-<button onclick="openPage('transactions')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">View Transactions</button>
+${row("Type",r.typeLabel)}
+${row("Description",r.desc)}
+${r.receiver?row("Receiver",r.receiver):""}
+${r.detail?row("Details",r.detail):""}
+${row("Account Name",data.fullName)}
+${row("Account Number",data.accountNumber)}
+${row("Reference",r.ref)}
+${row("Date",r.date)}
+${row("Status","✅ Successful")}
+${row("Current Balance",money(data.balance))}</div>
+${btn("⬇️ Download Receipt","downloadReceipt()")}
+<button onclick="shareReceipt()" class="w-full mt-3 py-4 rounded-full bg-[#FFD700] font-extrabold">↗️ Share Receipt</button>
+<button onclick="openPage('transactions')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Back to Transactions</button>
 <button onclick="goHome()" class="w-full mt-3 py-4 rounded-full bg-[#fff8d6] font-extrabold">Done / Home</button>
-</div>`);};
-window.shareReceipt=async()=>{if(navigator.share)await navigator.share({title:"Kelly Bank Receipt",text:lastReceipt});
-else{navigator.clipboard.writeText(lastReceipt);pmsg("✅ Receipt copied");}};
+</div>`);}
+window.showReceipt=(title,amount,receiver,detail)=>{
+closePinModal();
+renderReceiptPage({title:title+" Successful",amount,receiver,detail,desc:title+" - "+receiver,
+type:"debit",typeLabel:"Outgoing / Debit",sign:"-",
+ref:"KB"+Date.now().toString().slice(-10),date:new Date().toLocaleString()});};
+window.viewTxReceipt=i=>{
+const t=txList[i];if(!t)return;
+const credit=t.type==="credit";
+renderReceiptPage({
+title:credit?"Money Received":"Payment Successful",
+amount:t.amount,desc:t.desc,
+type:t.type,typeLabel:credit?"Incoming / Credit":"Outgoing / Debit",
+sign:credit?"+":"-",
+ref:"KB"+String(t.createdAt||Date.now()).slice(-10),
+date:new Date(t.createdAt).toLocaleString()});};
+function receiptCanvas(){
+const r=lastReceiptData,c=document.createElement("canvas");c.width=900;c.height=1250;
+const x=c.getContext("2d");
+x.fillStyle="#ffffff";x.fillRect(0,0,900,1250);
+x.fillStyle="#000000";x.fillRect(0,0,900,190);
+x.fillStyle="#FFD700";x.font="bold 52px Arial";x.textAlign="center";
+x.fillText("KELLY BANK",450,85);
+x.font="28px Arial";x.fillText("Transaction Receipt",450,140);
+x.fillStyle=r.type==="credit"?"#16a34a":"#000000";
+x.beginPath();x.arc(450,300,62,0,Math.PI*2);x.fill();
+x.fillStyle="#ffffff";x.font="bold 64px Arial";x.fillText(r.type==="credit"?"↓":"✓",450,325);
+x.fillStyle="#000000";x.font="bold 40px Arial";x.fillText(r.title,450,430);
+x.fillStyle=r.type==="credit"?"#16a34a":"#B8860B";x.font="bold 56px Arial";
+x.fillText(r.sign+money(r.amount).replace("₦","NGN "),450,510);
+const lines=[["Type",r.typeLabel],["Description",r.desc],
+["Account Name",data.fullName],["Account Number",data.accountNumber],
+["Reference",r.ref],["Date",r.date],["Status","Successful"],
+["Current Balance",money(data.balance).replace("₦","NGN ")]];
+let y=610;x.textAlign="left";
+lines.forEach(([a,b])=>{
+x.fillStyle="#f2f3f5";x.fillRect(70,y-42,760,72);
+x.fillStyle="#666666";x.font="26px Arial";x.fillText(a,95,y);
+x.fillStyle="#000000";x.font="bold 26px Arial";x.textAlign="right";
+let v=String(b);if(v.length>34)v=v.slice(0,34)+"...";
+x.fillText(v,805,y);x.textAlign="left";y+=88;});
+x.fillStyle="#888888";x.font="24px Arial";x.textAlign="center";
+x.fillText("Thank you for banking with Kelly Bank",450,1210);
+return c;}
+window.downloadReceipt=()=>{
+const a=document.createElement("a");
+a.download="KellyBank-Receipt-"+lastReceiptData.ref+".png";
+a.href=receiptCanvas().toDataURL("image/png");a.click();
+pmsg("✅ Receipt downloaded");};
+window.shareReceipt=async()=>{
+try{
+const blob=await new Promise(res=>receiptCanvas().toBlob(res,"image/png"));
+const file=new File([blob],"KellyBank-Receipt-"+lastReceiptData.ref+".png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({title:"Kelly Bank Receipt",text:lastReceipt,files:[file]});return;}
+if(navigator.share){await navigator.share({title:"Kelly Bank Receipt",text:lastReceipt});return;}
+throw new Error("share not supported");
+}catch(e){navigator.clipboard.writeText(lastReceipt);pmsg("✅ Receipt copied. Paste it to share");}};
 window.uploadProfilePic=event=>{
 const file=event.target.files[0];if(!file)return;
 if(!file.type.startsWith("image/"))return pmsg("⚠️ Choose an image file");
@@ -299,7 +355,9 @@ if(currentService==="To Kelly"){
  await runTransaction(db,async tx=>{const me=await tx.get(doc(db,"users",uid)),them=await tx.get(doc(db,"users",r.id));
   tx.update(doc(db,"users",uid),{balance:Number(me.data().balance)-amount});
   tx.update(doc(db,"users",r.id),{balance:Number(them.data().balance||0)+amount});});
- await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");await refresh();
+ await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");
+ await addDoc(collection(db,"users",r.id,"transactions"),{type:"credit",amount,desc:"Transfer from "+data.fullName+" ("+data.accountNumber+")",createdAt:Date.now()});
+ await refresh();
  showReceipt("Transfer to Kelly",amount,r.data().fullName,"Kelly Bank • "+detail);
  return;}
 if(await debit(amount,currentService+" - "+provider+" - "+detail))
@@ -389,7 +447,15 @@ ${inp("chatText","Type your message...")}${btn("Send","sendChat()")}`);
 if(page==="addMoney")showPage("Add Money",`<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName} • Tier ${tierOf()}</p><p class="text-xs text-gray-500 mt-1">Main Balance: ${money(data.balance)} • Max Balance: Unlimited ♾️</p><button onclick="copyAcct()" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div><h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
 if(page==="transactions"){showPage("Transactions","<p class='text-center py-8'>⏳ Loading...</p>");
 const snap=await getDocs(query(collection(db,"users",uid,"transactions"),orderBy("createdAt","desc")));
-$("pageBody").innerHTML=snap.empty?"<p class='text-center py-10 text-gray-500'>No transactions yet</p>":snap.docs.map(d=>{const t=d.data();return`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div><b class="${t.type==="credit"?"text-green-600":"text-red-500"}">${t.type==="credit"?"+":"-"}${money(t.amount)}</b></div>`}).join('');}
+txList=snap.docs.map(d=>d.data());
+$("pageBody").innerHTML=(txList.length?`<p class="text-center text-sm text-gray-500 py-2">👆 Tap any transaction to view, download or share its receipt</p>`:"")+
+(txList.length?txList.map((t,i)=>{const credit=t.type==="credit";return`
+<button onclick="viewTxReceipt(${i})" class="w-full flex justify-between items-center gap-3 bg-[#f8f8f8] hover:bg-[#fff8d6] p-4 rounded-2xl mt-3 text-left">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 shrink-0 rounded-full ${credit?"bg-green-100 text-green-600":"bg-red-100 text-red-500"} flex items-center justify-center font-extrabold text-xl">${credit?"↓":"↑"}</div>
+<div><b>${t.desc}</b><p class="text-xs text-gray-500">${credit?"Incoming":"Outgoing"} • ${new Date(t.createdAt).toLocaleString()}</p></div></div>
+<div class="text-right shrink-0"><b class="${credit?"text-green-600":"text-red-500"}">${credit?"+":"-"}${money(t.amount)}</b><p class="text-xs text-gray-400">Receipt ›</p></div>
+</button>`}).join(''):"<p class='text-center py-10 text-gray-500'>No transactions yet</p>");}
 if(page==="save")showPage("Save / Fixed",`<div class="bg-black text-white p-5 rounded-3xl"><p>Savings Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.savings||0)}</h2><p class="text-sm mt-1">Earn up to 25% p.a.</p></div>${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Save Money","saveMoney()")}<button onclick="withdrawSavings()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Withdraw to Balance</button>`);
 if(page==="loan")showPage("My Loan",`<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Available Loan</p><h2 class="text-3xl font-extrabold">₦50,000.00</h2><p class="text-sm">Current debt: ${money(data.loan||0)}</p></div>${inp("amount","Loan Amount ₦","number")}${btn("Apply & Receive Loan","takeLoan()")}<button onclick="repayLoan()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Repay Loan</button>`);
 if(page==="rewards")showPage("Rewards",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="text-2xl font-extrabold mt-3">${data.points||0} Points</h2><p class="text-gray-500">Check in daily to earn 10 points</p></div>${btn("Daily Check In +10","checkIn()")}<button onclick="playGame()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🎮 Play4aChild - Win Points</button>`);
@@ -431,7 +497,7 @@ ${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
 <button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Account Number</button>
 <button onclick="document.getElementById('pageMsg').innerText='✅ Physical card request received'" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Request Physical Card</button></div>`);
 if(page==="invite")showPage("Invitation",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="font-extrabold text-xl mt-3">Earn up to ₦6,300 Bonus</h2><p class="text-gray-500 text-sm mt-2">Invite friends with your code</p><h3 class="text-2xl font-extrabold my-3">${data.accountNumber}</h3></div>${btn("Share Invitation","shareInvite()")}`);
-if(page==="notifications")showPage("Notifications",["🎉 ₦1,500,000.00 added to your main balance","♾️ Max balance is now Unlimited","📸 Add your profile picture in Me > Profile Info"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
+if(page==="notifications")showPage("Notifications",["🧾 Tap any transaction to download/share receipt","♾️ Max balance is now Unlimited","📸 Add your profile picture in Me > Profile Info"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
 if(page==="help")showPage("Help & Support",`<div class="bg-[#f8f8f8] p-5 rounded-3xl"><b>🎧 Kelly Bank Support</b><p class="text-sm text-gray-500 mt-2">Send us a message and we will reply.</p></div>${inp("helpText","Type your message...")}${btn("Send Message","sendHelp()")}
 <button onclick="openPage('assistant')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🤖 Chat Smart Assistant</button>`);
 if(page==="scan")showPage("Scan to Pay",`<div class="border-4 border-dashed border-[#FFD700] rounded-3xl h-64 flex items-center justify-center text-center p-6"><div><div class="text-6xl">▦</div><p class="font-bold mt-3">Enter Kelly account number to pay</p></div></div>${inp("scanAcct","Kelly Account Number")}${btn("Continue","scanPay()")}`);
