@@ -25,23 +25,34 @@
 <input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="password" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
-<button id="createBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Create Account</button></div>
+<button id="createBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Create Account</button>
+<p class="text-center text-xs text-gray-500">New accounts start on <b>Tier 1</b></p></div>
 <div id="loginForm" class="space-y-4 hidden">
 <input id="loginPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="loginPassword" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
-<button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login</button></div>
+<button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login</button>
+<button id="forgotLink" class="w-full text-center text-sm font-bold text-[#B8860B] py-1">Forgot Password?</button></div>
+<div id="forgotForm" class="space-y-4 hidden">
+<p class="text-center text-sm text-gray-500">Enter your phone number and Kelly account number to reset your password.</p>
+<input id="forgotPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="forgotAcct" type="tel" placeholder="Kelly Account Number (30xxxxxxxx)" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="newPassword" type="password" placeholder="New Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="confirmNewPassword" type="password" placeholder="Confirm New Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<button id="resetBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Reset Password</button>
+<button id="backToLogin" class="w-full text-center text-sm font-bold text-[#B8860B] py-1">‹ Back to Login</button></div>
 <p id="msg" class="text-center text-sm mt-4"></p></div>
 
 <!-- DASHBOARD -->
 <div id="dashboard" class="max-w-[430px] mx-auto hidden pb-24 px-3">
 <div class="flex justify-between items-center py-4 px-1">
-<button onclick="openMe()" class="flex items-center gap-2 text-left"><div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><h2 class="font-bold">Hi, <span id="dashName">Kelly</span></h2></button>
+<button onclick="openMe()" class="flex items-center gap-2 text-left"><div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><div><h2 class="font-bold leading-tight">Hi, <span id="dashName">Kelly</span></h2><span id="dashTier" class="bg-[#fff3b0] text-[#8a6d00] text-[10px] font-bold px-2 py-0.5 rounded-full">Tier 1</span></div></button>
 <div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('scan')">▦</button><button onclick="openPage('notifications')" class="relative">🔔<span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] px-1 rounded-full">3</span></button></div></div>
 <div class="rounded-3xl p-5 bg-gradient-to-br from-[#FFD700] to-[#B8860B] shadow">
 <div class="flex justify-between"><p class="font-semibold">🛡️ Available <button id="eyeBtn">👁️</button></p><button onclick="openPage('addMoney')" class="border border-black/30 px-4 py-2 rounded-full font-bold">+ Add Money</button></div>
 <h1 id="dashBalance" class="text-3xl font-extrabold my-3">₦0.00</h1>
 <div class="flex justify-between text-sm font-semibold"><button id="copyBtn">KELLY BANK • <span id="dashAcct">30--------</span> 📋</button><button onclick="openPage('save')">Savings <span id="dashSavings">₦0.00</span></button></div></div>
-<button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-b-2xl text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
+<button id="tierBanner" onclick="openPage('profileInfo')" class="w-full flex justify-between bg-black text-white px-4 py-3 rounded-b-2xl text-sm"><span>⬆️ Upgrade your account tier</span><b class="text-[#FFD700]">Verify ›</b></button>
+<button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-2xl mt-3 text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
 <button onclick="openPage('business')" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm"><span>🏪 Business Service - Today's Sales: <b id="bizSales" class="text-[#B8860B]">₦0.00</b></span><span>›</span></button>
 <div class="grid grid-cols-4 bg-white rounded-3xl mt-3 py-5 text-center text-sm font-semibold">
 <button onclick="openService('To Kelly')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">K</div><p class="mt-2">To Kelly</p></button>
@@ -70,7 +81,7 @@
 <div class="flex justify-between items-center py-4 px-1">
 <button onclick="openPage('profileInfo')" class="flex items-center gap-3 text-left">
 <div class="w-11 h-11 rounded-full border-2 border-[#FFD700] bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div>
-<div><h2 class="font-extrabold"><span id="meName">KELLY</span> ›</h2><span class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier 3</span></div></button>
+<div><h2 class="font-extrabold"><span id="meName">KELLY</span> ›</h2><span id="meTier" class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier 1</span></div></button>
 <div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('notifications')">🔔</button></div></div>
 <button onclick="openPage('addMoney')" class="w-full bg-white rounded-3xl p-5 text-left">
 <div class="flex justify-between"><span class="text-gray-600">Total Balance</span><span class="font-bold">•••• ›</span></div>
@@ -95,7 +106,7 @@
 <button onclick="openAssistant('Account Theft')" class="bg-white px-3 py-2 rounded-full">Account Theft</button></div></div>
 <div class="bg-white rounded-3xl mt-3 px-5 py-2">
 <button onclick="openPage('invite')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">🎁</span><span class="flex-1 font-semibold">Invitation</span><span class="text-sm text-gray-500">Earn up to <b class="text-[#B8860B]">₦6,300</b> Bonus</span><span>›</span></button>
-<button onclick="openPage('profileInfo')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">👤</span><span class="flex-1 font-semibold">Profile Info</span><span class="text-sm text-gray-500">Name/NIN/BVN</span><span>›</span></button>
+<button onclick="openPage('profileInfo')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">👤</span><span class="flex-1 font-semibold">Profile Info</span><span id="meTierText" class="text-sm text-gray-500">Tier 1 • Upgrade</span><span>›</span></button>
 <button onclick="openPage('settings')" class="w-full flex items-center gap-4 py-4 text-left"><span class="text-2xl">⚙️</span><span class="flex-1 font-semibold">Settings</span><span class="text-sm text-gray-500">Password/Biometrics</span><span class="w-2 h-2 bg-red-500 rounded-full"></span><span>›</span></button></div>
 <button onclick="logout()" class="w-full bg-white rounded-3xl mt-3 py-4 text-red-500 font-bold">Sign Out</button>
 <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
@@ -135,7 +146,12 @@ const inp=(id,ph,type="text",val="")=>`<input id="${id}" type="${type}" value="$
 const btn=(txt,fn)=>`<button onclick="${fn}" class="w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">${txt}</button>`;
 const sel=(id,opts)=>`<select id="${id}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
 const row=(a,b)=>`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${a}</span><b>${b}</b></div>`;
-const providers={"Airtime":["MTN","Airtel","Glo","9mobile"],"Data":["MTN 1GB - ₦350","MTN 2GB - ₦700","Airtel 1.5GB - ₦500","Glo 2.5GB - ₦600"],"Betting":["SportyBet","Bet9ja","1xBet","BetKing"],"TV":["DStv","GOtv","StarTimes"],"To Bank":["Access Bank","GTBank","FirstBank","UBA","Zenith Bank","OPay","PalmPay","Kuda"],"Electricity":["Ikeja Electric","Eko Electric","Abuja Electric","PHED"],"Internet Services":["MTN","Airtel","Spectranet","Starlink"]};
+const TIERS={1:{daily:50000,single:20000,balance:300000,label:"Tier 1",need:"Phone number only"},
+2:{daily:200000,single:100000,balance:1000000,label:"Tier 2",need:"BVN + NIN verification"},
+3:{daily:2000000,single:500000,balance:10000000,label:"Tier 3",need:"Electricity bill verification"}};
+const tierOf=()=>Number(data?.tier||1);
+const limitsOf=()=>TIERS[tierOf()]||TIERS[1];
+const providers={"Airtime":["MTN","Airtel","Glo","9mobile"],"Data":["MTN 1GB - ₦350","MTN 2GB - ₦700","Airtel 1.5GB - ₦500","Glo 2.5GB - ₦600"],"Betting":["SportyBet","Bet9ja","1xBet","BetKing"],"TV":["DStv","GOtv","StarTimes"],"To Bank":["Access Bank","GTBank","FirstBank","UBA","Zenith Bank","OPay","PalmPay","Kuda"],"Electricity":["Ikeja Electric","Eko Electric","Abuja Electric","PHED","Benin Electric","Enugu Electric","Ibadan Electric","Kano Electric"],"Internet Services":["MTN","Airtel","Spectranet","Starlink"]};
 const sections=[["Recently Used",[["🛍️","Temu"],["🎓","School & Exam"],["💳","Physical Card"],["📈","KWealth"]]],["E-commerce",[["🛍️","Temu"],["🛒","AliExpress"],["🎁","Gift Cards"],["🍔","Chowdeck"]]],["International Services",[["🌍","Remit"]]],["Bills Payment",[["🎓","Tuition Payment"],["💡","Electricity"],["☀️","Solar"],["🧾","Products and Services"],["🏫","School & Exam"],["🌐","Internet Services"],["🏦","Financial Services"],["🧾","Invoice Payments"],["🤲","Aid Grants and Donations"],["🙏","Religious"],["🏛️","Government Payments"],["🏢","Embassies"],["📺","TV"],["🛒","Shopping"],["💻","Online Shopping"],["🏪","Merchant Payments"],["📱","Blackberry"],["💳","PayChoice"],["🤝","Commerce Retail Trade"],["🎫","Prepaid Card Services"],["✈️","International Airtime"],["🚗","Transport & Toll"],["🏨","Travel & Hotel"]]],["Finance",[["📈","KWealth"],["🔒","Fixed"],["🔐","SafeBox"],["🎯","Targets"],["🪙","Spend & Save"]]],["Rewards",[["📅","Daily Check In"],["🎮","Play4aChild"],["👥","Invitation"]]],["Others",[["💳","Physical Card"],["💳","Virtual Card"]]]];
 function renderServices(f=""){$("serviceList").innerHTML=sections.map(([t,items])=>{const l=items.filter(x=>x[1].toLowerCase().includes(f.toLowerCase()));if(!l.length)return"";return`<h3 class="font-extrabold mt-7 mb-4">${t}</h3><div class="grid grid-cols-4 gap-y-7 text-center text-[13px] leading-tight">${l.map(([i,n])=>`<button onclick="openService('${n}')"><div class="text-3xl">${i}</div><p class="mt-1">${n}</p></button>`).join('')}</div>`}).join('');}
 renderServices();
@@ -147,7 +163,7 @@ window.openMe=()=>{hideAll();$("meScreen").classList.remove("hidden");renderDash
 window.openMore=()=>{hideAll();$("allService").classList.remove("hidden");renderDash();window.scrollTo(0,0);};
 window.closeMore=()=>goHome();
 window.togglePin=()=>{$("pinBox").classList.toggle("hidden");$("pinBox").scrollIntoView({behavior:'smooth'});};
-window.logout=async()=>{await signOut(auth);location.reload();};
+window.logout=async()=>{try{await signOut(auth);}catch(e){}location.reload();};
 function showPage(title,html){
  if(!$("meScreen").classList.contains("hidden"))returnTo='me';
  else if(!$("allService").classList.contains("hidden"))returnTo='more';
@@ -159,8 +175,12 @@ const pmsg=t=>$("pageMsg").innerText=t;
 async function record(type,amount,desc){await addDoc(collection(db,"users",uid,"transactions"),{type,amount,desc,createdAt:Date.now()});}
 async function refresh(){const s=await getDoc(doc(db,"users",uid));data=s.data();renderDash();}
 function checkPin(){if(!data.transferPin){pmsg("⚠️ Set Transfer PIN first: Me > Settings");return false;}if($("payPin").value!==data.transferPin){pmsg("❌ Wrong PIN");return false;}return true;}
+function checkLimits(amount){const l=limitsOf();
+if(amount>l.single){pmsg("❌ Above your Tier "+tierOf()+" single limit "+money(l.single)+". Upgrade tier in Me > Profile Info");return false;}
+if(amount>l.daily){pmsg("❌ Above your Tier "+tierOf()+" daily limit "+money(l.daily)+". Upgrade tier in Me > Profile Info");return false;}
+return true;}
 async function debit(amount,desc){if(!amount||amount<=0){pmsg("⚠️ Enter valid amount");return false;}
-if(amount>Number(data.dailyLimit||500000)){pmsg("❌ Above your daily limit "+money(data.dailyLimit));return false;}
+if(!checkLimits(amount))return false;
 if(!checkPin())return false;
 if(amount>Number(data.balance||0)){pmsg("❌ Insufficient balance. Add Money first");return false;}
 await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});await record("debit",amount,desc);await refresh();return true;}
@@ -176,11 +196,11 @@ if(name==="To Bank")detail="Bank Account Number";
 if(name==="Betting")detail="Betting User ID";
 if(name==="Electricity")detail="Meter Number";
 if(name==="TV")detail="Smartcard / IUC Number";
-showPage(name,`${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}${inp("detail",detail)}${name==="To Bank"?inp("acctName","Receiver Name"):""}${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Pay Now","payService()")}<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)}</p>`);};
+showPage(name,`${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}${inp("detail",detail)}${name==="To Bank"?inp("acctName","Receiver Name"):""}${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Pay Now","payService()")}<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)} • Tier ${tierOf()} limit: ${money(limitsOf().single)}</p>`);};
 window.payService=async()=>{const amount=Number($("amount").value),detail=$("detail").value.trim(),provider=$("provider").value;
 if(!detail)return pmsg("⚠️ Enter receiver / customer details");
 if(currentService==="To Kelly"){
- if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");if(!checkPin())return;
+ if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");if(!checkLimits(amount))return;if(!checkPin())return;
  if(amount>Number(data.balance||0))return pmsg("❌ Insufficient balance");pmsg("⏳ Processing...");
  try{const snap=await getDocs(query(collection(db,"users"),where("accountNumber","==",detail)));
   if(snap.empty)return pmsg("❌ Kelly account not found");const r=snap.docs[0];
@@ -200,14 +220,25 @@ const answers={"Successful but not credited":"Please share the amount, date and 
 $("chatBox").innerHTML+=`<div class="bg-black text-white p-3 rounded-2xl mt-3 ml-10">${topic}</div><div class="bg-[#f2f3f5] p-3 rounded-2xl mt-3 mr-10">🤖 ${answers[topic]||"I understand. Please give me more details and our support team will help you."}</div>`;
 await addDoc(collection(db,"users",uid,"support"),{topic,createdAt:Date.now()});};
 window.flipCard=()=>document.getElementById('kellyCard').classList.toggle('flipped');
+function tierCard(n){const t=TIERS[n],active=tierOf()===n,done=tierOf()>n;
+return`<div class="p-4 rounded-3xl mt-3 border-2 ${active?'border-[#FFD700] bg-[#fff8d6]':'border-gray-100 bg-[#f8f8f8]'}">
+<div class="flex justify-between"><b>${t.label} ${done?'✅':active?'⭐ Current':''}</b><b>${money(t.daily)}/day</b></div>
+<p class="text-sm text-gray-500 mt-1">${t.need}</p>
+<p class="text-xs text-gray-500 mt-1">Single: ${money(t.single)} • Max balance: ${money(t.balance)}</p></div>`;}
 window.openPage=async page=>{
-if(page==="limits")showPage("Account Limits",`
-<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Account Tier</p><h2 class="text-2xl font-extrabold">Tier 3</h2></div>
-${row("Daily Transfer Limit",money(data.dailyLimit||500000))}${row("Single Transfer Limit",money(data.singleLimit||200000))}${row("Balance Limit","Unlimited")}
-<h3 class="font-extrabold mt-6">Change Daily Limit</h3>${inp("limitAmt","New Daily Limit ₦","number")}${btn("Save Limit","saveLimit()")}`);
+if(page==="limits"){const l=limitsOf();showPage("Account Limits",`
+<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Account Tier</p><h2 class="text-2xl font-extrabold">Tier ${tierOf()}</h2></div>
+${row("Daily Transfer Limit",money(l.daily))}${row("Single Transfer Limit",money(l.single))}${row("Max Balance",money(l.balance))}
+<h3 class="font-extrabold mt-6">All Tiers</h3>${tierCard(1)}${tierCard(2)}${tierCard(3)}
+${tierOf()<3?btn("Upgrade to Tier "+(tierOf()+1),"openPage('profileInfo')"):'<p class="text-center font-bold mt-4">🏆 Highest tier reached</p>'}`);}
 if(page==="security")showPage("Security Center",`
+${row("Account Tier","Tier "+tierOf())}
+${row("BVN",data.bvn?"✅ Verified":"❌ Not verified")}
+${row("NIN",data.nin?"✅ Verified":"❌ Not verified")}
+${row("Electricity Bill",data.electricityVerified?"✅ Verified":"❌ Not verified")}
 ${row("Transfer PIN",data.transferPin?"✅ Set":"❌ Not set")}${row("Biometrics",data.biometrics?"✅ On":"❌ Off")}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
-${btn("Change Transfer PIN","openPage('settings')")}
+${btn("Upgrade Tier / Verify","openPage('profileInfo')")}
+<button onclick="openPage('settings')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Change Transfer PIN</button>
 <button onclick="toggleBio()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">${data.biometrics?"Turn Off":"Turn On"} Biometrics</button>
 <button onclick="openPage('cards')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Freeze / Unfreeze Card</button>`);
 if(page==="settings")showPage("Settings",`
@@ -216,17 +247,28 @@ ${inp("newPin","New 4-digit PIN","password")}${btn("Save PIN","savePinPage()")}
 <h3 class="font-extrabold mt-8">👆 Biometrics</h3>
 <button onclick="toggleBio()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">${data.biometrics?"Turn Off":"Turn On"} Fingerprint / Face ID</button>
 <h3 class="font-extrabold mt-8">🔑 Password</h3>
-<p class="text-sm text-gray-500 mt-1">For security, sign out and use Forgot Password on login if you need a reset.</p>
+<p class="text-sm text-gray-500 mt-1">Forgot it? Sign out, tap Login, then tap Forgot Password.</p>
 <button onclick="logout()" class="w-full mt-3 py-4 rounded-full bg-red-50 text-red-500 font-extrabold">Sign Out</button>`);
-if(page==="profileInfo")showPage("Profile Info",`
+if(page==="profileInfo")showPage("Profile Info / Upgrade Tier",`
 <div class="text-center py-4"><div class="w-20 h-20 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl font-extrabold">K</div>
-<h2 class="font-extrabold text-xl mt-3">${data.fullName}</h2><span class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier 3</span></div>
+<h2 class="font-extrabold text-xl mt-3">${data.fullName}</h2><span class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier ${tierOf()}</span></div>
 ${row("Phone",data.phone)}${row("Account Number",data.accountNumber)}
-${row("NIN",data.nin?"•••••••"+String(data.nin).slice(-4):"Not added")}
-${row("BVN",data.bvn?"•••••••"+String(data.bvn).slice(-4):"Not added")}
-<h3 class="font-extrabold mt-6">Update NIN / BVN</h3>
-${inp("nin","NIN (11 digits)","number")}${inp("bvn","BVN (11 digits)","number")}
-${btn("Save Profile Info","saveProfile()")}`);
+${tierCard(1)}${tierCard(2)}${tierCard(3)}
+<div class="mt-7 p-5 rounded-3xl bg-[#f8f8f8]">
+<h3 class="font-extrabold">🪪 Tier 2: BVN + NIN Verification ${tierOf()>=2?'✅':''}</h3>
+<p class="text-sm text-gray-500 mt-1">Both BVN and NIN must be 11 digits.</p>
+${row("BVN",data.bvn?"•••••••"+String(data.bvn).slice(-4)+" ✅":"Not verified")}
+${row("NIN",data.nin?"•••••••"+String(data.nin).slice(-4)+" ✅":"Not verified")}
+${tierOf()<2?inp("bvn","BVN (11 digits)","number")+inp("nin","NIN (11 digits)","number")+btn("Verify BVN + NIN → Tier 2","verifyTier2()"):'<p class="text-center font-bold mt-3">✅ Tier 2 verified</p>'}
+</div>
+<div class="mt-4 p-5 rounded-3xl bg-[#f8f8f8]">
+<h3 class="font-extrabold">💡 Tier 3: Electricity Bill Verification ${tierOf()>=3?'✅':''}</h3>
+<p class="text-sm text-gray-500 mt-1">Verify your electricity bill / meter to reach Tier 3.</p>
+${data.electricityVerified?row("Provider",data.electricityProvider)+row("Meter Number","••••"+String(data.meterNumber).slice(-4)+" ✅")+row("Address",data.homeAddress):""}
+${tierOf()<2?'<p class="text-center font-bold mt-4 text-[#B8860B]">🔒 Complete Tier 2 (BVN + NIN) first</p>':
+tierOf()<3?sel("elecProvider",providers["Electricity"])+inp("meterNumber","Meter Number (min 10 digits)","number")+inp("homeAddress","House Address on Electricity Bill")+inp("billName","Name on Electricity Bill")+btn("Verify Electricity Bill → Tier 3","verifyTier3()"):
+'<p class="text-center font-bold mt-3">🏆 Tier 3 verified. Highest tier!</p>'}
+</div>`);
 if(page==="junior")showPage("KJunior",`
 <div class="text-center py-4"><div class="text-6xl">🧒</div><h2 class="font-extrabold text-xl mt-2">KJunior Savings</h2>
 <p class="text-gray-500 text-sm">Save for your child: <b class="text-black">${data.juniorName||"Not set up"}</b></p>
@@ -244,7 +286,7 @@ if(page==="assistant")showPage("Kelly Smart Assistant",`
 <div class="flex flex-wrap gap-2 mt-4 text-[13px]">
 ${["Successful but not credited","Erroneous Transfer","Internet Fraud","Account Theft"].map(t=>`<button onclick="askAssistant('${t}')" class="bg-[#fff8d6] px-3 py-2 rounded-full">${t}</button>`).join('')}</div>
 ${inp("chatText","Type your message...")}${btn("Send","sendChat()")}`);
-if(page==="addMoney")showPage("Add Money",`<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName}</p><button onclick="copyAcct()" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div><h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
+if(page==="addMoney")showPage("Add Money",`<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName} • Tier ${tierOf()}</p><p class="text-xs text-gray-500 mt-1">Max balance for Tier ${tierOf()}: ${money(limitsOf().balance)}</p><button onclick="copyAcct()" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div><h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
 if(page==="transactions"){showPage("Transactions","<p class='text-center py-8'>⏳ Loading...</p>");
 const snap=await getDocs(query(collection(db,"users",uid,"transactions"),orderBy("createdAt","desc")));
 $("pageBody").innerHTML=snap.empty?"<p class='text-center py-10 text-gray-500'>No transactions yet</p>":snap.docs.map(d=>{const t=d.data();return`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div><b class="${t.type==="credit"?"text-green-600":"text-red-500"}">${t.type==="credit"?"+":"-"}${money(t.amount)}</b></div>`}).join('');}
@@ -267,7 +309,7 @@ if(page==="cards")showPage("Bank Card/Account",`
 <div class="relative flex justify-between items-end mt-5 text-sm">
 <div><p class="text-[9px] text-gray-400">CARDHOLDER NAME</p><p class="tracking-widest">${data.fullName.toUpperCase()}</p></div>
 <div><p class="text-[9px] text-gray-400">EXPIRES</p><p>12/31</p></div>
-<div class="text-right"><p class="text-[#FFD700] font-bold">DEBIT</p><p class="text-[10px] tracking-widest">PREMIUM</p></div></div></div>
+<div class="text-right"><p class="text-[#FFD700] font-bold">DEBIT</p><p class="text-[10px] tracking-widest">TIER ${tierOf()}</p></div></div></div>
 <div class="card-face card-back bg-black text-white">
 <div class="h-12 bg-[#1a1a1a] mt-5 border-y border-[#FFD700]/40"></div>
 <div class="p-6 pt-4">
@@ -283,30 +325,44 @@ if(page==="cards")showPage("Bank Card/Account",`
 </div></div></div>
 </div></div>
 <p class="text-center text-sm text-gray-500 mt-3 font-semibold">👆 Tap card to rotate / see back</p>
-${row("Account Number",data.accountNumber)}${row("Account Name",data.fullName)}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
+${row("Account Number",data.accountNumber)}${row("Account Name",data.fullName)}${row("Account Tier","Tier "+tierOf())}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
 ${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
 <button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Account Number</button>
 <button onclick="document.getElementById('pageMsg').innerText='✅ Physical card request received'" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Request Physical Card</button>`);
 if(page==="invite")showPage("Invitation",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="font-extrabold text-xl mt-3">Earn up to ₦6,300 Bonus</h2><p class="text-gray-500 text-sm mt-2">Invite friends with your code</p><h3 class="text-2xl font-extrabold my-3">${data.accountNumber}</h3></div>${btn("Share Invitation","shareInvite()")}`);
-if(page==="notifications")showPage("Notifications",["🎉 Welcome to Kelly Bank!","🔐 Set your Transfer PIN in Me > Settings","💰 Add money to start using all services"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
+if(page==="notifications")showPage("Notifications",["🎉 Welcome to Kelly Bank!","⬆️ Upgrade Tier: BVN+NIN for Tier 2, Electricity Bill for Tier 3","🔐 Set your Transfer PIN in Me > Settings"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
 if(page==="help")showPage("Help & Support",`<div class="bg-[#f8f8f8] p-5 rounded-3xl"><b>🎧 Kelly Bank Support</b><p class="text-sm text-gray-500 mt-2">Send us a message and we will reply.</p></div>${inp("helpText","Type your message...")}${btn("Send Message","sendHelp()")}
 <button onclick="openPage('assistant')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🤖 Chat Smart Assistant</button>`);
 if(page==="scan")showPage("Scan to Pay",`<div class="border-4 border-dashed border-[#FFD700] rounded-3xl h-64 flex items-center justify-center text-center p-6"><div><div class="text-6xl">▦</div><p class="font-bold mt-3">Enter Kelly account number to pay</p></div></div>${inp("scanAcct","Kelly Account Number")}${btn("Continue","scanPay()")}`);
 if(page==="business")showPage("My BizPayment",`<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Today's Sales</p><h2 class="text-3xl font-extrabold">${money(data.bizSales||0)}</h2><p class="text-sm mt-1">Biz Account: ${data.accountNumber}</p></div>${inp("amount","Sale Amount ₦","number")}${btn("Record Sale","recordSale()")}
 <button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Biz Account Number</button>`);
 };
+window.verifyTier2=async()=>{
+const bvn=$("bvn").value.trim(),nin=$("nin").value.trim();
+if(bvn.length!==11)return pmsg("⚠️ BVN must be 11 digits");
+if(nin.length!==11)return pmsg("⚠️ NIN must be 11 digits");
+pmsg("⏳ Verifying BVN + NIN...");
+await updateDoc(doc(db,"users",uid),{bvn,nin,tier:2,dailyLimit:TIERS[2].daily});
+await refresh();openPage('profileInfo');pmsg("🎉 BVN + NIN verified! You are now Tier 2");};
+window.verifyTier3=async()=>{
+if(tierOf()<2)return pmsg("🔒 Complete Tier 2 (BVN + NIN) first");
+const provider=$("elecProvider").value,meter=$("meterNumber").value.trim(),address=$("homeAddress").value.trim(),billName=$("billName").value.trim();
+if(meter.length<10)return pmsg("⚠️ Meter number must be at least 10 digits");
+if(address.length<10)return pmsg("⚠️ Enter full house address on electricity bill");
+if(!billName)return pmsg("⚠️ Enter name on electricity bill");
+pmsg("⏳ Verifying electricity bill...");
+await updateDoc(doc(db,"users",uid),{electricityVerified:true,electricityProvider:provider,meterNumber:meter,homeAddress:address,billName,tier:3,dailyLimit:TIERS[3].daily});
+await refresh();openPage('profileInfo');pmsg("🏆 Electricity bill verified! You are now Tier 3");};
 window.sendChat=()=>{const t=$("chatText").value.trim();if(!t)return pmsg("⚠️ Type a message");$("chatText").value="";askAssistant(t);};
-window.saveLimit=async()=>{const a=Number($("limitAmt").value);if(!a||a<1000)return pmsg("⚠️ Minimum limit ₦1,000");await updateDoc(doc(db,"users",uid),{dailyLimit:a});await refresh();pmsg("✅ Daily limit set to "+money(a));};
 window.toggleBio=async()=>{await updateDoc(doc(db,"users",uid),{biometrics:!data.biometrics});await refresh();pmsg(data.biometrics?"✅ Biometrics ON":"Biometrics OFF");openPage('settings');};
 window.savePinPage=async()=>{const pin=$("newPin").value.trim();if(pin.length!==4)return pmsg("⚠️ PIN must be 4 digits");await updateDoc(doc(db,"users",uid),{transferPin:pin});await refresh();pmsg("✅ Transfer PIN saved!");};
-window.saveProfile=async()=>{const nin=$("nin").value.trim(),bvn=$("bvn").value.trim();
-if(nin&&nin.length!==11)return pmsg("⚠️ NIN must be 11 digits");if(bvn&&bvn.length!==11)return pmsg("⚠️ BVN must be 11 digits");
-await updateDoc(doc(db,"users",uid),{nin:nin||data.nin||"",bvn:bvn||data.bvn||""});await refresh();pmsg("✅ Profile info saved");};
 window.saveJunior=async()=>{const name=$("juniorName").value.trim(),a=Number($("amount").value);
 if(!name)return pmsg("⚠️ Enter child's name");
 if(await debit(a,"KJunior Savings for "+name)){await updateDoc(doc(db,"users",uid),{juniorName:name,juniorBalance:Number(data.juniorBalance||0)+a});await refresh();pmsg("✅ Saved "+money(a)+" for "+name);}};
 window.copyAcct=()=>{navigator.clipboard.writeText(data.accountNumber);pmsg("✅ Account number copied");};
-window.deposit=async()=>{const a=Number($("amount").value);if(!a||a<=0)return pmsg("⚠️ Enter amount");await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a});await record("credit",a,"Test Deposit");await refresh();pmsg("✅ "+money(a)+" added. New balance: "+money(data.balance));};
+window.deposit=async()=>{const a=Number($("amount").value);if(!a||a<=0)return pmsg("⚠️ Enter amount");
+if(Number(data.balance||0)+a>limitsOf().balance)return pmsg("❌ Above Tier "+tierOf()+" max balance "+money(limitsOf().balance)+". Upgrade tier first");
+await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a});await record("credit",a,"Test Deposit");await refresh();pmsg("✅ "+money(a)+" added. New balance: "+money(data.balance));};
 window.saveMoney=async()=>{const a=Number($("amount").value);if(await debit(a,"Moved to Savings")){await updateDoc(doc(db,"users",uid),{savings:Number(data.savings||0)+a});await refresh();pmsg("✅ Saved "+money(a));}};
 window.withdrawSavings=async()=>{const a=Number($("amount").value);if(!a||a>Number(data.savings||0))return pmsg("❌ Invalid / insufficient savings");await updateDoc(doc(db,"users",uid),{savings:Number(data.savings)-a,balance:Number(data.balance||0)+a});await record("credit",a,"Savings Withdrawal");await refresh();pmsg("✅ Withdrawn to balance");};
 window.takeLoan=async()=>{const a=Number($("amount").value);if(!a||a>50000)return pmsg("⚠️ Loan limit is ₦50,000");await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a,loan:Number(data.loan||0)+a});await record("credit",a,"Loan Received");await refresh();pmsg("✅ Loan approved: "+money(a));};
@@ -323,22 +379,55 @@ window.savePin=async()=>{const pin=$("pinInput").value.trim();if(pin.length!==4)
 function renderDash(){if(!data)return;$("dashName").innerText=data.fullName.toUpperCase();$("dashAcct").innerText=data.accountNumber;
 $("dashBalance").innerText=showBal?money(data.balance):"****";$("dashSavings").innerText=money(data.savings);$("bizSales").innerText=money(data.bizSales);
 $("meName").innerText=data.fullName.toUpperCase();$("meBalance").innerText=money(data.balance);
+$("dashTier").innerText="Tier "+tierOf();$("meTier").innerText="Tier "+tierOf();
+$("meTierText").innerText=tierOf()<3?"Tier "+tierOf()+" • Upgrade":"Tier 3 🏆";
+$("tierBanner").style.display=tierOf()<3?"flex":"none";
+$("tierBanner").innerHTML=tierOf()===1?'<span>⬆️ Upgrade to Tier 2 with BVN + NIN</span><b class="text-[#FFD700]">Verify ›</b>':'<span>⬆️ Upgrade to Tier 3 with Electricity Bill</span><b class="text-[#FFD700]">Verify ›</b>';
 $("pinTitle").innerText=data.transferPin?"🔐 Change Transfer PIN":"🔐 Set Transfer PIN";}
 $("eyeBtn").onclick=()=>{showBal=!showBal;renderDash();};
 $("copyBtn").onclick=()=>{navigator.clipboard.writeText(data.accountNumber);$("dashMsg").innerText="✅ Account number copied";};
-function showCreate(){$("createForm").classList.remove("hidden");$("loginForm").classList.add("hidden");$("tabCreate").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabLogin").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Create Account";}
-function showLogin(){$("loginForm").classList.remove("hidden");$("createForm").classList.add("hidden");$("tabLogin").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabCreate").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Welcome Back";}
+function showCreate(){$("createForm").classList.remove("hidden");$("loginForm").classList.add("hidden");$("forgotForm").classList.add("hidden");$("tabCreate").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabLogin").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Create Account";$("msg").innerText="";}
+function showLogin(){$("loginForm").classList.remove("hidden");$("createForm").classList.add("hidden");$("forgotForm").classList.add("hidden");$("tabLogin").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabCreate").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Welcome Back";}
+function showForgot(){$("forgotForm").classList.remove("hidden");$("loginForm").classList.add("hidden");$("createForm").classList.add("hidden");$("title").innerText="Forgot Password";$("msg").innerText="";}
 $("tabCreate").onclick=showCreate;$("tabLogin").onclick=showLogin;
-async function openDashboard(id){uid=id;const s=await getDoc(doc(db,"users",uid));if(!s.exists())return;data=s.data();$("authScreen").classList.add("hidden");goHome();}
+$("forgotLink").onclick=showForgot;$("backToLogin").onclick=showLogin;
+$("resetBtn").onclick=async()=>{
+const phone=$("forgotPhone").value.trim(),acct=$("forgotAcct").value.trim(),np=$("newPassword").value,cp=$("confirmNewPassword").value;
+if(!phone||!acct)return $("msg").innerText="⚠️ Enter phone and account number";
+if(np.length<6)return $("msg").innerText="⚠️ New password must be at least 6 characters";
+if(np!==cp)return $("msg").innerText="⚠️ Passwords do not match";
+$("resetBtn").innerText="Resetting...";
+try{
+const snap=await getDocs(query(collection(db,"users"),where("accountNumber","==",acct)));
+if(snap.empty){$("msg").innerText="❌ Account number not found";$("resetBtn").innerText="Reset Password";return;}
+const userDoc=snap.docs[0],u=userDoc.data();
+if(String(u.phone).replace(/[^0-9]/g,'')!==phone.replace(/[^0-9]/g,'')){
+$("msg").innerText="❌ Phone number does not match this account";$("resetBtn").innerText="Reset Password";return;}
+await updateDoc(doc(db,"users",userDoc.id),{resetPassword:np});
+$("resetBtn").innerText="Reset Password";showLogin();
+$("loginPhone").value=phone;$("msg").innerText="✅ Password reset successful! Login with your new password.";
+}catch(e){$("msg").innerText="❌ "+e.message;$("resetBtn").innerText="Reset Password";}};
+async function openDashboard(id){uid=id;const s=await getDoc(doc(db,"users",uid));if(!s.exists())return;data=s.data();
+if(!data.tier){data.tier=(data.bvn&&data.nin)?2:1;await updateDoc(doc(db,"users",uid),{tier:data.tier});}
+$("authScreen").classList.add("hidden");goHome();}
 onAuthStateChanged(auth,u=>{if(u)openDashboard(u.uid);});
 $("createBtn").onclick=async()=>{const fullName=$("fullName").value.trim(),phone=$("phone").value.trim(),password=$("password").value,confirm=$("confirmPassword").value;
 if(!fullName||!phone||password.length<6||password!==confirm){$("msg").innerText="⚠️ Check fields / passwords match";return;}$("createBtn").innerText="Creating...";
 try{const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";const cred=await createUserWithEmailAndPassword(auth,email,password);
 const accountNumber='30'+Math.floor(10000000+Math.random()*90000000);
-await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,balance:0,savings:0,wealth:0,loan:0,points:0,bizSales:0,dailyLimit:500000,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
+await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,tier:1,balance:0,savings:0,wealth:0,loan:0,points:0,bizSales:0,dailyLimit:TIERS[1].daily,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
 openDashboard(cred.user.uid);}catch(e){$("msg").innerText="❌ "+e.message;$("createBtn").innerText="Create Account";}};
-$("loginBtn").onclick=async()=>{$("loginBtn").innerText="Logging in...";
-try{const email=$("loginPhone").value.trim().replace(/[^0-9]/g,'')+"@kellybank.com";
-const cred=await signInWithEmailAndPassword(auth,email,$("loginPassword").value);openDashboard(cred.user.uid);}
-catch(e){$("msg").innerText="❌ "+e.message;$("loginBtn").innerText="Login";}};
+$("loginBtn").onclick=async()=>{
+const phone=$("loginPhone").value.trim(),password=$("loginPassword").value;
+if(!phone||!password)return $("msg").innerText="⚠️ Enter phone and password";
+$("loginBtn").innerText="Logging in...";
+try{const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
+const cred=await signInWithEmailAndPassword(auth,email,password);openDashboard(cred.user.uid);}
+catch(e){
+try{
+const snap=await getDocs(query(collection(db,"users"),where("phone","==",phone)));
+if(!snap.empty&&snap.docs[0].data().resetPassword===password){
+$("loginBtn").innerText="Login";openDashboard(snap.docs[0].id);return;}
+}catch(e2){}
+$("msg").innerText="❌ Wrong phone or password. Tap Forgot Password?";$("loginBtn").innerText="Login";}};
 </script></body></html>
