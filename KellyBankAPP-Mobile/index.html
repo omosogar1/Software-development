@@ -239,9 +239,9 @@ ${inp("amount","Amount to Save ₦","number")}${inp("payPin","Transfer PIN","pas
 ${btn("Save for Child","saveJunior()")}`);
 if(page==="ussd")showPage("Kelly USSD",`
 <div class="bg-black text-white p-6 rounded-3xl text-center"><p class="text-[#FFD700] font-bold">Dial this code without internet</p>
-<h2 class="text-3xl font-extrabold my-3">*955#</h2><p class="text-sm">From your registered number ${data.phone}</p></div>
-${[["*955*1#","Check Balance"],["*955*2#","Transfer Money"],["*955*3#","Buy Airtime"],["*955*4#","Buy Data"]].map(x=>`<button onclick="navigator.clipboard.writeText('${x[0]}');document.getElementById('pageMsg').innerText='✅ Copied ${x[0]}'" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${x[1]}</span><b>${x[0]} 📋</b></button>`).join('')}
-<a href="tel:*955%23" class="block text-center w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Dial *955# Now</a>`);
+<h2 class="text-3xl font-extrabold my-3">*53559#</h2><p class="text-sm">From your registered number ${data.phone}</p></div>
+${[["*53559*1#","Check Balance"],["*53559*2#","Transfer Money"],["*53559*3#","Buy Airtime"],["*53559*4#","Buy Data"]].map(x=>`<button onclick="navigator.clipboard.writeText('${x[0]}');document.getElementById('pageMsg').innerText='✅ Copied ${x[0]}'" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${x[1]}</span><b>${x[0]} 📋</b></button>`).join('')}
+<a href="tel:*53559%23" class="block text-center w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Dial *53559# Now</a>`);
 if(page==="assistant")showPage("Kelly Smart Assistant",`
 <div id="chatBox"><div class="bg-[#f2f3f5] p-3 rounded-2xl mr-10">🤖 Hello ${data.fullName.split(' ')[0]}, how can I help you today?</div></div>
 <div class="flex flex-wrap gap-2 mt-4 text-[13px]">
