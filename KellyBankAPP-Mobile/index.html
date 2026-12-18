@@ -145,13 +145,27 @@
 <button data-nav="me" onclick="openMe()">👤<br>Me</button>
 </div>
 
+<!-- TRANSFER PIN POPUP: SHOWS WHEN YOU CLICK PAY NOW -->
+<div id="pinModal" class="hidden fixed inset-0 z-[100] bg-black/60 flex items-end md:items-center justify-center px-3 pb-3 md:pb-0">
+<div class="bg-white w-full max-w-[430px] rounded-[28px] p-6 text-center shadow-2xl">
+<div class="w-16 h-16 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-3xl">🔐</div>
+<h2 class="text-xl font-extrabold mt-3">Enter Transfer PIN</h2>
+<p id="pinModalText" class="text-sm text-gray-500 mt-1">Confirm this payment</p>
+<input id="pinModalInput" type="password" inputmode="numeric" maxlength="4" placeholder="****"
+class="w-full text-center text-3xl tracking-[14px] px-5 py-4 rounded-2xl bg-[#f2f3f5] border-2 border-[#FFD700] mt-5"
+onkeydown="if(event.key==='Enter')confirmPinModal()">
+<p id="pinModalMsg" class="text-sm font-bold mt-3 min-h-[20px]"></p>
+<button id="pinConfirmBtn" onclick="confirmPinModal()" class="w-full py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Confirm Payment</button>
+<button onclick="closePinModal()" class="w-full mt-3 py-3 rounded-full bg-[#f2f3f5] font-extrabold">Cancel</button>
+</div></div>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,getDocs,query,where,orderBy,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let uid=null,data=null,showBal=true,currentService='',returnTo='dashboard',lastReceipt='';
+let uid=null,data=null,showBal=true,currentService='',returnTo='dashboard',lastReceipt='',pendingPinAction=null;
 const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
 const inp=(id,ph,type="text",val="")=>`<input id="${id}" type="${type}" value="${val}" placeholder="${ph}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">`;
 const btn=(txt,fn)=>`<button onclick="${fn}" class="w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">${txt}</button>`;
@@ -188,10 +202,30 @@ window.closePage=()=>{hideAll();renderDash();
  if(returnTo==='me'){$("meScreen").classList.remove("hidden");setNav("me");}
  else if(returnTo==='more'){$("allService").classList.remove("hidden");setNav("home");}
  else{$("dashboard").classList.remove("hidden");setNav("home");}};
-const pmsg=t=>$("pageMsg").innerText=t;
+const pmsg=t=>{$("pageMsg").innerText=t;if(!$("pinModal").classList.contains("hidden"))$("pinModalMsg").innerText=t;};
 async function record(type,amount,desc){await addDoc(collection(db,"users",uid,"transactions"),{type,amount,desc,createdAt:Date.now()});}
 async function refresh(){const s=await getDoc(doc(db,"users",uid));data=s.data();renderDash();}
-function checkPin(){if(!data.transferPin){pmsg("⚠️ Set Transfer PIN first: Me > Settings");return false;}if($("payPin").value!==data.transferPin){pmsg("❌ Wrong PIN");return false;}return true;}
+function enteredPin(){
+if(!$("pinModal").classList.contains("hidden"))return $("pinModalInput").value.trim();
+return $("payPin")?$("payPin").value.trim():"";}
+function checkPin(){
+if(!data.transferPin){pmsg("⚠️ Set Transfer PIN first: Me > Settings");return false;}
+if(enteredPin()!==data.transferPin){pmsg("❌ Wrong PIN");return false;}return true;}
+window.openPinModal=(text,action)=>{
+if(!data.transferPin){pmsg("⚠️ Set Transfer PIN first: Me > Settings");return;}
+pendingPinAction=action;$("pinModalText").innerText=text;
+$("pinModalInput").value="";$("pinModalMsg").innerText="";
+$("pinConfirmBtn").innerText="Confirm Payment";$("pinConfirmBtn").disabled=false;
+$("pinModal").classList.remove("hidden");
+setTimeout(()=>$("pinModalInput").focus(),100);};
+window.closePinModal=()=>{$("pinModal").classList.add("hidden");pendingPinAction=null;};
+window.confirmPinModal=async()=>{
+if($("pinModalInput").value.trim().length!==4)return pmsg("⚠️ Enter your 4-digit PIN");
+if(!checkPin())return;
+$("pinConfirmBtn").innerText="Processing...";$("pinConfirmBtn").disabled=true;
+const action=pendingPinAction;
+try{await action();}
+catch(e){pmsg("❌ "+e.message);$("pinConfirmBtn").innerText="Confirm Payment";$("pinConfirmBtn").disabled=false;}};
 function checkLimits(amount){const l=limitsOf();
 if(amount>l.single){pmsg("❌ Above your Tier "+tierOf()+" single limit "+money(l.single)+". Upgrade tier in Me > Profile Info");return false;}
 if(amount>l.daily){pmsg("❌ Above your Tier "+tierOf()+" daily limit "+money(l.daily)+". Upgrade tier in Me > Profile Info");return false;}
@@ -202,6 +236,7 @@ if(!checkPin())return false;
 if(amount>Number(data.balance||0)){pmsg("❌ Insufficient balance. Add Money first");return false;}
 await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});await record("debit",amount,desc);await refresh();return true;}
 window.showReceipt=(title,amount,receiver,detail)=>{
+closePinModal();
 const ref="KB"+Date.now().toString().slice(-10),date=new Date().toLocaleString();
 lastReceipt=`KELLY BANK RECEIPT\n${title} Successful\nAmount: ${money(amount)}\nReceiver: ${receiver}\nDetails: ${detail}\nSender: ${data.fullName} (${data.accountNumber})\nReference: ${ref}\nDate: ${date}\nNew Balance: ${money(data.balance)}`;
 showPage("Receipt",`
@@ -247,25 +282,30 @@ if(name==="To Bank")detail="Bank Account Number";
 if(name==="Betting")detail="Betting User ID";
 if(name==="Electricity")detail="Meter Number";
 if(name==="TV")detail="Smartcard / IUC Number";
-showPage(name,`<div class="max-w-[620px] mx-auto">${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}${inp("detail",detail)}${name==="To Bank"?inp("acctName","Receiver Name"):""}${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Pay Now","payService()")}<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)} • Tier ${tierOf()} limit: ${money(limitsOf().single)}</p></div>`);};
-window.payService=async()=>{const amount=Number($("amount").value),detail=$("detail").value.trim(),provider=$("provider").value;
-if(!detail)return pmsg("⚠️ Enter receiver / customer details");
-if(currentService==="To Kelly"){
- if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");if(!checkLimits(amount))return;if(!checkPin())return;
- if(amount>Number(data.balance||0))return pmsg("❌ Insufficient balance");pmsg("⏳ Processing...");
- try{const snap=await getDocs(query(collection(db,"users"),where("accountNumber","==",detail)));
-  if(snap.empty)return pmsg("❌ Kelly account not found");const r=snap.docs[0];
-  if(r.id===uid)return pmsg("⚠️ You cannot transfer to yourself");
-  await runTransaction(db,async tx=>{const me=await tx.get(doc(db,"users",uid)),them=await tx.get(doc(db,"users",r.id));
-   tx.update(doc(db,"users",uid),{balance:Number(me.data().balance)-amount});
-   tx.update(doc(db,"users",r.id),{balance:Number(them.data().balance||0)+amount});});
-  await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");await refresh();
-  showReceipt("Transfer to Kelly",amount,r.data().fullName,"Kelly Bank • "+detail);
- }catch(e){pmsg("❌ "+e.message);}return;}
+showPage(name,`<div class="max-w-[620px] mx-auto">${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}${inp("detail",detail)}${name==="To Bank"?inp("acctName","Receiver Name"):""}${inp("amount","Amount ₦","number")}${btn("Pay Now","payService()")}<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)} • Tier ${tierOf()} limit: ${money(limitsOf().single)}<br>🔐 Transfer PIN will show after you click Pay Now</p></div>`);};
+window.payService=()=>{
+const amount=Number($("amount").value),detail=$("detail").value.trim(),provider=$("provider").value;
 const receiverName=currentService==="To Bank"&&$("acctName").value.trim()?$("acctName").value.trim():provider;
-pmsg("⏳ Processing...");
+if(!detail)return pmsg("⚠️ Enter receiver / customer details");
+if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");
+if(!checkLimits(amount))return;
+if(amount>Number(data.balance||0))return pmsg("❌ Insufficient balance. Add Money first");
+openPinModal(`Pay ${money(amount)} for ${currentService} to ${detail}`,async()=>{
+if(currentService==="To Kelly"){
+ const snap=await getDocs(query(collection(db,"users"),where("accountNumber","==",detail)));
+ if(snap.empty){pmsg("❌ Kelly account not found");$("pinConfirmBtn").innerText="Confirm Payment";$("pinConfirmBtn").disabled=false;return;}
+ const r=snap.docs[0];
+ if(r.id===uid){pmsg("⚠️ You cannot transfer to yourself");$("pinConfirmBtn").innerText="Confirm Payment";$("pinConfirmBtn").disabled=false;return;}
+ await runTransaction(db,async tx=>{const me=await tx.get(doc(db,"users",uid)),them=await tx.get(doc(db,"users",r.id));
+  tx.update(doc(db,"users",uid),{balance:Number(me.data().balance)-amount});
+  tx.update(doc(db,"users",r.id),{balance:Number(them.data().balance||0)+amount});});
+ await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");await refresh();
+ showReceipt("Transfer to Kelly",amount,r.data().fullName,"Kelly Bank • "+detail);
+ return;}
 if(await debit(amount,currentService+" - "+provider+" - "+detail))
-showReceipt(currentService,amount,receiverName,provider+" • "+detail);};
+showReceipt(currentService,amount,receiverName,provider+" • "+detail);
+else{$("pinConfirmBtn").innerText="Confirm Payment";$("pinConfirmBtn").disabled=false;}
+});};
 window.openAssistant=topic=>{openPage('assistant');setTimeout(()=>askAssistant(topic),50);};
 window.askAssistant=async topic=>{
 const answers={"Successful but not credited":"Please share the amount, date and sender name. If money left the sender and no credit after 24 hours, we will trace it with the session ID.",
