@@ -1,186 +1,295 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kelly Bank</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}</style>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelly Bank</title><script src="https://cdn.tailwindcss.com"></script>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,select{outline:none}</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
 <!-- AUTH -->
 <div id="authScreen" class="max-w-[400px] mx-auto pt-10 px-4">
-  <div class="flex flex-col items-center mb-6">
-    <div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">🛡️</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY BANK</div></div></div>
-    <h1 id="title" class="text-3xl font-extrabold">Create Account</h1>
-  </div>
-  <div class="flex bg-white rounded-2xl p-1 mb-6">
-    <button id="tabCreate" class="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm">Create Account</button>
-    <button id="tabLogin" class="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm">Login</button>
-  </div>
-  <div id="createForm" class="space-y-4">
-    <input id="fullName" placeholder="Full Name e.g Kelly Osaro" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
-    <input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
-    <input id="password" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
-    <input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
-    <button id="createBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Create Account</button>
-  </div>
-  <div id="loginForm" class="space-y-4 hidden">
-    <input id="loginPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
-    <input id="loginPassword" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border outline-none">
-    <button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login</button>
-  </div>
-  <p id="msg" class="text-center text-sm mt-4"></p>
-</div>
+<div class="flex flex-col items-center mb-6">
+<div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">🛡️</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY BANK</div></div></div>
+<h1 id="title" class="text-3xl font-extrabold">Create Account</h1></div>
+<div class="flex bg-white rounded-2xl p-1 mb-6">
+<button id="tabCreate" class="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm">Create Account</button>
+<button id="tabLogin" class="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm">Login</button></div>
+<div id="createForm" class="space-y-4">
+<input id="fullName" placeholder="Full Name e.g Kelly Osaro" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="password" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<button id="createBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Create Account</button></div>
+<div id="loginForm" class="space-y-4 hidden">
+<input id="loginPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="loginPassword" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login</button></div>
+<p id="msg" class="text-center text-sm mt-4"></p></div>
 
 <!-- DASHBOARD -->
 <div id="dashboard" class="max-w-[430px] mx-auto hidden pb-24 px-3">
-  <div class="flex justify-between items-center py-4 px-1">
-    <div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><h2 class="font-bold">Hi, <span id="dashName">Kelly</span></h2></div>
-    <div class="flex gap-5 text-xl"><button onclick="soon()">🎧</button><button onclick="soon()">▦</button><button onclick="soon()" class="relative">🔔<span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] px-1 rounded-full">99</span></button></div>
-  </div>
+<div class="flex justify-between items-center py-4 px-1">
+<div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><h2 class="font-bold">Hi, <span id="dashName">Kelly</span></h2></div>
+<div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('scan')">▦</button><button onclick="openPage('notifications')" class="relative">🔔<span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] px-1 rounded-full">3</span></button></div></div>
 
-  <div class="rounded-3xl p-5 bg-gradient-to-br from-[#FFD700] to-[#B8860B] shadow">
-    <div class="flex justify-between"><p class="font-semibold">🛡️ Available <button id="eyeBtn">👁️</button></p><button id="copyBtn" class="border border-black/30 px-4 py-2 rounded-full font-bold">+ Add Money</button></div>
-    <h1 id="dashBalance" class="text-3xl font-extrabold my-3">₦0.00</h1>
-    <div class="flex justify-between text-sm font-semibold"><p>KELLY BANK • <span id="dashAcct">30--------</span></p><p>Earned Today ₦0.00</p></div>
-  </div>
-  <button onclick="soon()" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-b-2xl text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
-  <button onclick="soon()" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm"><span>🏪 Business Service - Today's Sales: <b class="text-[#B8860B]">₦0.00</b></span><span>›</span></button>
+<div class="rounded-3xl p-5 bg-gradient-to-br from-[#FFD700] to-[#B8860B] shadow">
+<div class="flex justify-between"><p class="font-semibold">🛡️ Available <button id="eyeBtn">👁️</button></p><button onclick="openPage('addMoney')" class="border border-black/30 px-4 py-2 rounded-full font-bold">+ Add Money</button></div>
+<h1 id="dashBalance" class="text-3xl font-extrabold my-3">₦0.00</h1>
+<div class="flex justify-between text-sm font-semibold"><button id="copyBtn">KELLY BANK • <span id="dashAcct">30--------</span> 📋</button><p>Savings <span id="dashSavings">₦0.00</span></p></div></div>
 
-  <div class="grid grid-cols-4 bg-white rounded-3xl mt-3 py-5 text-center text-sm font-semibold">
-    <button onclick="soon()"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">K</div><p class="mt-2">To Kelly</p></button>
-    <button onclick="soon()"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🏦</div><p class="mt-2">To Bank</p></button>
-    <button onclick="soon()"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🪙</div><p class="mt-2">Save</p></button>
-    <button onclick="soon()"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🤲</div><p class="mt-2">Loan</p></button>
-  </div>
+<button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-b-2xl text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
+<button onclick="openPage('business')" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm"><span>🏪 Business Service - Today's Sales: <b id="bizSales" class="text-[#B8860B]">₦0.00</b></span><span>›</span></button>
 
-  <div class="grid grid-cols-4 gap-y-6 bg-white rounded-3xl mt-3 py-6 text-center text-sm">
-    <button onclick="soon()">📞<p class="mt-1">Airtime</p></button>
-    <button onclick="soon()">⇅<p class="mt-1">Data</p></button>
-    <button onclick="soon()">⚽<p class="mt-1">Betting</p></button>
-    <button onclick="soon()">📺<p class="mt-1">TV</p></button>
-    <button onclick="soon()">🔒<p class="mt-1">Fixed</p></button>
-    <button onclick="soon()">💰<p class="mt-1">Loan Center</p></button>
-    <button onclick="soon()">👥<p class="mt-1">Invitation</p></button>
-    <button id="moreBtn">▦<p class="mt-1">More</p></button>
-  </div>
+<div class="grid grid-cols-4 bg-white rounded-3xl mt-3 py-5 text-center text-sm font-semibold">
+<button onclick="openService('To Kelly')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">K</div><p class="mt-2">To Kelly</p></button>
+<button onclick="openService('To Bank')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🏦</div><p class="mt-2">To Bank</p></button>
+<button onclick="openPage('save')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🪙</div><p class="mt-2">Save</p></button>
+<button onclick="openPage('loan')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🤲</div><p class="mt-2">Loan</p></button></div>
 
-  <div class="bg-gradient-to-r from-[#fff8d6] to-white rounded-3xl mt-3 p-5">
-    <h3 class="font-extrabold">Big Friday, Bigger Returns!</h3><div class="border-t border-dashed my-4"></div>
-    <div class="flex justify-between"><div><b>Fixed Savings</b><p class="text-xs text-gray-500">Save & earn up to 25% p.a. returns</p></div><button onclick="soon()" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div>
-  </div>
-  <div class="flex justify-between bg-white rounded-3xl mt-3 p-5">
-    <div><b>Share Kelly Bank with Others</b><p class="text-xs text-gray-500">Help a loved one get their own account in minutes</p></div>
-    <button onclick="soon()" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button>
-  </div>
-  <p id="dashMsg" class="text-center text-sm mt-4 font-bold"></p>
+<div class="grid grid-cols-4 gap-y-6 bg-white rounded-3xl mt-3 py-6 text-center text-sm">
+<button onclick="openService('Airtime')">📞<p class="mt-1">Airtime</p></button>
+<button onclick="openService('Data')">⇅<p class="mt-1">Data</p></button>
+<button onclick="openService('Betting')">⚽<p class="mt-1">Betting</p></button>
+<button onclick="openService('TV')">📺<p class="mt-1">TV</p></button>
+<button onclick="openPage('save')">🔒<p class="mt-1">Fixed</p></button>
+<button onclick="openPage('loan')">💰<p class="mt-1">Loan Center</p></button>
+<button onclick="openPage('invite')">👥<p class="mt-1">Invitation</p></button>
+<button onclick="openMore()">▦<p class="mt-1">More</p></button></div>
 
-  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
-    <button class="font-extrabold">🏠<br>Home</button><button onclick="soon()">🎁<br>Rewards</button><button onclick="soon()">📈<br>Wealth</button><button onclick="soon()">💳<br>Cards</button><button id="meBtn">👤<br>Me</button>
-  </div>
+<div class="bg-gradient-to-r from-[#fff8d6] to-white rounded-3xl mt-3 p-5"><h3 class="font-extrabold">Big Friday, Bigger Returns!</h3><div class="border-t border-dashed my-4"></div>
+<div class="flex justify-between"><div><b>Fixed Savings</b><p class="text-xs text-gray-500">Save & earn up to 25% p.a. returns</p></div><button onclick="openPage('save')" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div></div>
+<div class="flex justify-between bg-white rounded-3xl mt-3 p-5"><div><b>Share Kelly Bank with Others</b><p class="text-xs text-gray-500">Help a loved one get their own account</p></div><button onclick="openPage('invite')" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div>
+<p id="dashMsg" class="text-center text-sm mt-4 font-bold"></p>
+
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
+<button class="font-extrabold">🏠<br>Home</button><button onclick="openPage('rewards')">🎁<br>Rewards</button><button onclick="openPage('wealth')">📈<br>Wealth</button><button onclick="openPage('cards')">💳<br>Cards</button><button onclick="openPage('me')">👤<br>Me</button></div>
 </div>
 
-<!-- ALL SERVICE / MORE -->
+<!-- ALL SERVICE -->
 <div id="allService" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-10">
-  <div class="flex justify-between items-center py-5 sticky top-0 bg-white z-10">
-    <button id="backBtn" class="text-2xl font-bold">‹</button>
-    <h2 class="font-extrabold text-lg">All Service</h2>
-    <button onclick="soon2()" class="text-xl">🔍</button>
-  </div>
-  <div id="serviceList"></div>
+<div class="flex justify-between items-center py-5 sticky top-0 bg-white z-10"><button onclick="closeMore()" class="text-2xl font-bold">‹</button><h2 class="font-extrabold text-lg">All Service</h2><button onclick="searchService()" class="text-xl">🔍</button></div>
+<input id="searchInput" oninput="filterServices(this.value)" placeholder="Search service..." class="hidden w-full px-5 py-3 rounded-full bg-[#f2f3f5] mb-2">
+<div id="serviceList"></div>
+<h3 class="font-extrabold mt-8 mb-4">Settings</h3>
+<div class="grid grid-cols-4 gap-y-6 text-center text-[13px]">
+<button onclick="togglePin()">⚙️<p class="mt-1">Transfer PIN</p></button>
+<button onclick="logout()">🚪<p class="mt-1">Logout</p></button></div>
+<div id="pinBox" class="hidden mt-5 p-5 rounded-3xl bg-[#f2f3f5] border-2 border-[#FFD700]">
+<h3 id="pinTitle" class="font-extrabold">🔐 Set Transfer PIN</h3>
+<input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****" class="w-full text-center text-2xl tracking-[10px] px-5 py-4 rounded-2xl bg-white mt-3">
+<button onclick="savePin()" class="w-full mt-3 py-3 rounded-full bg-black text-[#FFD700] font-extrabold">Save PIN</button></div>
+<p id="serviceMsg" class="text-center text-sm mt-4 font-bold"></p></div>
 
-  <h3 class="font-extrabold mt-8 mb-4">Settings</h3>
-  <div class="grid grid-cols-4 gap-y-6 text-center text-[13px]">
-    <button id="settingsBtn">⚙️<p class="mt-1">Transfer PIN</p></button>
-    <button id="logoutBtn">🚪<p class="mt-1">Logout</p></button>
-  </div>
-  <div id="pinBox" class="hidden mt-5 p-5 rounded-3xl bg-[#f2f3f5] border-2 border-[#FFD700]">
-    <h3 id="pinTitle" class="font-extrabold">🔐 Set Transfer PIN</h3>
-    <p class="text-sm text-gray-500 my-2">Create 4-digit PIN for transfers</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****" class="w-full text-center text-2xl tracking-[10px] px-5 py-4 rounded-2xl bg-white outline-none">
-    <button id="savePinBtn" class="w-full mt-3 py-3 rounded-full bg-black text-[#FFD700] font-extrabold">Save PIN</button>
-  </div>
-  <p id="serviceMsg" class="text-center text-sm mt-4 font-bold"></p>
-</div>
+<!-- GENERIC PAGE -->
+<div id="page" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-10">
+<div class="flex items-center gap-4 py-5 sticky top-0 bg-white z-10"><button onclick="closePage()" class="text-2xl font-bold">‹</button><h2 id="pageTitle" class="font-extrabold text-lg">Page</h2></div>
+<div id="pageBody"></div><p id="pageMsg" class="text-center text-sm mt-4 font-bold"></p></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,getDocs,query,where,orderBy,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let currentUser=null,currentData=null,showBal=true;
-const $=id=>document.getElementById(id),msg=$('msg');
-window.soon=()=>$('dashMsg').innerText="🚧 Coming soon";
-window.soon2=()=>$('serviceMsg').innerText="🚧 Coming soon";
+let uid=null,data=null,showBal=true,currentService='';
+const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
+const inp=(id,ph,type="text")=>`<input id="${id}" type="${type}" placeholder="${ph}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">`;
+const btn=(txt,fn)=>`<button onclick="${fn}" class="w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">${txt}</button>`;
+const sel=(id,opts)=>`<select id="${id}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
 
-/* ALL SERVICE DATA */
+const providers={
+"Airtime":["MTN","Airtel","Glo","9mobile"],"Data":["MTN 1GB - ₦350","MTN 2GB - ₦700","Airtel 1.5GB - ₦500","Glo 2.5GB - ₦600"],
+"Betting":["SportyBet","Bet9ja","1xBet","BetKing"],"TV":["DStv","GOtv","StarTimes"],
+"To Bank":["Access Bank","GTBank","FirstBank","UBA","Zenith Bank","OPay","PalmPay","Kuda"],
+"Electricity":["Ikeja Electric","Eko Electric","Abuja Electric","PHED"],"Internet Services":["MTN","Airtel","Spectranet","Starlink"]};
+
 const sections=[
 ["Recently Used",[["🛍️","Temu"],["🎓","School & Exam"],["💳","Physical Card"],["📈","KWealth"]]],
 ["E-commerce",[["🛍️","Temu"],["🛒","AliExpress"],["🎁","Gift Cards"],["🍔","Chowdeck"]]],
 ["International Services",[["🌍","Remit"]]],
-["Bills Payment",[["🎓","Tuition Payment"],["💡","Electricity"],["☀️","Solar"],["🧾","Products and Services"],["🏫","School & Exam"],["🌐","Internet Services"],["🏦","Financial Services"],["🧾","Invoice Payments"],["🤲","Aid Grants and Donations"],["🙏","Religious"],["🏛️","Government Payments"],["🏢","Embassies"],["📺","TV(Others)"],["🛒","Shopping"],["💻","Online Shopping"],["🏪","Merchant Payments"],["📱","Blackberry"],["💳","PayChoice"],["🤝","Commerce Retail Trade"],["🎫","Prepaid Card Services"],["✈️","International Airtime"],["🚗","Transport & Toll"],["🏨","Travel & Hotel"]]],
+["Bills Payment",[["🎓","Tuition Payment"],["💡","Electricity"],["☀️","Solar"],["🧾","Products and Services"],["🏫","School & Exam"],["🌐","Internet Services"],["🏦","Financial Services"],["🧾","Invoice Payments"],["🤲","Aid Grants and Donations"],["🙏","Religious"],["🏛️","Government Payments"],["🏢","Embassies"],["📺","TV"],["🛒","Shopping"],["💻","Online Shopping"],["🏪","Merchant Payments"],["📱","Blackberry"],["💳","PayChoice"],["🤝","Commerce Retail Trade"],["🎫","Prepaid Card Services"],["✈️","International Airtime"],["🚗","Transport & Toll"],["🏨","Travel & Hotel"]]],
 ["Finance",[["📈","KWealth"],["🔒","Fixed"],["🔐","SafeBox"],["🎯","Targets"],["🪙","Spend & Save"]]],
 ["Rewards",[["📅","Daily Check In"],["🎮","Play4aChild"],["👥","Invitation"]]],
-["Others",[["💳","Physical Card"],["💳","Virtual Card"]]]
-];
-$('serviceList').innerHTML=sections.map(([title,items])=>`
-  <h3 class="font-extrabold mt-7 mb-4">${title}</h3>
-  <div class="grid grid-cols-4 gap-y-7 text-center text-[13px] leading-tight">
-    ${items.map(([icon,name])=>`<button onclick="soon2()"><div class="text-3xl">${icon}</div><p class="mt-1">${name}</p></button>`).join('')}
-  </div>`).join('');
+["Others",[["💳","Physical Card"],["💳","Virtual Card"]]]];
 
-function openMore(){$('dashboard').classList.add('hidden');$('allService').classList.remove('hidden');window.scrollTo(0,0);}
-$('moreBtn').onclick=openMore; $('meBtn').onclick=openMore;
-$('backBtn').onclick=()=>{$('allService').classList.add('hidden');$('dashboard').classList.remove('hidden');};
-$('settingsBtn').onclick=()=>{$('pinBox').classList.toggle('hidden');$('pinBox').scrollIntoView({behavior:'smooth'});};
-
-function showCreate(){$('createForm').classList.remove('hidden');$('loginForm').classList.add('hidden');$('tabCreate').className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$('tabLogin').className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$('title').innerText="Create Account";}
-function showLogin(){$('loginForm').classList.remove('hidden');$('createForm').classList.add('hidden');$('tabLogin').className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$('tabCreate').className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$('title').innerText="Welcome Back";}
-$('tabCreate').onclick=showCreate;$('tabLogin').onclick=showLogin;
-function renderBal(){$('dashBalance').innerText=showBal?"₦"+Number(currentData.balance||0).toLocaleString(undefined,{minimumFractionDigits:2}):"****";}
-$('eyeBtn').onclick=()=>{showBal=!showBal;renderBal();};
-
-async function openDashboard(uid){
-  const snap=await getDoc(doc(db,"users",uid));if(!snap.exists())return;
-  currentData=snap.data();currentUser=uid;
-  $('authScreen').classList.add('hidden');$('dashboard').classList.remove('hidden');
-  $('dashName').innerText=currentData.fullName.toUpperCase();
-  $('dashAcct').innerText=currentData.accountNumber;renderBal();
-  $('pinTitle').innerText=currentData.transferPin?"🔐 Change Transfer PIN":"🔐 Set Transfer PIN";
+function renderServices(filter=""){
+$("serviceList").innerHTML=sections.map(([t,items])=>{
+const list=items.filter(x=>x[1].toLowerCase().includes(filter.toLowerCase()));
+if(!list.length)return"";
+return`<h3 class="font-extrabold mt-7 mb-4">${t}</h3><div class="grid grid-cols-4 gap-y-7 text-center text-[13px] leading-tight">${list.map(([i,n])=>`<button onclick="openService('${n}')"><div class="text-3xl">${i}</div><p class="mt-1">${n}</p></button>`).join('')}</div>`}).join('');
 }
-onAuthStateChanged(auth,user=>{if(user)openDashboard(user.uid);});
+renderServices();
+window.filterServices=v=>renderServices(v);
+window.searchService=()=>{$("searchInput").classList.toggle("hidden");$("searchInput").focus();};
+window.openMore=()=>{$("dashboard").classList.add("hidden");$("allService").classList.remove("hidden");window.scrollTo(0,0);};
+window.closeMore=()=>{$("allService").classList.add("hidden");$("dashboard").classList.remove("hidden");renderDash();};
+window.togglePin=()=>$("pinBox").classList.toggle("hidden");
+window.logout=async()=>{await signOut(auth);location.reload();};
 
-$('createBtn').onclick=async()=>{
-  const fullName=$('fullName').value.trim(),phone=$('phone').value.trim(),password=$('password').value,confirm=$('confirmPassword').value;
-  if(!fullName||!phone||password.length<6||password!==confirm){msg.innerText="⚠️ Check fields / passwords match";msg.className="text-center text-sm mt-4 text-red-500";return;}
-  $('createBtn').innerText="Creating...";
-  try{
-    const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
-    const cred=await createUserWithEmailAndPassword(auth,email,password);
-    const accountNumber='30'+Math.floor(10000000+Math.random()*90000000);
-    await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,balance:0,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
-    openDashboard(cred.user.uid);
-  }catch(e){msg.innerText="❌ "+e.message;msg.className="text-center text-sm mt-4 text-red-500";$('createBtn').innerText="Create Account";}
+function showPage(title,html){$("dashboard").classList.add("hidden");$("allService").classList.add("hidden");$("page").classList.remove("hidden");$("pageTitle").innerText=title;$("pageBody").innerHTML=html;$("pageMsg").innerText="";window.scrollTo(0,0);}
+window.closePage=()=>{$("page").classList.add("hidden");$("dashboard").classList.remove("hidden");renderDash();};
+const pmsg=t=>$("pageMsg").innerText=t;
+
+async function record(type,amount,desc){
+await addDoc(collection(db,"users",uid,"transactions"),{type,amount,desc,createdAt:Date.now()});}
+async function refresh(){const s=await getDoc(doc(db,"users",uid));data=s.data();renderDash();}
+function checkPin(){if(!data.transferPin){pmsg("⚠️ Set Transfer PIN first: More > Settings");return false;}
+if($("payPin").value!==data.transferPin){pmsg("❌ Wrong PIN");return false;}return true;}
+
+async function debit(amount,desc){
+if(!amount||amount<=0){pmsg("⚠️ Enter valid amount");return false;}
+if(!checkPin())return false;
+if(amount>Number(data.balance||0)){pmsg("❌ Insufficient balance. Add Money first");return false;}
+await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});
+await record("debit",amount,desc);await refresh();return true;}
+
+window.openService=name=>{
+currentService=name;
+if(name==="KWealth")return openPage("wealth");
+if(name==="Fixed"||name==="SafeBox"||name==="Targets"||name==="Spend & Save")return openPage("save");
+if(name==="Daily Check In"||name==="Play4aChild")return openPage("rewards");
+if(name==="Invitation")return openPage("invite");
+if(name==="Physical Card"||name==="Virtual Card")return openPage("cards");
+let detail="Phone / Customer ID";
+if(name==="To Kelly")detail="Kelly Account Number (30xxxxxxxx)";
+if(name==="To Bank")detail="Bank Account Number";
+if(name==="Betting")detail="Betting User ID";
+if(name==="Electricity")detail="Meter Number";
+if(name==="TV")detail="Smartcard / IUC Number";
+showPage(name,`
+${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}
+${inp("detail",detail)}
+${name==="To Bank"?inp("acctName","Receiver Name"):""}
+${inp("amount","Amount ₦","number")}
+${inp("payPin","Transfer PIN","password")}
+${btn("Pay Now","payService()")}
+<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)}</p>`);};
+
+window.payService=async()=>{
+const amount=Number($("amount").value),detail=$("detail").value.trim(),provider=$("provider").value;
+if(!detail)return pmsg("⚠️ Enter receiver / customer details");
+if(currentService==="To Kelly"){
+ if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");
+ if(!checkPin())return;
+ if(amount>Number(data.balance||0))return pmsg("❌ Insufficient balance");
+ pmsg("⏳ Processing...");
+ try{
+  const q=query(collection(db,"users"),where("accountNumber","==",detail));
+  const snap=await getDocs(q); if(snap.empty)return pmsg("❌ Kelly account not found");
+  const r=snap.docs[0]; if(r.id===uid)return pmsg("⚠️ You cannot transfer to yourself");
+  await runTransaction(db,async tx=>{
+   const me=await tx.get(doc(db,"users",uid)),them=await tx.get(doc(db,"users",r.id));
+   tx.update(doc(db,"users",uid),{balance:Number(me.data().balance)-amount});
+   tx.update(doc(db,"users",r.id),{balance:Number(them.data().balance||0)+amount});});
+  await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");
+  await refresh();pmsg("✅ Transfer successful to "+r.data().fullName);
+ }catch(e){pmsg("❌ "+e.message);}
+ return;}
+pmsg("⏳ Processing...");
+if(await debit(amount,currentService+" - "+provider+" - "+detail))pmsg("✅ "+currentService+" successful!");};
+
+window.openPage=async page=>{
+if(page==="addMoney")showPage("Add Money",`
+<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName}</p>
+<button onclick="navigator.clipboard.writeText('${data.accountNumber}');document.getElementById('pageMsg').innerText='✅ Copied'" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div>
+<h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
+if(page==="transactions"){
+showPage("Transactions","<p class='text-center py-8'>⏳ Loading...</p>");
+const snap=await getDocs(query(collection(db,"users",uid,"transactions"),orderBy("createdAt","desc")));
+$("pageBody").innerHTML=snap.empty?"<p class='text-center py-10 text-gray-500'>No transactions yet</p>":
+snap.docs.map(d=>{const t=d.data();return`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div><b class="${t.type==="credit"?"text-green-600":"text-red-500"}">${t.type==="credit"?"+":"-"}${money(t.amount)}</b></div>`}).join('');}
+if(page==="save")showPage("Save / Fixed",`
+<div class="bg-black text-white p-5 rounded-3xl"><p>Savings Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.savings||0)}</h2><p class="text-sm mt-1">Earn up to 25% p.a.</p></div>
+${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}
+${btn("Save Money","saveMoney()")}
+<button onclick="withdrawSavings()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Withdraw to Balance</button>`);
+if(page==="loan")showPage("Loan Center",`
+<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Available Loan</p><h2 class="text-3xl font-extrabold">₦50,000.00</h2><p class="text-sm">Current debt: ${money(data.loan||0)}</p></div>
+${inp("amount","Loan Amount ₦","number")}${btn("Apply & Receive Loan","takeLoan()")}
+<button onclick="repayLoan()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Repay Loan</button>`);
+if(page==="rewards")showPage("Rewards",`
+<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="text-2xl font-extrabold mt-3">${data.points||0} Points</h2><p class="text-gray-500">Check in daily to earn 10 points</p></div>
+${btn("Daily Check In +10","checkIn()")}
+<button onclick="playGame()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🎮 Play4aChild - Win Points</button>`);
+if(page==="wealth")showPage("KWealth",`
+<div class="bg-black text-white p-5 rounded-3xl"><p>Investment Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.wealth||0)}</h2><p class="text-sm">Returns up to 25% p.a.</p></div>
+${inp("amount","Invest Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Invest Now","invest()")}`);
+if(page==="cards")showPage("Cards",`
+<div class="bg-gradient-to-br from-black to-[#333] text-white p-6 rounded-3xl"><p class="text-[#FFD700] font-extrabold">KELLY BANK</p><h2 class="text-xl tracking-widest my-8">5399 •••• •••• ${String(data.accountNumber).slice(-4)}</h2><div class="flex justify-between text-sm"><span>${data.fullName.toUpperCase()}</span><span>12/29</span></div></div>
+<p class="mt-4 font-bold">Status: ${data.cardFrozen?"❄️ Frozen":"✅ Active"}</p>
+${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
+<button onclick="document.getElementById('pageMsg').innerText='✅ Physical card request received'" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Request Physical Card</button>`);
+if(page==="me")showPage("Me",`
+<div class="flex items-center gap-3 py-4"><div class="w-14 h-14 rounded-full bg-black text-[#FFD700] flex items-center justify-center text-xl font-extrabold">K</div><div><b>${data.fullName}</b><p class="text-sm text-gray-500">${data.phone} • ${data.accountNumber}</p></div></div>
+${["transactions|🧾 Transactions","cards|💳 My Cards","rewards|🎁 Rewards","invite|👥 Invitation","help|🎧 Help & Support"].map(x=>{const[a,b]=x.split("|");return`<button onclick="openPage('${a}')" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-bold"><span>${b}</span><span>›</span></button>`}).join('')}
+<button onclick="closePage();openMore()" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-bold"><span>⚙️ Settings / Transfer PIN</span><span>›</span></button>
+<button onclick="logout()" class="w-full py-4 rounded-full bg-red-50 text-red-500 font-extrabold mt-5">Logout</button>`);
+if(page==="invite")showPage("Invitation",`
+<div class="text-center py-6"><div class="text-6xl">👥</div><h2 class="font-extrabold text-xl mt-3">Invite friends to Kelly Bank</h2><p class="text-gray-500 text-sm mt-2">Your invitation code</p><h3 class="text-2xl font-extrabold my-3">${data.accountNumber}</h3></div>
+${btn("Share Invitation","shareInvite()")}`);
+if(page==="notifications")showPage("Notifications",
+["🎉 Welcome to Kelly Bank!","🔐 Set your Transfer PIN in More > Settings","💰 Add money to start using all services"].map(n=>`<div class="bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</div>`).join(''));
+if(page==="help")showPage("Help & Support",`
+<div class="bg-[#f8f8f8] p-5 rounded-3xl"><b>🎧 Kelly Bank Support</b><p class="text-sm text-gray-500 mt-2">Send us a message and we will reply.</p></div>
+${inp("helpText","Type your message...")}${btn("Send Message","sendHelp()")}`);
+if(page==="scan")showPage("Scan to Pay",`
+<div class="border-4 border-dashed border-[#FFD700] rounded-3xl h-64 flex items-center justify-center text-center p-6"><div><div class="text-6xl">▦</div><p class="font-bold mt-3">Enter Kelly account number to pay</p></div></div>
+${inp("scanAcct","Kelly Account Number")}${btn("Continue","scanPay()")}`);
+if(page==="business")showPage("Business Service",`
+<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Today's Sales</p><h2 class="text-3xl font-extrabold">${money(data.bizSales||0)}</h2></div>
+${inp("amount","Sale Amount ₦","number")}${btn("Record Sale","recordSale()")}`);
 };
-$('loginBtn').onclick=async()=>{
-  const phone=$('loginPhone').value.trim(),password=$('loginPassword').value;$('loginBtn').innerText="Logging in...";
-  try{
-    const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
-    const cred=await signInWithEmailAndPassword(auth,email,password);openDashboard(cred.user.uid);
-  }catch(e){msg.innerText="❌ "+e.message;msg.className="text-center text-sm mt-4 text-red-500";$('loginBtn').innerText="Login";}
-};
-$('savePinBtn').onclick=async()=>{
-  const pin=$('pinInput').value.trim();
-  if(pin.length!==4){$('serviceMsg').innerText="⚠️ PIN must be 4 digits";return;}
-  await updateDoc(doc(db,"users",currentUser),{transferPin:pin});
-  currentData.transferPin=pin;$('pinInput').value='';
-  $('pinBox').classList.add('hidden');$('serviceMsg').innerText="✅ Transfer PIN saved!";
-};
-$('copyBtn').onclick=()=>{navigator.clipboard.writeText(currentData.accountNumber);$('dashMsg').innerText="✅ Account number copied: "+currentData.accountNumber;};
-$('logoutBtn').onclick=async()=>{await signOut(auth);location.reload();};
-</script>
-</body>
-</html>
+
+window.deposit=async()=>{const a=Number($("amount").value);if(!a||a<=0)return pmsg("⚠️ Enter amount");
+await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a});await record("credit",a,"Test Deposit");await refresh();pmsg("✅ "+money(a)+" added. New balance: "+money(data.balance));};
+window.saveMoney=async()=>{const a=Number($("amount").value);if(await debit(a,"Moved to Savings")){await updateDoc(doc(db,"users",uid),{savings:Number(data.savings||0)+a});await refresh();pmsg("✅ Saved "+money(a));}};
+window.withdrawSavings=async()=>{const a=Number($("amount").value);if(!a||a>Number(data.savings||0))return pmsg("❌ Invalid / insufficient savings");
+await updateDoc(doc(db,"users",uid),{savings:Number(data.savings)-a,balance:Number(data.balance||0)+a});await record("credit",a,"Savings Withdrawal");await refresh();pmsg("✅ Withdrawn to balance");};
+window.takeLoan=async()=>{const a=Number($("amount").value);if(!a||a>50000)return pmsg("⚠️ Loan limit is ₦50,000");
+await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a,loan:Number(data.loan||0)+a});await record("credit",a,"Loan Received");await refresh();pmsg("✅ Loan approved: "+money(a));};
+window.repayLoan=async()=>{const a=Math.min(Number($("amount").value)||0,Number(data.loan||0));if(!a)return pmsg("⚠️ Enter amount / no debt");
+if(a>Number(data.balance||0))return pmsg("❌ Insufficient balance");
+await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-a,loan:Number(data.loan)-a});await record("debit",a,"Loan Repayment");await refresh();pmsg("✅ Loan repaid "+money(a));};
+window.checkIn=async()=>{const today=new Date().toDateString();if(data.lastCheckIn===today)return pmsg("✅ Already checked in today");
+await updateDoc(doc(db,"users",uid),{points:Number(data.points||0)+10,lastCheckIn:today});await refresh();pmsg("🎉 +10 points! Total: "+data.points);};
+window.playGame=async()=>{const win=Math.floor(Math.random()*20)+1;await updateDoc(doc(db,"users",uid),{points:Number(data.points||0)+win});await refresh();pmsg("🎮 You won "+win+" points! Total: "+data.points);};
+window.invest=async()=>{const a=Number($("amount").value);if(await debit(a,"KWealth Investment")){await updateDoc(doc(db,"users",uid),{wealth:Number(data.wealth||0)+a});await refresh();pmsg("✅ Invested "+money(a));}};
+window.toggleCard=async()=>{await updateDoc(doc(db,"users",uid),{cardFrozen:!data.cardFrozen});await refresh();openPage("cards");};
+window.shareInvite=async()=>{const text="Join Kelly Bank! Use my code "+data.accountNumber;
+if(navigator.share)await navigator.share({title:"Kelly Bank",text});else{navigator.clipboard.writeText(text);pmsg("✅ Invitation copied");}};
+window.sendHelp=()=>{if(!$("helpText").value.trim())return pmsg("⚠️ Type a message");$("helpText").value="";pmsg("✅ Message sent to support");};
+window.scanPay=()=>{const a=$("scanAcct").value.trim();if(!a)return pmsg("⚠️ Enter account number");openService("To Kelly");$("detail").value=a;};
+window.recordSale=async()=>{const a=Number($("amount").value);if(!a)return pmsg("⚠️ Enter amount");
+await updateDoc(doc(db,"users",uid),{bizSales:Number(data.bizSales||0)+a,balance:Number(data.balance||0)+a});await record("credit",a,"Business Sale");await refresh();pmsg("✅ Sale recorded");};
+window.savePin=async()=>{const pin=$("pinInput").value.trim();if(pin.length!==4)return $("serviceMsg").innerText="⚠️ PIN must be 4 digits";
+await updateDoc(doc(db,"users",uid),{transferPin:pin});data.transferPin=pin;$("pinInput").value="";$("pinBox").classList.add("hidden");$("serviceMsg").innerText="✅ Transfer PIN saved!";};
+
+function renderDash(){if(!data)return;$("dashName").innerText=data.fullName.toUpperCase();$("dashAcct").innerText=data.accountNumber;
+$("dashBalance").innerText=showBal?money(data.balance):"****";$("dashSavings").innerText=money(data.savings);$("bizSales").innerText=money(data.bizSales);
+$("pinTitle").innerText=data.transferPin?"🔐 Change Transfer PIN":"🔐 Set Transfer PIN";}
+$("eyeBtn").onclick=()=>{showBal=!showBal;renderDash();};
+$("copyBtn").onclick=()=>{navigator.clipboard.writeText(data.accountNumber);$("dashMsg").innerText="✅ Account number copied";};
+
+function showCreate(){$("createForm").classList.remove("hidden");$("loginForm").classList.add("hidden");$("tabCreate").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabLogin").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Create Account";}
+function showLogin(){$("loginForm").classList.remove("hidden");$("createForm").classList.add("hidden");$("tabLogin").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabCreate").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Welcome Back";}
+$("tabCreate").onclick=showCreate;$("tabLogin").onclick=showLogin;
+
+async function openDashboard(id){uid=id;const s=await getDoc(doc(db,"users",uid));if(!s.exists())return;data=s.data();
+$("authScreen").classList.add("hidden");$("dashboard").classList.remove("hidden");renderDash();}
+onAuthStateChanged(auth,u=>{if(u)openDashboard(u.uid);});
+
+$("createBtn").onclick=async()=>{
+const fullName=$("fullName").value.trim(),phone=$("phone").value.trim(),password=$("password").value,confirm=$("confirmPassword").value;
+if(!fullName||!phone||password.length<6||password!==confirm){$("msg").innerText="⚠️ Check fields / passwords match";return;}
+$("createBtn").innerText="Creating...";
+try{const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
+const cred=await createUserWithEmailAndPassword(auth,email,password);
+const accountNumber='30'+Math.floor(10000000+Math.random()*90000000);
+await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,balance:0,savings:0,wealth:0,loan:0,points:0,bizSales:0,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
+openDashboard(cred.user.uid);}catch(e){$("msg").innerText="❌ "+e.message;$("createBtn").innerText="Create Account";}};
+$("loginBtn").onclick=async()=>{
+$("loginBtn").innerText="Logging in...";
+try{const email=$("loginPhone").value.trim().replace(/[^0-9]/g,'')+"@kellybank.com";
+const cred=await signInWithEmailAndPassword(auth,email,$("loginPassword").value);openDashboard(cred.user.uid);}
+catch(e){$("msg").innerText="❌ "+e.message;$("loginBtn").innerText="Login";}};
+</script></body></html>
