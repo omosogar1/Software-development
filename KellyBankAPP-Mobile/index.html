@@ -56,7 +56,7 @@
 <h1 id="dashBalance" class="text-3xl md:text-5xl font-extrabold my-3">₦1,500,000.00</h1>
 <div class="flex justify-between text-sm font-semibold"><button id="copyBtn">KELLY BANK • <span id="dashAcct">30--------</span> 📋</button><button onclick="openPage('save')">Savings <span id="dashSavings">₦0.00</span></button></div></div>
 <button id="tierBanner" onclick="openPage('profileInfo')" class="w-full flex justify-between bg-black text-white px-4 py-3 rounded-b-2xl text-sm"><span>⬆️ Upgrade your account tier</span><b class="text-[#FFD700]">Verify ›</b></button>
-<button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-2xl mt-3 text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Tap any transaction to view receipt</span><b>Transactions ›</b></button>
+<button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-2xl mt-3 text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Search, filter & download statement</span><b>Transactions ›</b></button>
 <button onclick="openPage('business')" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm"><span>🏪 Business Service - Today's Sales: <b id="bizSales" class="text-[#B8860B]">₦0.00</b></span><span>›</span></button>
 <div class="grid grid-cols-4 bg-white rounded-3xl mt-3 py-5 text-center text-sm font-semibold">
 <button onclick="openService('To Kelly')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">K</div><p class="mt-2">To Kelly</p></button>
@@ -156,10 +156,11 @@ onkeydown="if(event.key==='Enter')confirmPinModal()">
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,getDocs,query,where,orderBy,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,doc,setDoc,getDoc,updateDoc,deleteDoc,collection,addDoc,getDocs,query,where,orderBy,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let uid=null,data=null,showBal=true,currentService='',returnTo='dashboard',lastReceipt='',lastReceiptData=null,pendingPinAction=null,txList=[];
+let uid=null,data=null,showBal=true,currentService='',returnTo='dashboard',lastReceipt='',lastReceiptData=null,pendingPinAction=null,txList=[],beneficiaries=[];
+let txFilter='all',txSearch='',txFrom='',txTo='';
 const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
 const inp=(id,ph,type="text",val="")=>`<input id="${id}" type="${type}" value="${val}" placeholder="${ph}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">`;
 const btn=(txt,fn)=>`<button onclick="${fn}" class="w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">${txt}</button>`;
@@ -229,6 +230,62 @@ if(!checkLimits(amount))return false;
 if(!checkPin())return false;
 if(amount>Number(data.balance||0)){pmsg("❌ Insufficient balance. Add Money first");return false;}
 await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});await record("debit",amount,desc);await refresh();return true;}
+
+function filteredTx(){
+return txList.map((t,i)=>({...t,_i:i})).filter(t=>{
+if(txFilter!=="all"&&t.type!==txFilter)return false;
+if(txSearch&&!t.desc.toLowerCase().includes(txSearch.toLowerCase()))return false;
+if(txFrom&&t.createdAt<new Date(txFrom+"T00:00:00").getTime())return false;
+if(txTo&&t.createdAt>new Date(txTo+"T23:59:59").getTime())return false;
+return true;});}
+window.renderTx=()=>{
+const list=filteredTx();
+document.querySelectorAll(".txFilterBtn").forEach(b=>{
+const active=b.dataset.f===txFilter;
+b.className="txFilterBtn flex-1 py-3 rounded-full font-extrabold "+(active?"bg-black text-[#FFD700]":"bg-[#f2f3f5]");});
+$("txCount").innerText=list.length+" transaction(s) • Credit: "+money(list.filter(t=>t.type==="credit").reduce((s,t)=>s+Number(t.amount),0))+" • Debit: "+money(list.filter(t=>t.type==="debit").reduce((s,t)=>s+Number(t.amount),0));
+$("txResults").innerHTML=list.length?list.map(t=>{const credit=t.type==="credit";return`
+<button onclick="viewTxReceipt(${t._i})" class="w-full flex justify-between items-center gap-3 bg-[#f8f8f8] hover:bg-[#fff8d6] p-4 rounded-2xl mt-3 text-left">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 shrink-0 rounded-full ${credit?"bg-green-100 text-green-600":"bg-red-100 text-red-500"} flex items-center justify-center font-extrabold text-xl">${credit?"↓":"↑"}</div>
+<div><b>${t.desc}</b><p class="text-xs text-gray-500">${credit?"Incoming":"Outgoing"} • ${new Date(t.createdAt).toLocaleString()}</p></div></div>
+<div class="text-right shrink-0"><b class="${credit?"text-green-600":"text-red-500"}">${credit?"+":"-"}${money(t.amount)}</b><p class="text-xs text-gray-400">Receipt ›</p></div>
+</button>`}).join(''):"<p class='text-center py-10 text-gray-500'>No transactions match your search/filter</p>";};
+window.setTxFilter=f=>{txFilter=f;renderTx();};
+window.setTxSearch=v=>{txSearch=v;renderTx();};
+window.setTxFrom=v=>{txFrom=v;renderTx();};
+window.setTxTo=v=>{txTo=v;renderTx();};
+window.clearTxFilter=()=>{txFilter='all';txSearch='';txFrom='';txTo='';openPage('transactions');};
+window.downloadStatement=()=>{
+const list=filteredTx();
+if(!list.length)return pmsg("⚠️ No transactions to download");
+const esc=v=>'"'+String(v).replace(/"/g,'""')+'"';
+let csv="KELLY BANK STATEMENT\n";
+csv+="Account Name,"+esc(data.fullName)+"\nAccount Number,"+data.accountNumber+"\nGenerated,"+esc(new Date().toLocaleString())+"\nFilter,"+txFilter+(txSearch?" / Search: "+txSearch:"")+"\n\n";
+csv+="Date,Type,Description,Amount (NGN),Reference\n";
+list.forEach(t=>{csv+=[esc(new Date(t.createdAt).toLocaleString()),t.type==="credit"?"Incoming / Credit":"Outgoing / Debit",esc(t.desc),(t.type==="credit"?"+":"-")+Number(t.amount).toFixed(2),"KB"+String(t.createdAt).slice(-10)].join(",")+"\n";});
+csv+="\nTotal Credit,"+list.filter(t=>t.type==="credit").reduce((s,t)=>s+Number(t.amount),0).toFixed(2)+"\n";
+csv+="Total Debit,"+list.filter(t=>t.type==="debit").reduce((s,t)=>s+Number(t.amount),0).toFixed(2)+"\n";
+const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+a.download="KellyBank-Statement-"+data.accountNumber+".csv";a.click();
+pmsg("✅ Statement downloaded ("+list.length+" transactions)");};
+
+async function loadBeneficiaries(service){
+try{const snap=await getDocs(collection(db,"users",uid,"beneficiaries"));
+beneficiaries=snap.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.service===service);}
+catch(e){beneficiaries=[];}}
+async function saveBeneficiary(service,name,account,provider){
+if(beneficiaries.some(b=>b.account===account&&b.provider===provider))return;
+await addDoc(collection(db,"users",uid,"beneficiaries"),{service,name,account,provider,createdAt:Date.now()});}
+window.useBeneficiary=i=>{const b=beneficiaries[i];if(!b)return;
+$("detail").value=b.account;
+if($("provider"))$("provider").value=b.provider;
+if($("acctName"))$("acctName").value=b.name;
+pmsg("✅ Beneficiary filled: "+b.name);};
+window.deleteBeneficiary=async i=>{const b=beneficiaries[i];if(!b)return;
+await deleteDoc(doc(db,"users",uid,"beneficiaries",b.id));
+openService(currentService);};
 
 function renderReceiptPage(r){
 lastReceiptData=r;
@@ -324,7 +381,7 @@ await updateDoc(doc(db,"users",uid),{profilePic:pic});await refresh();openPage('
 img.src=e.target.result;};
 reader.readAsDataURL(file);};
 window.removeProfilePic=async()=>{await updateDoc(doc(db,"users",uid),{profilePic:""});await refresh();openPage('profileInfo');pmsg("✅ Profile picture removed");};
-window.openService=name=>{currentService=name;
+window.openService=async name=>{currentService=name;
 if(name==="KWealth")return openPage("wealth");
 if(["Fixed","SafeBox","Targets","Spend & Save"].includes(name))return openPage("save");
 if(["Daily Check In","Play4aChild"].includes(name))return openPage("rewards");
@@ -336,10 +393,24 @@ if(name==="To Bank")detail="Bank Account Number";
 if(name==="Betting")detail="Betting User ID";
 if(name==="Electricity")detail="Meter Number";
 if(name==="TV")detail="Smartcard / IUC Number";
-showPage(name,`<div class="max-w-[620px] mx-auto">${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}${inp("detail",detail)}${name==="To Bank"?inp("acctName","Receiver Name"):""}${inp("amount","Amount ₦","number")}${btn("Pay Now","payService()")}<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)} • Tier ${tierOf()} limit: ${money(limitsOf().single)}<br>🔐 Transfer PIN will show after you click Pay Now</p></div>`);};
+let benHtml="";
+if(name==="To Kelly"||name==="To Bank"){
+await loadBeneficiaries(name);
+benHtml=`<h3 class="font-extrabold mt-2">⭐ Saved Beneficiaries</h3>`+
+(beneficiaries.length?beneficiaries.map((b,i)=>`
+<div class="flex items-center gap-2 mt-3">
+<button onclick="useBeneficiary(${i})" class="flex-1 flex items-center gap-3 bg-[#fff8d6] p-4 rounded-2xl text-left">
+<div class="w-10 h-10 shrink-0 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">${b.name.charAt(0).toUpperCase()}</div>
+<div><b>${b.name}</b><p class="text-xs text-gray-500">${b.provider} • ${b.account}</p></div></button>
+<button onclick="deleteBeneficiary(${i})" class="p-3 rounded-2xl bg-red-50">🗑️</button></div>`).join('')
+:`<p class="text-sm text-gray-500 mt-2">No saved beneficiary yet. Tick "Save as beneficiary" before you pay.</p>`);}
+showPage(name,`<div class="max-w-[620px] mx-auto">${benHtml}${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}${inp("detail",detail)}${name==="To Bank"?inp("acctName","Receiver Name"):""}${inp("amount","Amount ₦","number")}
+${(name==="To Kelly"||name==="To Bank")?`<label class="flex items-center gap-3 mt-4 font-bold"><input id="saveBen" type="checkbox" checked class="w-5 h-5 accent-black"> ⭐ Save as beneficiary</label>`:""}
+${btn("Pay Now","payService()")}<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)} • Tier ${tierOf()} limit: ${money(limitsOf().single)}<br>🔐 Transfer PIN will show after you click Pay Now</p></div>`);};
 window.payService=()=>{
 const amount=Number($("amount").value),detail=$("detail").value.trim(),provider=$("provider").value;
 const receiverName=currentService==="To Bank"&&$("acctName").value.trim()?$("acctName").value.trim():provider;
+const saveBen=$("saveBen")?$("saveBen").checked:false;
 if(!detail)return pmsg("⚠️ Enter receiver / customer details");
 if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");
 if(!checkLimits(amount))return;
@@ -355,11 +426,13 @@ if(currentService==="To Kelly"){
   tx.update(doc(db,"users",r.id),{balance:Number(them.data().balance||0)+amount});});
  await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");
  await addDoc(collection(db,"users",r.id,"transactions"),{type:"credit",amount,desc:"Transfer from "+data.fullName+" ("+data.accountNumber+")",createdAt:Date.now()});
+ if(saveBen)await saveBeneficiary("To Kelly",r.data().fullName,detail,"Kelly Bank");
  await refresh();
  showReceipt("Transfer to Kelly",amount,r.data().fullName,"Kelly Bank • "+detail);
  return;}
-if(await debit(amount,currentService+" - "+provider+" - "+detail))
-showReceipt(currentService,amount,receiverName,provider+" • "+detail);
+if(await debit(amount,currentService+" - "+provider+" - "+detail)){
+if(saveBen&&currentService==="To Bank")await saveBeneficiary("To Bank",receiverName,detail,provider);
+showReceipt(currentService,amount,receiverName,provider+" • "+detail);}
 else{$("pinConfirmBtn").innerText="Confirm Payment";$("pinConfirmBtn").disabled=false;}
 });};
 window.openAssistant=topic=>{openPage('assistant');setTimeout(()=>askAssistant(topic),50);};
@@ -446,14 +519,21 @@ if(page==="addMoney")showPage("Add Money",`<div class="bg-[#fff8d6] p-5 rounded-
 if(page==="transactions"){showPage("Transactions","<p class='text-center py-8'>⏳ Loading...</p>");
 const snap=await getDocs(query(collection(db,"users",uid,"transactions"),orderBy("createdAt","desc")));
 txList=snap.docs.map(d=>d.data());
-$("pageBody").innerHTML=(txList.length?`<p class="text-center text-sm text-gray-500 py-2">👆 Tap any transaction to view, download or share its receipt</p>`:"")+
-(txList.length?txList.map((t,i)=>{const credit=t.type==="credit";return`
-<button onclick="viewTxReceipt(${i})" class="w-full flex justify-between items-center gap-3 bg-[#f8f8f8] hover:bg-[#fff8d6] p-4 rounded-2xl mt-3 text-left">
-<div class="flex items-center gap-3">
-<div class="w-11 h-11 shrink-0 rounded-full ${credit?"bg-green-100 text-green-600":"bg-red-100 text-red-500"} flex items-center justify-center font-extrabold text-xl">${credit?"↓":"↑"}</div>
-<div><b>${t.desc}</b><p class="text-xs text-gray-500">${credit?"Incoming":"Outgoing"} • ${new Date(t.createdAt).toLocaleString()}</p></div></div>
-<div class="text-right shrink-0"><b class="${credit?"text-green-600":"text-red-500"}">${credit?"+":"-"}${money(t.amount)}</b><p class="text-xs text-gray-400">Receipt ›</p></div>
-</button>`}).join(''):"<p class='text-center py-10 text-gray-500'>No transactions yet</p>");}
+$("pageBody").innerHTML=`
+<input value="${txSearch}" oninput="setTxSearch(this.value)" placeholder="🔍 Search transactions e.g OPay, Airtime" class="w-full px-5 py-4 rounded-full bg-[#f2f3f5]">
+<div class="flex gap-2 mt-3">
+<button data-f="all" onclick="setTxFilter('all')" class="txFilterBtn flex-1 py-3 rounded-full font-extrabold">All</button>
+<button data-f="credit" onclick="setTxFilter('credit')" class="txFilterBtn flex-1 py-3 rounded-full font-extrabold">↓ Credit</button>
+<button data-f="debit" onclick="setTxFilter('debit')" class="txFilterBtn flex-1 py-3 rounded-full font-extrabold">↑ Debit</button></div>
+<div class="grid grid-cols-2 gap-3 mt-3">
+<label class="text-sm font-bold">From date<input type="date" value="${txFrom}" onchange="setTxFrom(this.value)" class="w-full px-4 py-3 rounded-2xl bg-[#f2f3f5] mt-1"></label>
+<label class="text-sm font-bold">To date<input type="date" value="${txTo}" onchange="setTxTo(this.value)" class="w-full px-4 py-3 rounded-2xl bg-[#f2f3f5] mt-1"></label></div>
+<div class="flex gap-2">
+<button onclick="downloadStatement()" class="flex-1 mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">⬇️ Download Statement</button>
+<button onclick="clearTxFilter()" class="mt-4 px-6 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Clear</button></div>
+<p id="txCount" class="text-center text-sm text-gray-500 py-3 font-semibold"></p>
+<div id="txResults"></div>`;
+renderTx();}
 if(page==="save")showPage("Save / Fixed",`<div class="bg-black text-white p-5 rounded-3xl"><p>Savings Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.savings||0)}</h2><p class="text-sm mt-1">Earn up to 25% p.a.</p></div>${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Save Money","saveMoney()")}<button onclick="withdrawSavings()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Withdraw to Balance</button>`);
 if(page==="loan")showPage("My Loan",`<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Available Loan</p><h2 class="text-3xl font-extrabold">₦50,000.00</h2><p class="text-sm">Current debt: ${money(data.loan||0)}</p></div>${inp("amount","Loan Amount ₦","number")}${btn("Apply & Receive Loan","takeLoan()")}<button onclick="repayLoan()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Repay Loan</button>`);
 if(page==="rewards")showPage("Rewards",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="text-2xl font-extrabold mt-3">${data.points||0} Points</h2><p class="text-gray-500">Check in daily to earn 10 points</p></div>${btn("Daily Check In +10","checkIn()")}<button onclick="playGame()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🎮 Play4aChild - Win Points</button>`);
@@ -495,7 +575,7 @@ ${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
 <button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Account Number</button>
 <button onclick="document.getElementById('pageMsg').innerText='✅ Physical card request received'" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Request Physical Card</button></div>`);
 if(page==="invite")showPage("Invitation",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="font-extrabold text-xl mt-3">Earn up to ₦6,300 Bonus</h2><p class="text-gray-500 text-sm mt-2">Invite friends with your code</p><h3 class="text-2xl font-extrabold my-3">${data.accountNumber}</h3></div>${btn("Share Invitation","shareInvite()")}`);
-if(page==="notifications")showPage("Notifications",["🧾 Tap any transaction to download/share receipt","♾️ Max balance is now Unlimited","📸 Add your profile picture in Me > Profile Info"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
+if(page==="notifications")showPage("Notifications",["🧾 Search/filter transactions & download statement","⭐ Save beneficiaries for To Bank / To Kelly","📸 Add your profile picture in Me > Profile Info"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
 if(page==="help")showPage("Help & Support",`<div class="bg-[#f8f8f8] p-5 rounded-3xl"><b>🎧 Kelly Bank Support</b><p class="text-sm text-gray-500 mt-2">Send us a message and we will reply.</p></div>${inp("helpText","Type your message...")}${btn("Send Message","sendHelp()")}
 <button onclick="openPage('assistant')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🤖 Chat Smart Assistant</button>`);
 if(page==="scan")showPage("Scan to Pay",`<div class="border-4 border-dashed border-[#FFD700] rounded-3xl h-64 flex items-center justify-center text-center p-6"><div><div class="text-6xl">▦</div><p class="font-bold mt-3">Enter Kelly account number to pay</p></div></div>${inp("scanAcct","Kelly Account Number")}${btn("Continue","scanPay()")}`);
@@ -537,7 +617,7 @@ window.invest=async()=>{const a=Number($("amount").value);if(await debit(a,"KWea
 window.toggleCard=async()=>{await updateDoc(doc(db,"users",uid),{cardFrozen:!data.cardFrozen});await refresh();openPage("cards");};
 window.shareInvite=async()=>{const text="Join Kelly Bank and earn bonus! Use my code "+data.accountNumber;if(navigator.share)await navigator.share({title:"Kelly Bank",text});else{navigator.clipboard.writeText(text);pmsg("✅ Invitation copied");}};
 window.sendHelp=async()=>{const t=$("helpText").value.trim();if(!t)return pmsg("⚠️ Type a message");await addDoc(collection(db,"users",uid,"support"),{topic:t,createdAt:Date.now()});$("helpText").value="";pmsg("✅ Message sent to support");};
-window.scanPay=()=>{const a=$("scanAcct").value.trim();if(!a)return pmsg("⚠️ Enter account number");openService("To Kelly");$("detail").value=a;};
+window.scanPay=async()=>{const a=$("scanAcct").value.trim();if(!a)return pmsg("⚠️ Enter account number");await openService("To Kelly");$("detail").value=a;};
 window.recordSale=async()=>{const a=Number($("amount").value);if(!a)return pmsg("⚠️ Enter amount");await updateDoc(doc(db,"users",uid),{bizSales:Number(data.bizSales||0)+a,balance:Number(data.balance||0)+a});await record("credit",a,"Business Sale");await refresh();pmsg("✅ Sale recorded");};
 window.savePin=async()=>{const pin=$("pinInput").value.trim();if(pin.length!==4)return $("serviceMsg").innerText="⚠️ PIN must be 4 digits";await updateDoc(doc(db,"users",uid),{transferPin:pin});data.transferPin=pin;$("pinInput").value="";$("pinBox").classList.add("hidden");$("serviceMsg").innerText="✅ Transfer PIN saved!";};
 function renderDash(){if(!data)return;$("dashName").innerText=data.fullName.toUpperCase();$("dashAcct").innerText=data.accountNumber;
