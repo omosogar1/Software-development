@@ -29,7 +29,7 @@
 <input id="password" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <button id="createBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Create Account</button>
-<p class="text-center text-xs text-gray-500">New accounts start on <b>Tier 1</b></p></div>
+<p class="text-center text-xs text-gray-500">New accounts start on <b>Tier 1</b> with <b>₦1,500,000.00</b></p></div>
 <div id="loginForm" class="space-y-4">
 <input id="loginPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="loginPassword" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
@@ -52,7 +52,7 @@
 <div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('scan')">▦</button><button onclick="openPage('notifications')" class="relative">🔔<span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] px-1 rounded-full">3</span></button></div></div>
 <div class="rounded-3xl p-5 bg-gradient-to-br from-[#FFD700] to-[#B8860B] shadow">
 <div class="flex justify-between"><p class="font-semibold">🛡️ Available <button id="eyeBtn">👁️</button></p><button onclick="openPage('addMoney')" class="border border-black/30 px-4 py-2 rounded-full font-bold">+ Add Money</button></div>
-<h1 id="dashBalance" class="text-3xl font-extrabold my-3">₦0.00</h1>
+<h1 id="dashBalance" class="text-3xl font-extrabold my-3">₦1,500,000.00</h1>
 <div class="flex justify-between text-sm font-semibold"><button id="copyBtn">KELLY BANK • <span id="dashAcct">30--------</span> 📋</button><button onclick="openPage('save')">Savings <span id="dashSavings">₦0.00</span></button></div></div>
 <button id="tierBanner" onclick="openPage('profileInfo')" class="w-full flex justify-between bg-black text-white px-4 py-3 rounded-b-2xl text-sm"><span>⬆️ Upgrade your account tier</span><b class="text-[#FFD700]">Verify ›</b></button>
 <button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-2xl mt-3 text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
@@ -86,8 +86,8 @@
 <div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('notifications')">🔔</button></div></div>
 <button onclick="openPage('addMoney')" class="w-full bg-white rounded-3xl p-5 text-left">
 <div class="flex justify-between"><span class="text-gray-600">Total Balance</span><span class="font-bold">•••• ›</span></div>
-<h2 id="meBalance" class="text-2xl font-extrabold mt-1">₦0.00</h2>
-<p class="text-sm text-gray-500 mt-1">Earned Today <b class="text-black">₦0.00</b> ›</p></button>
+<h2 id="meBalance" class="text-2xl font-extrabold mt-1">₦1,500,000.00</h2>
+<p class="text-sm text-gray-500 mt-1">Max Balance <b class="text-black">Unlimited ♾️</b> ›</p></button>
 <div class="grid grid-cols-3 bg-white rounded-3xl mt-3 py-5 text-center text-[13px] font-semibold">
 <button onclick="openPage('transactions')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">🧾</div><p class="mt-2">Transactions</p></button>
 <button onclick="openPage('limits')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">📊</div><p class="mt-2">Account Limits</p></button>
@@ -154,9 +154,9 @@ const inp=(id,ph,type="text",val="")=>`<input id="${id}" type="${type}" value="$
 const btn=(txt,fn)=>`<button onclick="${fn}" class="w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">${txt}</button>`;
 const sel=(id,opts)=>`<select id="${id}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
 const row=(a,b)=>`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${a}</span><b>${b}</b></div>`;
-const TIERS={1:{daily:50000,single:20000,balance:300000,label:"Tier 1",need:"Phone number only"},
-2:{daily:200000,single:100000,balance:1000000,label:"Tier 2",need:"BVN + NIN verification"},
-3:{daily:2000000,single:500000,balance:10000000,label:"Tier 3",need:"Electricity bill verification"}};
+const TIERS={1:{daily:50000,single:20000,balance:"Unlimited ♾️",label:"Tier 1",need:"Phone number only"},
+2:{daily:200000,single:100000,balance:"Unlimited ♾️",label:"Tier 2",need:"BVN + NIN verification"},
+3:{daily:2000000,single:500000,balance:"Unlimited ♾️",label:"Tier 3",need:"Electricity bill verification"}};
 const tierOf=()=>Number(data?.tier||1);
 const limitsOf=()=>TIERS[tierOf()]||TIERS[1];
 function setNav(active){$("bottomNav").classList.remove("hidden");
@@ -238,11 +238,11 @@ function tierCard(n){const t=TIERS[n],active=tierOf()===n,done=tierOf()>n;
 return`<div class="p-4 rounded-3xl mt-3 border-2 ${active?'border-[#FFD700] bg-[#fff8d6]':'border-gray-100 bg-[#f8f8f8]'}">
 <div class="flex justify-between"><b>${t.label} ${done?'✅':active?'⭐ Current':''}</b><b>${money(t.daily)}/day</b></div>
 <p class="text-sm text-gray-500 mt-1">${t.need}</p>
-<p class="text-xs text-gray-500 mt-1">Single: ${money(t.single)} • Max balance: ${money(t.balance)}</p></div>`;}
+<p class="text-xs text-gray-500 mt-1">Single: ${money(t.single)} • Max balance: Unlimited ♾️</p></div>`;}
 window.openPage=async page=>{
 if(page==="limits"){const l=limitsOf();showPage("Account Limits",`
 <div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Account Tier</p><h2 class="text-2xl font-extrabold">Tier ${tierOf()}</h2></div>
-${row("Daily Transfer Limit",money(l.daily))}${row("Single Transfer Limit",money(l.single))}${row("Max Balance",money(l.balance))}
+${row("Daily Transfer Limit",money(l.daily))}${row("Single Transfer Limit",money(l.single))}${row("Max Balance","Unlimited ♾️")}
 <h3 class="font-extrabold mt-6">All Tiers</h3>${tierCard(1)}${tierCard(2)}${tierCard(3)}
 ${tierOf()<3?btn("Upgrade to Tier "+(tierOf()+1),"openPage('profileInfo')"):'<p class="text-center font-bold mt-4">🏆 Highest tier reached</p>'}`);}
 if(page==="security")showPage("Security Center",`
@@ -266,7 +266,7 @@ ${inp("newPin","New 4-digit PIN","password")}${btn("Save PIN","savePinPage()")}
 if(page==="profileInfo")showPage("Profile Info / Upgrade Tier",`
 <div class="text-center py-4"><div class="w-20 h-20 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl font-extrabold">K</div>
 <h2 class="font-extrabold text-xl mt-3">${data.fullName}</h2><span class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier ${tierOf()}</span></div>
-${row("Phone",data.phone)}${row("Account Number",data.accountNumber)}
+${row("Phone",data.phone)}${row("Account Number",data.accountNumber)}${row("Main Balance",money(data.balance))}${row("Max Balance","Unlimited ♾️")}
 ${tierCard(1)}${tierCard(2)}${tierCard(3)}
 <div class="mt-7 p-5 rounded-3xl bg-[#f8f8f8]">
 <h3 class="font-extrabold">🪪 Tier 2: BVN + NIN Verification ${tierOf()>=2?'✅':''}</h3>
@@ -300,7 +300,7 @@ if(page==="assistant")showPage("Kelly Smart Assistant",`
 <div class="flex flex-wrap gap-2 mt-4 text-[13px]">
 ${["Successful but not credited","Erroneous Transfer","Internet Fraud","Account Theft"].map(t=>`<button onclick="askAssistant('${t}')" class="bg-[#fff8d6] px-3 py-2 rounded-full">${t}</button>`).join('')}</div>
 ${inp("chatText","Type your message...")}${btn("Send","sendChat()")}`);
-if(page==="addMoney")showPage("Add Money",`<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName} • Tier ${tierOf()}</p><p class="text-xs text-gray-500 mt-1">Max balance for Tier ${tierOf()}: ${money(limitsOf().balance)}</p><button onclick="copyAcct()" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div><h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
+if(page==="addMoney")showPage("Add Money",`<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName} • Tier ${tierOf()}</p><p class="text-xs text-gray-500 mt-1">Main Balance: ${money(data.balance)} • Max Balance: Unlimited ♾️</p><button onclick="copyAcct()" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div><h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
 if(page==="transactions"){showPage("Transactions","<p class='text-center py-8'>⏳ Loading...</p>");
 const snap=await getDocs(query(collection(db,"users",uid,"transactions"),orderBy("createdAt","desc")));
 $("pageBody").innerHTML=snap.empty?"<p class='text-center py-10 text-gray-500'>No transactions yet</p>":snap.docs.map(d=>{const t=d.data();return`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div><b class="${t.type==="credit"?"text-green-600":"text-red-500"}">${t.type==="credit"?"+":"-"}${money(t.amount)}</b></div>`}).join('');}
@@ -339,12 +339,12 @@ if(page==="cards")showPage("Bank Card/Account",`
 </div></div></div>
 </div></div>
 <p class="text-center text-sm text-gray-500 mt-3 font-semibold">👆 Tap card to rotate / see back</p>
-${row("Account Number",data.accountNumber)}${row("Account Name",data.fullName)}${row("Account Tier","Tier "+tierOf())}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
+${row("Account Number",data.accountNumber)}${row("Account Name",data.fullName)}${row("Main Balance",money(data.balance))}${row("Max Balance","Unlimited ♾️")}${row("Account Tier","Tier "+tierOf())}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
 ${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
 <button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Account Number</button>
 <button onclick="document.getElementById('pageMsg').innerText='✅ Physical card request received'" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Request Physical Card</button>`);
 if(page==="invite")showPage("Invitation",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="font-extrabold text-xl mt-3">Earn up to ₦6,300 Bonus</h2><p class="text-gray-500 text-sm mt-2">Invite friends with your code</p><h3 class="text-2xl font-extrabold my-3">${data.accountNumber}</h3></div>${btn("Share Invitation","shareInvite()")}`);
-if(page==="notifications")showPage("Notifications",["🎉 Welcome to Kelly Bank!","⬆️ Upgrade Tier: BVN+NIN for Tier 2, Electricity Bill for Tier 3","🔐 Set your Transfer PIN in Me > Settings"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
+if(page==="notifications")showPage("Notifications",["🎉 ₦1,500,000.00 added to your main balance","♾️ Max balance is now Unlimited","⬆️ Upgrade Tier: BVN+NIN for Tier 2, Electricity Bill for Tier 3"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
 if(page==="help")showPage("Help & Support",`<div class="bg-[#f8f8f8] p-5 rounded-3xl"><b>🎧 Kelly Bank Support</b><p class="text-sm text-gray-500 mt-2">Send us a message and we will reply.</p></div>${inp("helpText","Type your message...")}${btn("Send Message","sendHelp()")}
 <button onclick="openPage('assistant')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🤖 Chat Smart Assistant</button>`);
 if(page==="scan")showPage("Scan to Pay",`<div class="border-4 border-dashed border-[#FFD700] rounded-3xl h-64 flex items-center justify-center text-center p-6"><div><div class="text-6xl">▦</div><p class="font-bold mt-3">Enter Kelly account number to pay</p></div></div>${inp("scanAcct","Kelly Account Number")}${btn("Continue","scanPay()")}`);
@@ -375,7 +375,7 @@ if(!name)return pmsg("⚠️ Enter child's name");
 if(await debit(a,"KJunior Savings for "+name)){await updateDoc(doc(db,"users",uid),{juniorName:name,juniorBalance:Number(data.juniorBalance||0)+a});await refresh();pmsg("✅ Saved "+money(a)+" for "+name);}};
 window.copyAcct=()=>{navigator.clipboard.writeText(data.accountNumber);pmsg("✅ Account number copied");};
 window.deposit=async()=>{const a=Number($("amount").value);if(!a||a<=0)return pmsg("⚠️ Enter amount");
-if(Number(data.balance||0)+a>limitsOf().balance)return pmsg("❌ Above Tier "+tierOf()+" max balance "+money(limitsOf().balance)+". Upgrade tier first");
+/* Max balance Unlimited: no balance cap check */
 await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a});await record("credit",a,"Test Deposit");await refresh();pmsg("✅ "+money(a)+" added. New balance: "+money(data.balance));};
 window.saveMoney=async()=>{const a=Number($("amount").value);if(await debit(a,"Moved to Savings")){await updateDoc(doc(db,"users",uid),{savings:Number(data.savings||0)+a});await refresh();pmsg("✅ Saved "+money(a));}};
 window.withdrawSavings=async()=>{const a=Number($("amount").value);if(!a||a>Number(data.savings||0))return pmsg("❌ Invalid / insufficient savings");await updateDoc(doc(db,"users",uid),{savings:Number(data.savings)-a,balance:Number(data.balance||0)+a});await record("credit",a,"Savings Withdrawal");await refresh();pmsg("✅ Withdrawn to balance");};
@@ -406,7 +406,7 @@ function showForgot(){$("forgotForm").classList.remove("hidden");$("loginForm").
 $("tabCreate").onclick=showCreate;$("tabLogin").onclick=showLogin;
 $("forgotLink").onclick=showForgot;$("backToLogin").onclick=showLogin;
 showLogin(); /* LOGIN FIRST, NO AUTO LOGIN */
-signOut(auth).catch(()=>{}); /* clear old session so it cannot enter by itself */
+signOut(auth).catch(()=>{});
 $("resetBtn").onclick=async()=>{
 const phone=$("forgotPhone").value.trim(),acct=$("forgotAcct").value.trim(),np=$("newPassword").value,cp=$("confirmNewPassword").value;
 if(!phone||!acct)return $("msg").innerText="⚠️ Enter phone and account number";
@@ -425,13 +425,17 @@ $("loginPhone").value=phone;$("msg").innerText="✅ Password reset successful! L
 }catch(e){$("msg").innerText="❌ "+e.message;$("resetBtn").innerText="Reset Password";}};
 async function openDashboard(id){uid=id;const s=await getDoc(doc(db,"users",uid));if(!s.exists())return;data=s.data();
 if(!data.tier){data.tier=(data.bvn&&data.nin)?2:1;await updateDoc(doc(db,"users",uid),{tier:data.tier});}
+if(!data.balanceSeeded1500){
+data.balance=Number(data.balance||0)+1500000;data.balanceSeeded1500=true;
+await updateDoc(doc(db,"users",uid),{balance:data.balance,balanceSeeded1500:true});
+await record("credit",1500000,"Main Balance Added");}
 $("authScreen").classList.add("hidden");goHome();}
-/* NO onAuthStateChanged auto-login here on purpose */
+/* NO auto-login on purpose */
 $("createBtn").onclick=async()=>{const fullName=$("fullName").value.trim(),phone=$("phone").value.trim(),password=$("password").value,confirm=$("confirmPassword").value;
 if(!fullName||!phone||password.length<6||password!==confirm){$("msg").innerText="⚠️ Check fields / passwords match";return;}$("createBtn").innerText="Creating...";
 try{const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";const cred=await createUserWithEmailAndPassword(auth,email,password);
 const accountNumber='30'+Math.floor(10000000+Math.random()*90000000);
-await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,tier:1,balance:0,savings:0,wealth:0,loan:0,points:0,bizSales:0,dailyLimit:TIERS[1].daily,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
+await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,tier:1,balance:1500000,balanceSeeded1500:true,savings:0,wealth:0,loan:0,points:0,bizSales:0,dailyLimit:TIERS[1].daily,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
 openDashboard(cred.user.uid);}catch(e){$("msg").innerText="❌ "+e.message;$("createBtn").innerText="Create Account";}};
 $("loginBtn").onclick=async()=>{
 const phone=$("loginPhone").value.trim(),password=$("loginPassword").value;
