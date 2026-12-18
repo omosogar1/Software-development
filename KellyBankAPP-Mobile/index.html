@@ -8,6 +8,9 @@
 .card-inner.flipped{transform:rotateY(180deg)}
 .card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;overflow:hidden}
 .card-back{transform:rotateY(180deg)}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;border-top:1px solid #eee;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:12px;padding:12px 0;z-index:50}
+.bottom-nav button{color:#666}
+.bottom-nav button.active{color:#000;font-weight:800}
 </style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
@@ -72,8 +75,6 @@
 <div class="flex justify-between"><div><b>Fixed Savings</b><p class="text-xs text-gray-500">Save & earn up to 25% p.a. returns</p></div><button onclick="openPage('save')" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div></div>
 <div class="flex justify-between bg-white rounded-3xl mt-3 p-5"><div><b>Share Kelly Bank with Others</b><p class="text-xs text-gray-500">Help a loved one get their own account</p></div><button onclick="openPage('invite')" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div>
 <p id="dashMsg" class="text-center text-sm mt-4 font-bold"></p>
-<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
-<button class="font-extrabold">🏠<br>Home</button><button onclick="openPage('rewards')">🎁<br>Rewards</button><button onclick="openPage('wealth')">📈<br>Wealth</button><button onclick="openPage('cards')">💳<br>Cards</button><button onclick="openMe()">👤<br>Me</button></div>
 </div>
 
 <!-- ME PAGE -->
@@ -109,12 +110,10 @@
 <button onclick="openPage('profileInfo')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">👤</span><span class="flex-1 font-semibold">Profile Info</span><span id="meTierText" class="text-sm text-gray-500">Tier 1 • Upgrade</span><span>›</span></button>
 <button onclick="openPage('settings')" class="w-full flex items-center gap-4 py-4 text-left"><span class="text-2xl">⚙️</span><span class="flex-1 font-semibold">Settings</span><span class="text-sm text-gray-500">Password/Biometrics</span><span class="w-2 h-2 bg-red-500 rounded-full"></span><span>›</span></button></div>
 <button onclick="logout()" class="w-full bg-white rounded-3xl mt-3 py-4 text-red-500 font-bold">Sign Out</button>
-<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
-<button onclick="goHome()">🏠<br>Home</button><button onclick="openPage('rewards')">🎁<br>Rewards</button><button onclick="openPage('wealth')">📈<br>Wealth</button><button onclick="openPage('cards')">💳<br>Cards</button><button class="font-extrabold">👤<br>Me</button></div>
 </div>
 
 <!-- MORE / ALL SERVICE -->
-<div id="allService" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-10">
+<div id="allService" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-24">
 <div class="flex justify-between items-center py-5 sticky top-0 bg-white z-10"><button onclick="closeMore()" class="text-2xl font-bold px-2">‹</button><h2 class="font-extrabold text-lg">All Service</h2><button onclick="searchService()" class="text-xl px-2">🔍</button></div>
 <input id="searchInput" oninput="filterServices(this.value)" placeholder="Search service..." class="hidden w-full px-5 py-3 rounded-full bg-[#f2f3f5] mb-2">
 <div id="serviceList"></div>
@@ -130,9 +129,18 @@
 <p id="serviceMsg" class="text-center text-sm mt-4 font-bold"></p></div>
 
 <!-- GENERIC PAGE -->
-<div id="page" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-10">
+<div id="page" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-24">
 <div class="flex items-center gap-4 py-5 sticky top-0 bg-white z-10"><button onclick="closePage()" class="text-2xl font-bold px-2">‹</button><h2 id="pageTitle" class="font-extrabold text-lg">Page</h2></div>
 <div id="pageBody"></div><p id="pageMsg" class="text-center text-sm mt-4 font-bold"></p></div>
+
+<!-- BOTTOM NAV: SHOWS ON EVERY PAGE AFTER LOGIN -->
+<div id="bottomNav" class="bottom-nav hidden">
+<button data-nav="home" onclick="goHome()">🏠<br>Home</button>
+<button data-nav="rewards" onclick="openPage('rewards')">🎁<br>Rewards</button>
+<button data-nav="wealth" onclick="openPage('wealth')">📈<br>Wealth</button>
+<button data-nav="cards" onclick="openPage('cards')">💳<br>Cards</button>
+<button data-nav="me" onclick="openMe()">👤<br>Me</button>
+</div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -151,6 +159,8 @@ const TIERS={1:{daily:50000,single:20000,balance:300000,label:"Tier 1",need:"Pho
 3:{daily:2000000,single:500000,balance:10000000,label:"Tier 3",need:"Electricity bill verification"}};
 const tierOf=()=>Number(data?.tier||1);
 const limitsOf=()=>TIERS[tierOf()]||TIERS[1];
+function setNav(active){$("bottomNav").classList.remove("hidden");
+document.querySelectorAll("#bottomNav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===active));}
 const providers={"Airtime":["MTN","Airtel","Glo","9mobile"],"Data":["MTN 1GB - ₦350","MTN 2GB - ₦700","Airtel 1.5GB - ₦500","Glo 2.5GB - ₦600"],"Betting":["SportyBet","Bet9ja","1xBet","BetKing"],"TV":["DStv","GOtv","StarTimes"],"To Bank":["Access Bank","GTBank","FirstBank","UBA","Zenith Bank","OPay","PalmPay","Kuda"],"Electricity":["Ikeja Electric","Eko Electric","Abuja Electric","PHED","Benin Electric","Enugu Electric","Ibadan Electric","Kano Electric"],"Internet Services":["MTN","Airtel","Spectranet","Starlink"]};
 const sections=[["Recently Used",[["🛍️","Temu"],["🎓","School & Exam"],["💳","Physical Card"],["📈","KWealth"]]],["E-commerce",[["🛍️","Temu"],["🛒","AliExpress"],["🎁","Gift Cards"],["🍔","Chowdeck"]]],["International Services",[["🌍","Remit"]]],["Bills Payment",[["🎓","Tuition Payment"],["💡","Electricity"],["☀️","Solar"],["🧾","Products and Services"],["🏫","School & Exam"],["🌐","Internet Services"],["🏦","Financial Services"],["🧾","Invoice Payments"],["🤲","Aid Grants and Donations"],["🙏","Religious"],["🏛️","Government Payments"],["🏢","Embassies"],["📺","TV"],["🛒","Shopping"],["💻","Online Shopping"],["🏪","Merchant Payments"],["📱","Blackberry"],["💳","PayChoice"],["🤝","Commerce Retail Trade"],["🎫","Prepaid Card Services"],["✈️","International Airtime"],["🚗","Transport & Toll"],["🏨","Travel & Hotel"]]],["Finance",[["📈","KWealth"],["🔒","Fixed"],["🔐","SafeBox"],["🎯","Targets"],["🪙","Spend & Save"]]],["Rewards",[["📅","Daily Check In"],["🎮","Play4aChild"],["👥","Invitation"]]],["Others",[["💳","Physical Card"],["💳","Virtual Card"]]]];
 function renderServices(f=""){$("serviceList").innerHTML=sections.map(([t,items])=>{const l=items.filter(x=>x[1].toLowerCase().includes(f.toLowerCase()));if(!l.length)return"";return`<h3 class="font-extrabold mt-7 mb-4">${t}</h3><div class="grid grid-cols-4 gap-y-7 text-center text-[13px] leading-tight">${l.map(([i,n])=>`<button onclick="openService('${n}')"><div class="text-3xl">${i}</div><p class="mt-1">${n}</p></button>`).join('')}</div>`}).join('');}
@@ -158,9 +168,9 @@ renderServices();
 window.filterServices=v=>renderServices(v);
 window.searchService=()=>{$("searchInput").classList.toggle("hidden");$("searchInput").focus();};
 function hideAll(){["dashboard","meScreen","allService","page"].forEach(id=>$(id).classList.add("hidden"));}
-window.goHome=()=>{hideAll();$("dashboard").classList.remove("hidden");renderDash();};
-window.openMe=()=>{hideAll();$("meScreen").classList.remove("hidden");renderDash();window.scrollTo(0,0);};
-window.openMore=()=>{hideAll();$("allService").classList.remove("hidden");renderDash();window.scrollTo(0,0);};
+window.goHome=()=>{hideAll();$("dashboard").classList.remove("hidden");renderDash();setNav("home");window.scrollTo(0,0);};
+window.openMe=()=>{hideAll();$("meScreen").classList.remove("hidden");renderDash();setNav("me");window.scrollTo(0,0);};
+window.openMore=()=>{hideAll();$("allService").classList.remove("hidden");renderDash();setNav("home");window.scrollTo(0,0);};
 window.closeMore=()=>goHome();
 window.togglePin=()=>{$("pinBox").classList.toggle("hidden");$("pinBox").scrollIntoView({behavior:'smooth'});};
 window.logout=async()=>{try{await signOut(auth);}catch(e){}location.reload();};
@@ -168,9 +178,13 @@ function showPage(title,html){
  if(!$("meScreen").classList.contains("hidden"))returnTo='me';
  else if(!$("allService").classList.contains("hidden"))returnTo='more';
  else if($("page").classList.contains("hidden"))returnTo='dashboard';
- hideAll();$("page").classList.remove("hidden");$("pageTitle").innerText=title;$("pageBody").innerHTML=html;$("pageMsg").innerText="";window.scrollTo(0,0);}
+ hideAll();$("page").classList.remove("hidden");$("pageTitle").innerText=title;$("pageBody").innerHTML=html;$("pageMsg").innerText="";
+ setNav(title==="Rewards"?"rewards":title==="KWealth"?"wealth":title==="Bank Card/Account"?"cards":returnTo==="me"?"me":"home");
+ window.scrollTo(0,0);}
 window.closePage=()=>{hideAll();renderDash();
- $(returnTo==='me'?'meScreen':returnTo==='more'?'allService':'dashboard').classList.remove("hidden");};
+ if(returnTo==='me'){$("meScreen").classList.remove("hidden");setNav("me");}
+ else if(returnTo==='more'){$("allService").classList.remove("hidden");setNav("home");}
+ else{$("dashboard").classList.remove("hidden");setNav("home");}};
 const pmsg=t=>$("pageMsg").innerText=t;
 async function record(type,amount,desc){await addDoc(collection(db,"users",uid,"transactions"),{type,amount,desc,createdAt:Date.now()});}
 async function refresh(){const s=await getDoc(doc(db,"users",uid));data=s.data();renderDash();}
