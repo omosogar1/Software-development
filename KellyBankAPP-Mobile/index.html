@@ -261,7 +261,7 @@ const list=filteredTx();
 if(!list.length)return pmsg("⚠️ No transactions to download");
 const esc=v=>'"'+String(v).replace(/"/g,'""')+'"';
 let csv="KELLY BANK STATEMENT\n";
-csv+="Account Name,"+esc(data.fullName)+"\nAccount Number,"+data.accountNumber+"\nGenerated,"+esc(new Date().toLocaleString())+"\nFilter,"+txFilter+(txSearch?" / Search: "+txSearch:"")+"\n\n";
+csv+="Account Name,"+esc(data.fullName)+"\nAccount Number,=\""+data.accountNumber+"\"\nGenerated,"+esc(new Date().toLocaleString())+"\nFilter,"+txFilter+(txSearch?" / Search: "+txSearch:"")+"\n\n";
 csv+="Date,Type,Description,Amount (NGN),Reference\n";
 list.forEach(t=>{csv+=[esc(new Date(t.createdAt).toLocaleString()),t.type==="credit"?"Incoming / Credit":"Outgoing / Debit",esc(t.desc),(t.type==="credit"?"+":"-")+Number(t.amount).toFixed(2),"KB"+String(t.createdAt).slice(-10)].join(",")+"\n";});
 csv+="\nTotal Credit,"+list.filter(t=>t.type==="credit").reduce((s,t)=>s+Number(t.amount),0).toFixed(2)+"\n";
