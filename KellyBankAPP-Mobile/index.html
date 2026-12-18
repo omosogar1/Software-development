@@ -72,12 +72,13 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, si
 import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA0YAeuE40IUmISRdARoZxaTSqm3wCzOCA",
+  apiKey: "AIzaSyA0yAeuE40IUmISRdARoZxaTSqm3wCZoCA",
   authDomain: "kelly-bank-36766.firebaseapp.com",
   projectId: "kelly-bank-36766",
   storageBucket: "kelly-bank-36766.firebasestorage.app",
   messagingSenderId: "1061320354015",
-  appId: "1:1061320354015:web:14cd22d40103f11f80e16a"
+  appId: "1:1061320354015:web:14cd22d40103f11f80e16a",
+  measurementId: "G-33GZ8WM19N"
 };
 const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 let currentUser=null, currentData=null;
