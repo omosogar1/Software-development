@@ -66,24 +66,20 @@
 <div class="w-11 h-11 rounded-full border-2 border-[#FFD700] bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div>
 <div><h2 class="font-extrabold"><span id="meName">KELLY</span> ›</h2><span class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier 3</span></div></button>
 <div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('notifications')">🔔</button></div></div>
-
 <button onclick="openPage('addMoney')" class="w-full bg-white rounded-3xl p-5 text-left">
 <div class="flex justify-between"><span class="text-gray-600">Total Balance</span><span class="font-bold">•••• ›</span></div>
 <h2 id="meBalance" class="text-2xl font-extrabold mt-1">₦0.00</h2>
 <p class="text-sm text-gray-500 mt-1">Earned Today <b class="text-black">₦0.00</b> ›</p></button>
-
 <div class="grid grid-cols-3 bg-white rounded-3xl mt-3 py-5 text-center text-[13px] font-semibold">
 <button onclick="openPage('transactions')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">🧾</div><p class="mt-2">Transactions</p></button>
 <button onclick="openPage('limits')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">📊</div><p class="mt-2">Account Limits</p></button>
 <button onclick="openPage('security')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">🛡️</div><p class="mt-2">Security Center</p></button></div>
-
 <div class="bg-white rounded-3xl mt-3 px-5 py-2">
 <button onclick="openPage('loan')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">💰</span><span class="flex-1 font-semibold">My Loan</span><span class="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Hot</span><span>›</span></button>
 <button onclick="openPage('cards')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">💳</span><span class="flex-1 font-semibold">Bank Card/Account</span><span>›</span></button>
 <button onclick="openPage('business')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">🏪</span><span class="flex-1 font-semibold">My BizPayment</span><span>›</span></button>
 <button onclick="openPage('junior')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">🧒</span><span class="flex-1 font-semibold">KJunior</span><span>›</span></button>
-<button onclick="openPage('ussd')" class="w-full flex items-center gap-4 py-4 text-left"><span class="text-2xl">📟</span><span class="flex-1 font-semibold">Kelly USSD</span><span>›</span></button></div>
-
+<button onclick="openPage('ussd')" class="w-full flex items-center gap-4 py-4 text-left"><span class="text-2xl">📟</span><span class="flex-1 font-semibold">Kelly USSD</span><span class="text-sm font-bold">*53559#</span><span>›</span></button></div>
 <div class="bg-gradient-to-r from-[#fff8d6] to-white rounded-3xl mt-3 p-5">
 <button onclick="openPage('assistant')" class="w-full flex items-center gap-3 text-left"><span class="text-2xl">🤖</span><b class="flex-1">Kelly Smart Assistant</b><span>›</span></button>
 <div class="flex flex-wrap gap-2 mt-4 text-[13px]">
@@ -91,14 +87,11 @@
 <button onclick="openAssistant('Erroneous Transfer')" class="bg-white px-3 py-2 rounded-full">Erroneous Transfer</button>
 <button onclick="openAssistant('Internet Fraud')" class="bg-white px-3 py-2 rounded-full">Internet Fraud</button>
 <button onclick="openAssistant('Account Theft')" class="bg-white px-3 py-2 rounded-full">Account Theft</button></div></div>
-
 <div class="bg-white rounded-3xl mt-3 px-5 py-2">
 <button onclick="openPage('invite')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">🎁</span><span class="flex-1 font-semibold">Invitation</span><span class="text-sm text-gray-500">Earn up to <b class="text-[#B8860B]">₦6,300</b> Bonus</span><span>›</span></button>
 <button onclick="openPage('profileInfo')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">👤</span><span class="flex-1 font-semibold">Profile Info</span><span class="text-sm text-gray-500">Name/NIN/BVN</span><span>›</span></button>
 <button onclick="openPage('settings')" class="w-full flex items-center gap-4 py-4 text-left"><span class="text-2xl">⚙️</span><span class="flex-1 font-semibold">Settings</span><span class="text-sm text-gray-500">Password/Biometrics</span><span class="w-2 h-2 bg-red-500 rounded-full"></span><span>›</span></button></div>
-
 <button onclick="logout()" class="w-full bg-white rounded-3xl mt-3 py-4 text-red-500 font-bold">Sign Out</button>
-
 <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
 <button onclick="goHome()">🏠<br>Home</button><button onclick="openPage('rewards')">🎁<br>Rewards</button><button onclick="openPage('wealth')">📈<br>Wealth</button><button onclick="openPage('cards')">💳<br>Cards</button><button class="font-extrabold">👤<br>Me</button></div>
 </div>
@@ -165,7 +158,6 @@ if(amount>Number(data.dailyLimit||500000)){pmsg("❌ Above your daily limit "+mo
 if(!checkPin())return false;
 if(amount>Number(data.balance||0)){pmsg("❌ Insufficient balance. Add Money first");return false;}
 await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});await record("debit",amount,desc);await refresh();return true;}
-
 window.openService=name=>{currentService=name;
 if(name==="KWealth")return openPage("wealth");
 if(["Fixed","SafeBox","Targets","Spend & Save"].includes(name))return openPage("save");
@@ -193,7 +185,6 @@ if(currentService==="To Kelly"){
   await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");await refresh();pmsg("✅ Transfer successful to "+r.data().fullName);
  }catch(e){pmsg("❌ "+e.message);}return;}
 pmsg("⏳ Processing...");if(await debit(amount,currentService+" - "+provider+" - "+detail))pmsg("✅ "+currentService+" successful!");};
-
 window.openAssistant=topic=>{openPage('assistant');setTimeout(()=>askAssistant(topic),50);};
 window.askAssistant=async topic=>{
 const answers={"Successful but not credited":"Please share the amount, date and sender name. If money left the sender and no credit after 24 hours, we will trace it with the session ID.",
@@ -202,7 +193,6 @@ const answers={"Successful but not credited":"Please share the amount, date and 
 "Account Theft":"Freeze your card in Bank Card/Account, change your PIN in Settings, then tell us immediately so we can secure your account."};
 $("chatBox").innerHTML+=`<div class="bg-black text-white p-3 rounded-2xl mt-3 ml-10">${topic}</div><div class="bg-[#f2f3f5] p-3 rounded-2xl mt-3 mr-10">🤖 ${answers[topic]||"I understand. Please give me more details and our support team will help you."}</div>`;
 await addDoc(collection(db,"users",uid,"support"),{topic,createdAt:Date.now()});};
-
 window.openPage=async page=>{
 if(page==="limits")showPage("Account Limits",`
 <div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Account Tier</p><h2 class="text-2xl font-extrabold">Tier 3</h2></div>
@@ -238,7 +228,7 @@ ${inp("juniorName","Child's Name","text",data.juniorName||"")}
 ${inp("amount","Amount to Save ₦","number")}${inp("payPin","Transfer PIN","password")}
 ${btn("Save for Child","saveJunior()")}`);
 if(page==="ussd")showPage("Kelly USSD",`
-<div class="bg-black text-white p-6 rounded-3xl text-center"><p class="text-[#FFD700] font-bold">Dial this code without internet</p>
+<div class="bg-black text-white p-6 rounded-3xl text-center"><p class="text-[#FFD700] font-bold">Dial *KELLY# without internet</p>
 <h2 class="text-3xl font-extrabold my-3">*53559#</h2><p class="text-sm">From your registered number ${data.phone}</p></div>
 ${[["*53559*1#","Check Balance"],["*53559*2#","Transfer Money"],["*53559*3#","Buy Airtime"],["*53559*4#","Buy Data"]].map(x=>`<button onclick="navigator.clipboard.writeText('${x[0]}');document.getElementById('pageMsg').innerText='✅ Copied ${x[0]}'" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${x[1]}</span><b>${x[0]} 📋</b></button>`).join('')}
 <a href="tel:*53559%23" class="block text-center w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Dial *53559# Now</a>`);
@@ -255,7 +245,21 @@ if(page==="save")showPage("Save / Fixed",`<div class="bg-black text-white p-5 ro
 if(page==="loan")showPage("My Loan",`<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Available Loan</p><h2 class="text-3xl font-extrabold">₦50,000.00</h2><p class="text-sm">Current debt: ${money(data.loan||0)}</p></div>${inp("amount","Loan Amount ₦","number")}${btn("Apply & Receive Loan","takeLoan()")}<button onclick="repayLoan()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Repay Loan</button>`);
 if(page==="rewards")showPage("Rewards",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="text-2xl font-extrabold mt-3">${data.points||0} Points</h2><p class="text-gray-500">Check in daily to earn 10 points</p></div>${btn("Daily Check In +10","checkIn()")}<button onclick="playGame()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🎮 Play4aChild - Win Points</button>`);
 if(page==="wealth")showPage("KWealth",`<div class="bg-black text-white p-5 rounded-3xl"><p>Investment Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.wealth||0)}</h2><p class="text-sm">Returns up to 25% p.a.</p></div>${inp("amount","Invest Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Invest Now","invest()")}`);
-if(page==="cards")showPage("Bank Card/Account",`<div class="bg-gradient-to-br from-black to-[#333] text-white p-6 rounded-3xl"><p class="text-[#FFD700] font-extrabold">KELLY BANK</p><h2 class="text-xl tracking-widest my-8">5399 •••• •••• ${String(data.accountNumber).slice(-4)}</h2><div class="flex justify-between text-sm"><span>${data.fullName.toUpperCase()}</span><span>12/29</span></div></div>
+if(page==="cards")showPage("Bank Card/Account",`
+<div class="relative overflow-hidden bg-black text-white p-6 rounded-[28px] shadow-2xl aspect-[1.58]">
+<div class="absolute -right-10 -top-16 w-56 h-56 rotate-45 border border-[#FFD700]/60"></div>
+<div class="absolute -right-20 top-10 w-56 h-56 rotate-12 border border-[#FFD700]/40"></div>
+<div class="absolute -left-16 -bottom-24 w-56 h-56 rotate-45 border border-[#FFD700]/50"></div>
+<div class="relative flex justify-between items-start">
+<div class="flex items-center gap-2"><div class="w-11 h-11 rounded-b-2xl rounded-t-md border-2 border-[#FFD700] flex items-center justify-center text-[#FFD700] font-extrabold text-xl">K</div>
+<div><p class="text-[#FFD700] font-extrabold tracking-[4px] leading-none">KELLY</p><p class="text-[#FFD700] text-[10px] tracking-[6px]">BANK</p></div></div>
+<span class="text-[#FFD700] text-2xl">)))</span></div>
+<div class="relative w-14 h-11 rounded-lg bg-gradient-to-br from-[#ffe680] to-[#B8860B] mt-6 grid grid-cols-2"><div class="border border-black/30"></div><div class="border border-black/30"></div><div class="border border-black/30"></div><div class="border border-black/30"></div></div>
+<h2 class="relative text-[21px] tracking-[3px] text-[#FFD700] font-bold mt-5">5355&nbsp; 9•••&nbsp; ••••&nbsp; ${String(data.accountNumber).slice(-4)}</h2>
+<div class="relative flex justify-between items-end mt-5 text-sm">
+<div><p class="text-[9px] text-gray-400">CARDHOLDER NAME</p><p class="tracking-widest">${data.fullName.toUpperCase()}</p></div>
+<div><p class="text-[9px] text-gray-400">EXPIRES</p><p>12/31</p></div>
+<div class="text-right"><p class="text-[#FFD700] font-bold">DEBIT</p><p class="text-[10px] tracking-widest">PREMIUM</p></div></div></div>
 ${row("Account Number",data.accountNumber)}${row("Account Name",data.fullName)}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
 ${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
 <button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Account Number</button>
