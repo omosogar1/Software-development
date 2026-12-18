@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelly Bank</title><script src="https://cdn.tailwindcss.com"></script>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,select{outline:none}</style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,select{outline:none}button{cursor:pointer}</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
@@ -29,23 +29,19 @@
 <!-- DASHBOARD -->
 <div id="dashboard" class="max-w-[430px] mx-auto hidden pb-24 px-3">
 <div class="flex justify-between items-center py-4 px-1">
-<div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><h2 class="font-bold">Hi, <span id="dashName">Kelly</span></h2></div>
+<button onclick="openMe()" class="flex items-center gap-2 text-left"><div class="w-10 h-10 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div><h2 class="font-bold">Hi, <span id="dashName">Kelly</span></h2></button>
 <div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('scan')">▦</button><button onclick="openPage('notifications')" class="relative">🔔<span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] px-1 rounded-full">3</span></button></div></div>
-
 <div class="rounded-3xl p-5 bg-gradient-to-br from-[#FFD700] to-[#B8860B] shadow">
 <div class="flex justify-between"><p class="font-semibold">🛡️ Available <button id="eyeBtn">👁️</button></p><button onclick="openPage('addMoney')" class="border border-black/30 px-4 py-2 rounded-full font-bold">+ Add Money</button></div>
 <h1 id="dashBalance" class="text-3xl font-extrabold my-3">₦0.00</h1>
-<div class="flex justify-between text-sm font-semibold"><button id="copyBtn">KELLY BANK • <span id="dashAcct">30--------</span> 📋</button><p>Savings <span id="dashSavings">₦0.00</span></p></div></div>
-
+<div class="flex justify-between text-sm font-semibold"><button id="copyBtn">KELLY BANK • <span id="dashAcct">30--------</span> 📋</button><button onclick="openPage('save')">Savings <span id="dashSavings">₦0.00</span></button></div></div>
 <button onclick="openPage('transactions')" class="w-full flex justify-between bg-[#fff8d6] px-4 py-3 rounded-b-2xl text-sm"><span><span class="bg-red-100 text-red-500 px-2 rounded-full text-xs">New</span> Welcome to Kelly Bank</span><b>Transactions ›</b></button>
 <button onclick="openPage('business')" class="w-full flex justify-between bg-white px-4 py-4 rounded-2xl mt-3 text-sm"><span>🏪 Business Service - Today's Sales: <b id="bizSales" class="text-[#B8860B]">₦0.00</b></span><span>›</span></button>
-
 <div class="grid grid-cols-4 bg-white rounded-3xl mt-3 py-5 text-center text-sm font-semibold">
 <button onclick="openService('To Kelly')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">K</div><p class="mt-2">To Kelly</p></button>
 <button onclick="openService('To Bank')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🏦</div><p class="mt-2">To Bank</p></button>
 <button onclick="openPage('save')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🪙</div><p class="mt-2">Save</p></button>
 <button onclick="openPage('loan')"><div class="w-14 h-14 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">🤲</div><p class="mt-2">Loan</p></button></div>
-
 <div class="grid grid-cols-4 gap-y-6 bg-white rounded-3xl mt-3 py-6 text-center text-sm">
 <button onclick="openService('Airtime')">📞<p class="mt-1">Airtime</p></button>
 <button onclick="openService('Data')">⇅<p class="mt-1">Data</p></button>
@@ -55,24 +51,67 @@
 <button onclick="openPage('loan')">💰<p class="mt-1">Loan Center</p></button>
 <button onclick="openPage('invite')">👥<p class="mt-1">Invitation</p></button>
 <button onclick="openMore()">▦<p class="mt-1">More</p></button></div>
-
 <div class="bg-gradient-to-r from-[#fff8d6] to-white rounded-3xl mt-3 p-5"><h3 class="font-extrabold">Big Friday, Bigger Returns!</h3><div class="border-t border-dashed my-4"></div>
 <div class="flex justify-between"><div><b>Fixed Savings</b><p class="text-xs text-gray-500">Save & earn up to 25% p.a. returns</p></div><button onclick="openPage('save')" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div></div>
 <div class="flex justify-between bg-white rounded-3xl mt-3 p-5"><div><b>Share Kelly Bank with Others</b><p class="text-xs text-gray-500">Help a loved one get their own account</p></div><button onclick="openPage('invite')" class="bg-black text-[#FFD700] px-8 py-2 rounded-full font-bold">Go</button></div>
 <p id="dashMsg" class="text-center text-sm mt-4 font-bold"></p>
-
 <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
-<button class="font-extrabold">🏠<br>Home</button><button onclick="openPage('rewards')">🎁<br>Rewards</button><button onclick="openPage('wealth')">📈<br>Wealth</button><button onclick="openPage('cards')">💳<br>Cards</button><button onclick="openPage('me')">👤<br>Me</button></div>
+<button class="font-extrabold">🏠<br>Home</button><button onclick="openPage('rewards')">🎁<br>Rewards</button><button onclick="openPage('wealth')">📈<br>Wealth</button><button onclick="openPage('cards')">💳<br>Cards</button><button onclick="openMe()">👤<br>Me</button></div>
 </div>
 
-<!-- ALL SERVICE -->
+<!-- ME PAGE -->
+<div id="meScreen" class="max-w-[430px] mx-auto hidden pb-24 px-3">
+<div class="flex justify-between items-center py-4 px-1">
+<button onclick="openPage('profileInfo')" class="flex items-center gap-3 text-left">
+<div class="w-11 h-11 rounded-full border-2 border-[#FFD700] bg-black text-[#FFD700] flex items-center justify-center font-extrabold">K</div>
+<div><h2 class="font-extrabold"><span id="meName">KELLY</span> ›</h2><span class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier 3</span></div></button>
+<div class="flex gap-5 text-xl"><button onclick="openPage('help')">🎧</button><button onclick="openPage('notifications')">🔔</button></div></div>
+
+<button onclick="openPage('addMoney')" class="w-full bg-white rounded-3xl p-5 text-left">
+<div class="flex justify-between"><span class="text-gray-600">Total Balance</span><span class="font-bold">•••• ›</span></div>
+<h2 id="meBalance" class="text-2xl font-extrabold mt-1">₦0.00</h2>
+<p class="text-sm text-gray-500 mt-1">Earned Today <b class="text-black">₦0.00</b> ›</p></button>
+
+<div class="grid grid-cols-3 bg-white rounded-3xl mt-3 py-5 text-center text-[13px] font-semibold">
+<button onclick="openPage('transactions')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">🧾</div><p class="mt-2">Transactions</p></button>
+<button onclick="openPage('limits')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">📊</div><p class="mt-2">Account Limits</p></button>
+<button onclick="openPage('security')"><div class="w-11 h-11 mx-auto rounded-full bg-[#fff8d6] flex items-center justify-center text-xl">🛡️</div><p class="mt-2">Security Center</p></button></div>
+
+<div class="bg-white rounded-3xl mt-3 px-5 py-2">
+<button onclick="openPage('loan')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">💰</span><span class="flex-1 font-semibold">My Loan</span><span class="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Hot</span><span>›</span></button>
+<button onclick="openPage('cards')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">💳</span><span class="flex-1 font-semibold">Bank Card/Account</span><span>›</span></button>
+<button onclick="openPage('business')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">🏪</span><span class="flex-1 font-semibold">My BizPayment</span><span>›</span></button>
+<button onclick="openPage('junior')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">🧒</span><span class="flex-1 font-semibold">KJunior</span><span>›</span></button>
+<button onclick="openPage('ussd')" class="w-full flex items-center gap-4 py-4 text-left"><span class="text-2xl">📟</span><span class="flex-1 font-semibold">Kelly USSD</span><span>›</span></button></div>
+
+<div class="bg-gradient-to-r from-[#fff8d6] to-white rounded-3xl mt-3 p-5">
+<button onclick="openPage('assistant')" class="w-full flex items-center gap-3 text-left"><span class="text-2xl">🤖</span><b class="flex-1">Kelly Smart Assistant</b><span>›</span></button>
+<div class="flex flex-wrap gap-2 mt-4 text-[13px]">
+<button onclick="openAssistant('Successful but not credited')" class="bg-white px-3 py-2 rounded-full">Successful but not credited</button>
+<button onclick="openAssistant('Erroneous Transfer')" class="bg-white px-3 py-2 rounded-full">Erroneous Transfer</button>
+<button onclick="openAssistant('Internet Fraud')" class="bg-white px-3 py-2 rounded-full">Internet Fraud</button>
+<button onclick="openAssistant('Account Theft')" class="bg-white px-3 py-2 rounded-full">Account Theft</button></div></div>
+
+<div class="bg-white rounded-3xl mt-3 px-5 py-2">
+<button onclick="openPage('invite')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">🎁</span><span class="flex-1 font-semibold">Invitation</span><span class="text-sm text-gray-500">Earn up to <b class="text-[#B8860B]">₦6,300</b> Bonus</span><span>›</span></button>
+<button onclick="openPage('profileInfo')" class="w-full flex items-center gap-4 py-4 border-b text-left"><span class="text-2xl">👤</span><span class="flex-1 font-semibold">Profile Info</span><span class="text-sm text-gray-500">Name/NIN/BVN</span><span>›</span></button>
+<button onclick="openPage('settings')" class="w-full flex items-center gap-4 py-4 text-left"><span class="text-2xl">⚙️</span><span class="flex-1 font-semibold">Settings</span><span class="text-sm text-gray-500">Password/Biometrics</span><span class="w-2 h-2 bg-red-500 rounded-full"></span><span>›</span></button></div>
+
+<button onclick="logout()" class="w-full bg-white rounded-3xl mt-3 py-4 text-red-500 font-bold">Sign Out</button>
+
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t grid grid-cols-5 text-center text-xs py-3 z-10">
+<button onclick="goHome()">🏠<br>Home</button><button onclick="openPage('rewards')">🎁<br>Rewards</button><button onclick="openPage('wealth')">📈<br>Wealth</button><button onclick="openPage('cards')">💳<br>Cards</button><button class="font-extrabold">👤<br>Me</button></div>
+</div>
+
+<!-- MORE / ALL SERVICE -->
 <div id="allService" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-10">
-<div class="flex justify-between items-center py-5 sticky top-0 bg-white z-10"><button onclick="closeMore()" class="text-2xl font-bold">‹</button><h2 class="font-extrabold text-lg">All Service</h2><button onclick="searchService()" class="text-xl">🔍</button></div>
+<div class="flex justify-between items-center py-5 sticky top-0 bg-white z-10"><button onclick="closeMore()" class="text-2xl font-bold px-2">‹</button><h2 class="font-extrabold text-lg">All Service</h2><button onclick="searchService()" class="text-xl px-2">🔍</button></div>
 <input id="searchInput" oninput="filterServices(this.value)" placeholder="Search service..." class="hidden w-full px-5 py-3 rounded-full bg-[#f2f3f5] mb-2">
 <div id="serviceList"></div>
 <h3 class="font-extrabold mt-8 mb-4">Settings</h3>
 <div class="grid grid-cols-4 gap-y-6 text-center text-[13px]">
 <button onclick="togglePin()">⚙️<p class="mt-1">Transfer PIN</p></button>
+<button onclick="openMe()">👤<p class="mt-1">Me</p></button>
 <button onclick="logout()">🚪<p class="mt-1">Logout</p></button></div>
 <div id="pinBox" class="hidden mt-5 p-5 rounded-3xl bg-[#f2f3f5] border-2 border-[#FFD700]">
 <h3 id="pinTitle" class="font-extrabold">🔐 Set Transfer PIN</h3>
@@ -82,7 +121,7 @@
 
 <!-- GENERIC PAGE -->
 <div id="page" class="max-w-[430px] mx-auto hidden bg-white min-h-screen px-4 pb-10">
-<div class="flex items-center gap-4 py-5 sticky top-0 bg-white z-10"><button onclick="closePage()" class="text-2xl font-bold">‹</button><h2 id="pageTitle" class="font-extrabold text-lg">Page</h2></div>
+<div class="flex items-center gap-4 py-5 sticky top-0 bg-white z-10"><button onclick="closePage()" class="text-2xl font-bold px-2">‹</button><h2 id="pageTitle" class="font-extrabold text-lg">Page</h2></div>
 <div id="pageBody"></div><p id="pageMsg" class="text-center text-sm mt-4 font-bold"></p></div>
 
 <script type="module">
@@ -91,204 +130,187 @@ import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut
 import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,getDocs,query,where,orderBy,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let uid=null,data=null,showBal=true,currentService='';
+let uid=null,data=null,showBal=true,currentService='',returnTo='dashboard';
 const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
-const inp=(id,ph,type="text")=>`<input id="${id}" type="${type}" placeholder="${ph}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">`;
+const inp=(id,ph,type="text",val="")=>`<input id="${id}" type="${type}" value="${val}" placeholder="${ph}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">`;
 const btn=(txt,fn)=>`<button onclick="${fn}" class="w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">${txt}</button>`;
 const sel=(id,opts)=>`<select id="${id}" class="w-full px-5 py-4 rounded-2xl bg-[#f2f3f5] mt-3">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
-
-const providers={
-"Airtime":["MTN","Airtel","Glo","9mobile"],"Data":["MTN 1GB - ₦350","MTN 2GB - ₦700","Airtel 1.5GB - ₦500","Glo 2.5GB - ₦600"],
-"Betting":["SportyBet","Bet9ja","1xBet","BetKing"],"TV":["DStv","GOtv","StarTimes"],
-"To Bank":["Access Bank","GTBank","FirstBank","UBA","Zenith Bank","OPay","PalmPay","Kuda"],
-"Electricity":["Ikeja Electric","Eko Electric","Abuja Electric","PHED"],"Internet Services":["MTN","Airtel","Spectranet","Starlink"]};
-
-const sections=[
-["Recently Used",[["🛍️","Temu"],["🎓","School & Exam"],["💳","Physical Card"],["📈","KWealth"]]],
-["E-commerce",[["🛍️","Temu"],["🛒","AliExpress"],["🎁","Gift Cards"],["🍔","Chowdeck"]]],
-["International Services",[["🌍","Remit"]]],
-["Bills Payment",[["🎓","Tuition Payment"],["💡","Electricity"],["☀️","Solar"],["🧾","Products and Services"],["🏫","School & Exam"],["🌐","Internet Services"],["🏦","Financial Services"],["🧾","Invoice Payments"],["🤲","Aid Grants and Donations"],["🙏","Religious"],["🏛️","Government Payments"],["🏢","Embassies"],["📺","TV"],["🛒","Shopping"],["💻","Online Shopping"],["🏪","Merchant Payments"],["📱","Blackberry"],["💳","PayChoice"],["🤝","Commerce Retail Trade"],["🎫","Prepaid Card Services"],["✈️","International Airtime"],["🚗","Transport & Toll"],["🏨","Travel & Hotel"]]],
-["Finance",[["📈","KWealth"],["🔒","Fixed"],["🔐","SafeBox"],["🎯","Targets"],["🪙","Spend & Save"]]],
-["Rewards",[["📅","Daily Check In"],["🎮","Play4aChild"],["👥","Invitation"]]],
-["Others",[["💳","Physical Card"],["💳","Virtual Card"]]]];
-
-function renderServices(filter=""){
-$("serviceList").innerHTML=sections.map(([t,items])=>{
-const list=items.filter(x=>x[1].toLowerCase().includes(filter.toLowerCase()));
-if(!list.length)return"";
-return`<h3 class="font-extrabold mt-7 mb-4">${t}</h3><div class="grid grid-cols-4 gap-y-7 text-center text-[13px] leading-tight">${list.map(([i,n])=>`<button onclick="openService('${n}')"><div class="text-3xl">${i}</div><p class="mt-1">${n}</p></button>`).join('')}</div>`}).join('');
-}
+const row=(a,b)=>`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${a}</span><b>${b}</b></div>`;
+const providers={"Airtime":["MTN","Airtel","Glo","9mobile"],"Data":["MTN 1GB - ₦350","MTN 2GB - ₦700","Airtel 1.5GB - ₦500","Glo 2.5GB - ₦600"],"Betting":["SportyBet","Bet9ja","1xBet","BetKing"],"TV":["DStv","GOtv","StarTimes"],"To Bank":["Access Bank","GTBank","FirstBank","UBA","Zenith Bank","OPay","PalmPay","Kuda"],"Electricity":["Ikeja Electric","Eko Electric","Abuja Electric","PHED"],"Internet Services":["MTN","Airtel","Spectranet","Starlink"]};
+const sections=[["Recently Used",[["🛍️","Temu"],["🎓","School & Exam"],["💳","Physical Card"],["📈","KWealth"]]],["E-commerce",[["🛍️","Temu"],["🛒","AliExpress"],["🎁","Gift Cards"],["🍔","Chowdeck"]]],["International Services",[["🌍","Remit"]]],["Bills Payment",[["🎓","Tuition Payment"],["💡","Electricity"],["☀️","Solar"],["🧾","Products and Services"],["🏫","School & Exam"],["🌐","Internet Services"],["🏦","Financial Services"],["🧾","Invoice Payments"],["🤲","Aid Grants and Donations"],["🙏","Religious"],["🏛️","Government Payments"],["🏢","Embassies"],["📺","TV"],["🛒","Shopping"],["💻","Online Shopping"],["🏪","Merchant Payments"],["📱","Blackberry"],["💳","PayChoice"],["🤝","Commerce Retail Trade"],["🎫","Prepaid Card Services"],["✈️","International Airtime"],["🚗","Transport & Toll"],["🏨","Travel & Hotel"]]],["Finance",[["📈","KWealth"],["🔒","Fixed"],["🔐","SafeBox"],["🎯","Targets"],["🪙","Spend & Save"]]],["Rewards",[["📅","Daily Check In"],["🎮","Play4aChild"],["👥","Invitation"]]],["Others",[["💳","Physical Card"],["💳","Virtual Card"]]]];
+function renderServices(f=""){$("serviceList").innerHTML=sections.map(([t,items])=>{const l=items.filter(x=>x[1].toLowerCase().includes(f.toLowerCase()));if(!l.length)return"";return`<h3 class="font-extrabold mt-7 mb-4">${t}</h3><div class="grid grid-cols-4 gap-y-7 text-center text-[13px] leading-tight">${l.map(([i,n])=>`<button onclick="openService('${n}')"><div class="text-3xl">${i}</div><p class="mt-1">${n}</p></button>`).join('')}</div>`}).join('');}
 renderServices();
 window.filterServices=v=>renderServices(v);
 window.searchService=()=>{$("searchInput").classList.toggle("hidden");$("searchInput").focus();};
-window.openMore=()=>{$("dashboard").classList.add("hidden");$("allService").classList.remove("hidden");window.scrollTo(0,0);};
-window.closeMore=()=>{$("allService").classList.add("hidden");$("dashboard").classList.remove("hidden");renderDash();};
-window.togglePin=()=>$("pinBox").classList.toggle("hidden");
+function hideAll(){["dashboard","meScreen","allService","page"].forEach(id=>$(id).classList.add("hidden"));}
+window.goHome=()=>{hideAll();$("dashboard").classList.remove("hidden");renderDash();};
+window.openMe=()=>{hideAll();$("meScreen").classList.remove("hidden");renderDash();window.scrollTo(0,0);};
+window.openMore=()=>{hideAll();$("allService").classList.remove("hidden");renderDash();window.scrollTo(0,0);};
+window.closeMore=()=>goHome();
+window.togglePin=()=>{$("pinBox").classList.toggle("hidden");$("pinBox").scrollIntoView({behavior:'smooth'});};
 window.logout=async()=>{await signOut(auth);location.reload();};
-
-function showPage(title,html){$("dashboard").classList.add("hidden");$("allService").classList.add("hidden");$("page").classList.remove("hidden");$("pageTitle").innerText=title;$("pageBody").innerHTML=html;$("pageMsg").innerText="";window.scrollTo(0,0);}
-window.closePage=()=>{$("page").classList.add("hidden");$("dashboard").classList.remove("hidden");renderDash();};
+function showPage(title,html){
+ if(!$("meScreen").classList.contains("hidden"))returnTo='me';
+ else if(!$("allService").classList.contains("hidden"))returnTo='more';
+ else if($("page").classList.contains("hidden"))returnTo='dashboard';
+ hideAll();$("page").classList.remove("hidden");$("pageTitle").innerText=title;$("pageBody").innerHTML=html;$("pageMsg").innerText="";window.scrollTo(0,0);}
+window.closePage=()=>{hideAll();renderDash();
+ $(returnTo==='me'?'meScreen':returnTo==='more'?'allService':'dashboard').classList.remove("hidden");};
 const pmsg=t=>$("pageMsg").innerText=t;
-
-async function record(type,amount,desc){
-await addDoc(collection(db,"users",uid,"transactions"),{type,amount,desc,createdAt:Date.now()});}
+async function record(type,amount,desc){await addDoc(collection(db,"users",uid,"transactions"),{type,amount,desc,createdAt:Date.now()});}
 async function refresh(){const s=await getDoc(doc(db,"users",uid));data=s.data();renderDash();}
-function checkPin(){if(!data.transferPin){pmsg("⚠️ Set Transfer PIN first: More > Settings");return false;}
-if($("payPin").value!==data.transferPin){pmsg("❌ Wrong PIN");return false;}return true;}
-
-async function debit(amount,desc){
-if(!amount||amount<=0){pmsg("⚠️ Enter valid amount");return false;}
+function checkPin(){if(!data.transferPin){pmsg("⚠️ Set Transfer PIN first: Me > Settings");return false;}if($("payPin").value!==data.transferPin){pmsg("❌ Wrong PIN");return false;}return true;}
+async function debit(amount,desc){if(!amount||amount<=0){pmsg("⚠️ Enter valid amount");return false;}
+if(amount>Number(data.dailyLimit||500000)){pmsg("❌ Above your daily limit "+money(data.dailyLimit));return false;}
 if(!checkPin())return false;
 if(amount>Number(data.balance||0)){pmsg("❌ Insufficient balance. Add Money first");return false;}
-await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});
-await record("debit",amount,desc);await refresh();return true;}
+await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-amount});await record("debit",amount,desc);await refresh();return true;}
 
-window.openService=name=>{
-currentService=name;
+window.openService=name=>{currentService=name;
 if(name==="KWealth")return openPage("wealth");
-if(name==="Fixed"||name==="SafeBox"||name==="Targets"||name==="Spend & Save")return openPage("save");
-if(name==="Daily Check In"||name==="Play4aChild")return openPage("rewards");
+if(["Fixed","SafeBox","Targets","Spend & Save"].includes(name))return openPage("save");
+if(["Daily Check In","Play4aChild"].includes(name))return openPage("rewards");
 if(name==="Invitation")return openPage("invite");
-if(name==="Physical Card"||name==="Virtual Card")return openPage("cards");
+if(["Physical Card","Virtual Card"].includes(name))return openPage("cards");
 let detail="Phone / Customer ID";
 if(name==="To Kelly")detail="Kelly Account Number (30xxxxxxxx)";
 if(name==="To Bank")detail="Bank Account Number";
 if(name==="Betting")detail="Betting User ID";
 if(name==="Electricity")detail="Meter Number";
 if(name==="TV")detail="Smartcard / IUC Number";
-showPage(name,`
-${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}
-${inp("detail",detail)}
-${name==="To Bank"?inp("acctName","Receiver Name"):""}
-${inp("amount","Amount ₦","number")}
-${inp("payPin","Transfer PIN","password")}
-${btn("Pay Now","payService()")}
-<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)}</p>`);};
-
-window.payService=async()=>{
-const amount=Number($("amount").value),detail=$("detail").value.trim(),provider=$("provider").value;
+showPage(name,`${providers[name]?sel("provider",providers[name]):inp("provider","Provider / Company Name")}${inp("detail",detail)}${name==="To Bank"?inp("acctName","Receiver Name"):""}${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Pay Now","payService()")}<p class="text-center text-sm text-gray-500 mt-3">Balance: ${money(data.balance)}</p>`);};
+window.payService=async()=>{const amount=Number($("amount").value),detail=$("detail").value.trim(),provider=$("provider").value;
 if(!detail)return pmsg("⚠️ Enter receiver / customer details");
 if(currentService==="To Kelly"){
- if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");
- if(!checkPin())return;
- if(amount>Number(data.balance||0))return pmsg("❌ Insufficient balance");
- pmsg("⏳ Processing...");
- try{
-  const q=query(collection(db,"users"),where("accountNumber","==",detail));
-  const snap=await getDocs(q); if(snap.empty)return pmsg("❌ Kelly account not found");
-  const r=snap.docs[0]; if(r.id===uid)return pmsg("⚠️ You cannot transfer to yourself");
-  await runTransaction(db,async tx=>{
-   const me=await tx.get(doc(db,"users",uid)),them=await tx.get(doc(db,"users",r.id));
+ if(!amount||amount<=0)return pmsg("⚠️ Enter valid amount");if(!checkPin())return;
+ if(amount>Number(data.balance||0))return pmsg("❌ Insufficient balance");pmsg("⏳ Processing...");
+ try{const snap=await getDocs(query(collection(db,"users"),where("accountNumber","==",detail)));
+  if(snap.empty)return pmsg("❌ Kelly account not found");const r=snap.docs[0];
+  if(r.id===uid)return pmsg("⚠️ You cannot transfer to yourself");
+  await runTransaction(db,async tx=>{const me=await tx.get(doc(db,"users",uid)),them=await tx.get(doc(db,"users",r.id));
    tx.update(doc(db,"users",uid),{balance:Number(me.data().balance)-amount});
    tx.update(doc(db,"users",r.id),{balance:Number(them.data().balance||0)+amount});});
-  await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");
-  await refresh();pmsg("✅ Transfer successful to "+r.data().fullName);
- }catch(e){pmsg("❌ "+e.message);}
- return;}
-pmsg("⏳ Processing...");
-if(await debit(amount,currentService+" - "+provider+" - "+detail))pmsg("✅ "+currentService+" successful!");};
+  await record("debit",amount,"Transfer to "+r.data().fullName+" ("+detail+")");await refresh();pmsg("✅ Transfer successful to "+r.data().fullName);
+ }catch(e){pmsg("❌ "+e.message);}return;}
+pmsg("⏳ Processing...");if(await debit(amount,currentService+" - "+provider+" - "+detail))pmsg("✅ "+currentService+" successful!");};
+
+window.openAssistant=topic=>{openPage('assistant');setTimeout(()=>askAssistant(topic),50);};
+window.askAssistant=async topic=>{
+const answers={"Successful but not credited":"Please share the amount, date and sender name. If money left the sender and no credit after 24 hours, we will trace it with the session ID.",
+"Erroneous Transfer":"Tell us the wrong account number, amount and date. We will contact the receiving bank to request a reversal. Do not send more money to that account.",
+"Internet Fraud":"Stop chatting with the scammer, do not click links, and change your password and PIN now in Me > Settings. Tell us what happened.",
+"Account Theft":"Freeze your card in Bank Card/Account, change your PIN in Settings, then tell us immediately so we can secure your account."};
+$("chatBox").innerHTML+=`<div class="bg-black text-white p-3 rounded-2xl mt-3 ml-10">${topic}</div><div class="bg-[#f2f3f5] p-3 rounded-2xl mt-3 mr-10">🤖 ${answers[topic]||"I understand. Please give me more details and our support team will help you."}</div>`;
+await addDoc(collection(db,"users",uid,"support"),{topic,createdAt:Date.now()});};
 
 window.openPage=async page=>{
-if(page==="addMoney")showPage("Add Money",`
-<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName}</p>
-<button onclick="navigator.clipboard.writeText('${data.accountNumber}');document.getElementById('pageMsg').innerText='✅ Copied'" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div>
-<h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
-if(page==="transactions"){
-showPage("Transactions","<p class='text-center py-8'>⏳ Loading...</p>");
+if(page==="limits")showPage("Account Limits",`
+<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Account Tier</p><h2 class="text-2xl font-extrabold">Tier 3</h2></div>
+${row("Daily Transfer Limit",money(data.dailyLimit||500000))}${row("Single Transfer Limit",money(data.singleLimit||200000))}${row("Balance Limit","Unlimited")}
+<h3 class="font-extrabold mt-6">Change Daily Limit</h3>${inp("limitAmt","New Daily Limit ₦","number")}${btn("Save Limit","saveLimit()")}`);
+if(page==="security")showPage("Security Center",`
+${row("Transfer PIN",data.transferPin?"✅ Set":"❌ Not set")}${row("Biometrics",data.biometrics?"✅ On":"❌ Off")}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
+${btn("Change Transfer PIN","openPage('settings')")}
+<button onclick="toggleBio()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">${data.biometrics?"Turn Off":"Turn On"} Biometrics</button>
+<button onclick="openPage('cards')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Freeze / Unfreeze Card</button>`);
+if(page==="settings")showPage("Settings",`
+<h3 class="font-extrabold">🔐 Transfer PIN</h3>
+${inp("newPin","New 4-digit PIN","password")}${btn("Save PIN","savePinPage()")}
+<h3 class="font-extrabold mt-8">👆 Biometrics</h3>
+<button onclick="toggleBio()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">${data.biometrics?"Turn Off":"Turn On"} Fingerprint / Face ID</button>
+<h3 class="font-extrabold mt-8">🔑 Password</h3>
+<p class="text-sm text-gray-500 mt-1">For security, sign out and use Forgot Password on login if you need a reset.</p>
+<button onclick="logout()" class="w-full mt-3 py-4 rounded-full bg-red-50 text-red-500 font-extrabold">Sign Out</button>`);
+if(page==="profileInfo")showPage("Profile Info",`
+<div class="text-center py-4"><div class="w-20 h-20 mx-auto rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl font-extrabold">K</div>
+<h2 class="font-extrabold text-xl mt-3">${data.fullName}</h2><span class="bg-[#fff3b0] text-[#8a6d00] text-[11px] font-bold px-2 py-0.5 rounded-full">Tier 3</span></div>
+${row("Phone",data.phone)}${row("Account Number",data.accountNumber)}
+${row("NIN",data.nin?"•••••••"+String(data.nin).slice(-4):"Not added")}
+${row("BVN",data.bvn?"•••••••"+String(data.bvn).slice(-4):"Not added")}
+<h3 class="font-extrabold mt-6">Update NIN / BVN</h3>
+${inp("nin","NIN (11 digits)","number")}${inp("bvn","BVN (11 digits)","number")}
+${btn("Save Profile Info","saveProfile()")}`);
+if(page==="junior")showPage("KJunior",`
+<div class="text-center py-4"><div class="text-6xl">🧒</div><h2 class="font-extrabold text-xl mt-2">KJunior Savings</h2>
+<p class="text-gray-500 text-sm">Save for your child: <b class="text-black">${data.juniorName||"Not set up"}</b></p>
+<h3 class="text-2xl font-extrabold mt-2">${money(data.juniorBalance||0)}</h3></div>
+${inp("juniorName","Child's Name","text",data.juniorName||"")}
+${inp("amount","Amount to Save ₦","number")}${inp("payPin","Transfer PIN","password")}
+${btn("Save for Child","saveJunior()")}`);
+if(page==="ussd")showPage("Kelly USSD",`
+<div class="bg-black text-white p-6 rounded-3xl text-center"><p class="text-[#FFD700] font-bold">Dial this code without internet</p>
+<h2 class="text-3xl font-extrabold my-3">*955#</h2><p class="text-sm">From your registered number ${data.phone}</p></div>
+${[["*955*1#","Check Balance"],["*955*2#","Transfer Money"],["*955*3#","Buy Airtime"],["*955*4#","Buy Data"]].map(x=>`<button onclick="navigator.clipboard.writeText('${x[0]}');document.getElementById('pageMsg').innerText='✅ Copied ${x[0]}'" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${x[1]}</span><b>${x[0]} 📋</b></button>`).join('')}
+<a href="tel:*955%23" class="block text-center w-full mt-4 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Dial *955# Now</a>`);
+if(page==="assistant")showPage("Kelly Smart Assistant",`
+<div id="chatBox"><div class="bg-[#f2f3f5] p-3 rounded-2xl mr-10">🤖 Hello ${data.fullName.split(' ')[0]}, how can I help you today?</div></div>
+<div class="flex flex-wrap gap-2 mt-4 text-[13px]">
+${["Successful but not credited","Erroneous Transfer","Internet Fraud","Account Theft"].map(t=>`<button onclick="askAssistant('${t}')" class="bg-[#fff8d6] px-3 py-2 rounded-full">${t}</button>`).join('')}</div>
+${inp("chatText","Type your message...")}${btn("Send","sendChat()")}`);
+if(page==="addMoney")showPage("Add Money",`<div class="bg-[#fff8d6] p-5 rounded-3xl text-center"><p class="text-sm">Transfer to your Kelly Bank account</p><h2 class="text-2xl font-extrabold my-2">${data.accountNumber}</h2><p>${data.fullName}</p><button onclick="copyAcct()" class="mt-3 bg-black text-[#FFD700] px-6 py-2 rounded-full font-bold">Copy Account Number</button></div><h3 class="font-extrabold mt-6">Test Deposit</h3>${inp("amount","Amount ₦","number")}${btn("Deposit Now","deposit()")}`);
+if(page==="transactions"){showPage("Transactions","<p class='text-center py-8'>⏳ Loading...</p>");
 const snap=await getDocs(query(collection(db,"users",uid,"transactions"),orderBy("createdAt","desc")));
-$("pageBody").innerHTML=snap.empty?"<p class='text-center py-10 text-gray-500'>No transactions yet</p>":
-snap.docs.map(d=>{const t=d.data();return`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div><b class="${t.type==="credit"?"text-green-600":"text-red-500"}">${t.type==="credit"?"+":"-"}${money(t.amount)}</b></div>`}).join('');}
-if(page==="save")showPage("Save / Fixed",`
-<div class="bg-black text-white p-5 rounded-3xl"><p>Savings Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.savings||0)}</h2><p class="text-sm mt-1">Earn up to 25% p.a.</p></div>
-${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}
-${btn("Save Money","saveMoney()")}
-<button onclick="withdrawSavings()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Withdraw to Balance</button>`);
-if(page==="loan")showPage("Loan Center",`
-<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Available Loan</p><h2 class="text-3xl font-extrabold">₦50,000.00</h2><p class="text-sm">Current debt: ${money(data.loan||0)}</p></div>
-${inp("amount","Loan Amount ₦","number")}${btn("Apply & Receive Loan","takeLoan()")}
-<button onclick="repayLoan()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Repay Loan</button>`);
-if(page==="rewards")showPage("Rewards",`
-<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="text-2xl font-extrabold mt-3">${data.points||0} Points</h2><p class="text-gray-500">Check in daily to earn 10 points</p></div>
-${btn("Daily Check In +10","checkIn()")}
-<button onclick="playGame()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🎮 Play4aChild - Win Points</button>`);
-if(page==="wealth")showPage("KWealth",`
-<div class="bg-black text-white p-5 rounded-3xl"><p>Investment Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.wealth||0)}</h2><p class="text-sm">Returns up to 25% p.a.</p></div>
-${inp("amount","Invest Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Invest Now","invest()")}`);
-if(page==="cards")showPage("Cards",`
-<div class="bg-gradient-to-br from-black to-[#333] text-white p-6 rounded-3xl"><p class="text-[#FFD700] font-extrabold">KELLY BANK</p><h2 class="text-xl tracking-widest my-8">5399 •••• •••• ${String(data.accountNumber).slice(-4)}</h2><div class="flex justify-between text-sm"><span>${data.fullName.toUpperCase()}</span><span>12/29</span></div></div>
-<p class="mt-4 font-bold">Status: ${data.cardFrozen?"❄️ Frozen":"✅ Active"}</p>
+$("pageBody").innerHTML=snap.empty?"<p class='text-center py-10 text-gray-500'>No transactions yet</p>":snap.docs.map(d=>{const t=d.data();return`<div class="flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3"><div><b>${t.desc}</b><p class="text-xs text-gray-500">${new Date(t.createdAt).toLocaleString()}</p></div><b class="${t.type==="credit"?"text-green-600":"text-red-500"}">${t.type==="credit"?"+":"-"}${money(t.amount)}</b></div>`}).join('');}
+if(page==="save")showPage("Save / Fixed",`<div class="bg-black text-white p-5 rounded-3xl"><p>Savings Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.savings||0)}</h2><p class="text-sm mt-1">Earn up to 25% p.a.</p></div>${inp("amount","Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Save Money","saveMoney()")}<button onclick="withdrawSavings()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Withdraw to Balance</button>`);
+if(page==="loan")showPage("My Loan",`<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Available Loan</p><h2 class="text-3xl font-extrabold">₦50,000.00</h2><p class="text-sm">Current debt: ${money(data.loan||0)}</p></div>${inp("amount","Loan Amount ₦","number")}${btn("Apply & Receive Loan","takeLoan()")}<button onclick="repayLoan()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Repay Loan</button>`);
+if(page==="rewards")showPage("Rewards",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="text-2xl font-extrabold mt-3">${data.points||0} Points</h2><p class="text-gray-500">Check in daily to earn 10 points</p></div>${btn("Daily Check In +10","checkIn()")}<button onclick="playGame()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🎮 Play4aChild - Win Points</button>`);
+if(page==="wealth")showPage("KWealth",`<div class="bg-black text-white p-5 rounded-3xl"><p>Investment Balance</p><h2 class="text-3xl font-extrabold text-[#FFD700]">${money(data.wealth||0)}</h2><p class="text-sm">Returns up to 25% p.a.</p></div>${inp("amount","Invest Amount ₦","number")}${inp("payPin","Transfer PIN","password")}${btn("Invest Now","invest()")}`);
+if(page==="cards")showPage("Bank Card/Account",`<div class="bg-gradient-to-br from-black to-[#333] text-white p-6 rounded-3xl"><p class="text-[#FFD700] font-extrabold">KELLY BANK</p><h2 class="text-xl tracking-widest my-8">5399 •••• •••• ${String(data.accountNumber).slice(-4)}</h2><div class="flex justify-between text-sm"><span>${data.fullName.toUpperCase()}</span><span>12/29</span></div></div>
+${row("Account Number",data.accountNumber)}${row("Account Name",data.fullName)}${row("Card Status",data.cardFrozen?"❄️ Frozen":"✅ Active")}
 ${btn(data.cardFrozen?"Unfreeze Card":"Freeze Card","toggleCard()")}
+<button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Account Number</button>
 <button onclick="document.getElementById('pageMsg').innerText='✅ Physical card request received'" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Request Physical Card</button>`);
-if(page==="me")showPage("Me",`
-<div class="flex items-center gap-3 py-4"><div class="w-14 h-14 rounded-full bg-black text-[#FFD700] flex items-center justify-center text-xl font-extrabold">K</div><div><b>${data.fullName}</b><p class="text-sm text-gray-500">${data.phone} • ${data.accountNumber}</p></div></div>
-${["transactions|🧾 Transactions","cards|💳 My Cards","rewards|🎁 Rewards","invite|👥 Invitation","help|🎧 Help & Support"].map(x=>{const[a,b]=x.split("|");return`<button onclick="openPage('${a}')" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-bold"><span>${b}</span><span>›</span></button>`}).join('')}
-<button onclick="closePage();openMore()" class="w-full flex justify-between bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-bold"><span>⚙️ Settings / Transfer PIN</span><span>›</span></button>
-<button onclick="logout()" class="w-full py-4 rounded-full bg-red-50 text-red-500 font-extrabold mt-5">Logout</button>`);
-if(page==="invite")showPage("Invitation",`
-<div class="text-center py-6"><div class="text-6xl">👥</div><h2 class="font-extrabold text-xl mt-3">Invite friends to Kelly Bank</h2><p class="text-gray-500 text-sm mt-2">Your invitation code</p><h3 class="text-2xl font-extrabold my-3">${data.accountNumber}</h3></div>
-${btn("Share Invitation","shareInvite()")}`);
-if(page==="notifications")showPage("Notifications",
-["🎉 Welcome to Kelly Bank!","🔐 Set your Transfer PIN in More > Settings","💰 Add money to start using all services"].map(n=>`<div class="bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</div>`).join(''));
-if(page==="help")showPage("Help & Support",`
-<div class="bg-[#f8f8f8] p-5 rounded-3xl"><b>🎧 Kelly Bank Support</b><p class="text-sm text-gray-500 mt-2">Send us a message and we will reply.</p></div>
-${inp("helpText","Type your message...")}${btn("Send Message","sendHelp()")}`);
-if(page==="scan")showPage("Scan to Pay",`
-<div class="border-4 border-dashed border-[#FFD700] rounded-3xl h-64 flex items-center justify-center text-center p-6"><div><div class="text-6xl">▦</div><p class="font-bold mt-3">Enter Kelly account number to pay</p></div></div>
-${inp("scanAcct","Kelly Account Number")}${btn("Continue","scanPay()")}`);
-if(page==="business")showPage("Business Service",`
-<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Today's Sales</p><h2 class="text-3xl font-extrabold">${money(data.bizSales||0)}</h2></div>
-${inp("amount","Sale Amount ₦","number")}${btn("Record Sale","recordSale()")}`);
+if(page==="invite")showPage("Invitation",`<div class="text-center py-6"><div class="text-6xl">🎁</div><h2 class="font-extrabold text-xl mt-3">Earn up to ₦6,300 Bonus</h2><p class="text-gray-500 text-sm mt-2">Invite friends with your code</p><h3 class="text-2xl font-extrabold my-3">${data.accountNumber}</h3></div>${btn("Share Invitation","shareInvite()")}`);
+if(page==="notifications")showPage("Notifications",["🎉 Welcome to Kelly Bank!","🔐 Set your Transfer PIN in Me > Settings","💰 Add money to start using all services"].map(n=>`<button onclick="this.style.opacity=.5" class="w-full text-left bg-[#f8f8f8] p-4 rounded-2xl mt-3 font-semibold">${n}</button>`).join(''));
+if(page==="help")showPage("Help & Support",`<div class="bg-[#f8f8f8] p-5 rounded-3xl"><b>🎧 Kelly Bank Support</b><p class="text-sm text-gray-500 mt-2">Send us a message and we will reply.</p></div>${inp("helpText","Type your message...")}${btn("Send Message","sendHelp()")}
+<button onclick="openPage('assistant')" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">🤖 Chat Smart Assistant</button>`);
+if(page==="scan")showPage("Scan to Pay",`<div class="border-4 border-dashed border-[#FFD700] rounded-3xl h-64 flex items-center justify-center text-center p-6"><div><div class="text-6xl">▦</div><p class="font-bold mt-3">Enter Kelly account number to pay</p></div></div>${inp("scanAcct","Kelly Account Number")}${btn("Continue","scanPay()")}`);
+if(page==="business")showPage("My BizPayment",`<div class="bg-[#fff8d6] p-5 rounded-3xl"><p>Today's Sales</p><h2 class="text-3xl font-extrabold">${money(data.bizSales||0)}</h2><p class="text-sm mt-1">Biz Account: ${data.accountNumber}</p></div>${inp("amount","Sale Amount ₦","number")}${btn("Record Sale","recordSale()")}
+<button onclick="copyAcct()" class="w-full mt-3 py-4 rounded-full bg-[#f2f3f5] font-extrabold">Copy Biz Account Number</button>`);
 };
-
-window.deposit=async()=>{const a=Number($("amount").value);if(!a||a<=0)return pmsg("⚠️ Enter amount");
-await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a});await record("credit",a,"Test Deposit");await refresh();pmsg("✅ "+money(a)+" added. New balance: "+money(data.balance));};
+window.sendChat=()=>{const t=$("chatText").value.trim();if(!t)return pmsg("⚠️ Type a message");$("chatText").value="";askAssistant(t);};
+window.saveLimit=async()=>{const a=Number($("limitAmt").value);if(!a||a<1000)return pmsg("⚠️ Minimum limit ₦1,000");await updateDoc(doc(db,"users",uid),{dailyLimit:a});await refresh();pmsg("✅ Daily limit set to "+money(a));};
+window.toggleBio=async()=>{await updateDoc(doc(db,"users",uid),{biometrics:!data.biometrics});await refresh();pmsg(data.biometrics?"✅ Biometrics ON":"Biometrics OFF");openPage('settings');};
+window.savePinPage=async()=>{const pin=$("newPin").value.trim();if(pin.length!==4)return pmsg("⚠️ PIN must be 4 digits");await updateDoc(doc(db,"users",uid),{transferPin:pin});await refresh();pmsg("✅ Transfer PIN saved!");};
+window.saveProfile=async()=>{const nin=$("nin").value.trim(),bvn=$("bvn").value.trim();
+if(nin&&nin.length!==11)return pmsg("⚠️ NIN must be 11 digits");if(bvn&&bvn.length!==11)return pmsg("⚠️ BVN must be 11 digits");
+await updateDoc(doc(db,"users",uid),{nin:nin||data.nin||"",bvn:bvn||data.bvn||""});await refresh();pmsg("✅ Profile info saved");};
+window.saveJunior=async()=>{const name=$("juniorName").value.trim(),a=Number($("amount").value);
+if(!name)return pmsg("⚠️ Enter child's name");
+if(await debit(a,"KJunior Savings for "+name)){await updateDoc(doc(db,"users",uid),{juniorName:name,juniorBalance:Number(data.juniorBalance||0)+a});await refresh();pmsg("✅ Saved "+money(a)+" for "+name);}};
+window.copyAcct=()=>{navigator.clipboard.writeText(data.accountNumber);pmsg("✅ Account number copied");};
+window.deposit=async()=>{const a=Number($("amount").value);if(!a||a<=0)return pmsg("⚠️ Enter amount");await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a});await record("credit",a,"Test Deposit");await refresh();pmsg("✅ "+money(a)+" added. New balance: "+money(data.balance));};
 window.saveMoney=async()=>{const a=Number($("amount").value);if(await debit(a,"Moved to Savings")){await updateDoc(doc(db,"users",uid),{savings:Number(data.savings||0)+a});await refresh();pmsg("✅ Saved "+money(a));}};
-window.withdrawSavings=async()=>{const a=Number($("amount").value);if(!a||a>Number(data.savings||0))return pmsg("❌ Invalid / insufficient savings");
-await updateDoc(doc(db,"users",uid),{savings:Number(data.savings)-a,balance:Number(data.balance||0)+a});await record("credit",a,"Savings Withdrawal");await refresh();pmsg("✅ Withdrawn to balance");};
-window.takeLoan=async()=>{const a=Number($("amount").value);if(!a||a>50000)return pmsg("⚠️ Loan limit is ₦50,000");
-await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a,loan:Number(data.loan||0)+a});await record("credit",a,"Loan Received");await refresh();pmsg("✅ Loan approved: "+money(a));};
-window.repayLoan=async()=>{const a=Math.min(Number($("amount").value)||0,Number(data.loan||0));if(!a)return pmsg("⚠️ Enter amount / no debt");
-if(a>Number(data.balance||0))return pmsg("❌ Insufficient balance");
-await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-a,loan:Number(data.loan)-a});await record("debit",a,"Loan Repayment");await refresh();pmsg("✅ Loan repaid "+money(a));};
-window.checkIn=async()=>{const today=new Date().toDateString();if(data.lastCheckIn===today)return pmsg("✅ Already checked in today");
-await updateDoc(doc(db,"users",uid),{points:Number(data.points||0)+10,lastCheckIn:today});await refresh();pmsg("🎉 +10 points! Total: "+data.points);};
+window.withdrawSavings=async()=>{const a=Number($("amount").value);if(!a||a>Number(data.savings||0))return pmsg("❌ Invalid / insufficient savings");await updateDoc(doc(db,"users",uid),{savings:Number(data.savings)-a,balance:Number(data.balance||0)+a});await record("credit",a,"Savings Withdrawal");await refresh();pmsg("✅ Withdrawn to balance");};
+window.takeLoan=async()=>{const a=Number($("amount").value);if(!a||a>50000)return pmsg("⚠️ Loan limit is ₦50,000");await updateDoc(doc(db,"users",uid),{balance:Number(data.balance||0)+a,loan:Number(data.loan||0)+a});await record("credit",a,"Loan Received");await refresh();pmsg("✅ Loan approved: "+money(a));};
+window.repayLoan=async()=>{const a=Math.min(Number($("amount").value)||0,Number(data.loan||0));if(!a)return pmsg("⚠️ Enter amount / no debt");if(a>Number(data.balance||0))return pmsg("❌ Insufficient balance");await updateDoc(doc(db,"users",uid),{balance:Number(data.balance)-a,loan:Number(data.loan)-a});await record("debit",a,"Loan Repayment");await refresh();pmsg("✅ Loan repaid "+money(a));};
+window.checkIn=async()=>{const today=new Date().toDateString();if(data.lastCheckIn===today)return pmsg("✅ Already checked in today");await updateDoc(doc(db,"users",uid),{points:Number(data.points||0)+10,lastCheckIn:today});await refresh();pmsg("🎉 +10 points! Total: "+data.points);};
 window.playGame=async()=>{const win=Math.floor(Math.random()*20)+1;await updateDoc(doc(db,"users",uid),{points:Number(data.points||0)+win});await refresh();pmsg("🎮 You won "+win+" points! Total: "+data.points);};
 window.invest=async()=>{const a=Number($("amount").value);if(await debit(a,"KWealth Investment")){await updateDoc(doc(db,"users",uid),{wealth:Number(data.wealth||0)+a});await refresh();pmsg("✅ Invested "+money(a));}};
 window.toggleCard=async()=>{await updateDoc(doc(db,"users",uid),{cardFrozen:!data.cardFrozen});await refresh();openPage("cards");};
-window.shareInvite=async()=>{const text="Join Kelly Bank! Use my code "+data.accountNumber;
-if(navigator.share)await navigator.share({title:"Kelly Bank",text});else{navigator.clipboard.writeText(text);pmsg("✅ Invitation copied");}};
-window.sendHelp=()=>{if(!$("helpText").value.trim())return pmsg("⚠️ Type a message");$("helpText").value="";pmsg("✅ Message sent to support");};
+window.shareInvite=async()=>{const text="Join Kelly Bank and earn bonus! Use my code "+data.accountNumber;if(navigator.share)await navigator.share({title:"Kelly Bank",text});else{navigator.clipboard.writeText(text);pmsg("✅ Invitation copied");}};
+window.sendHelp=async()=>{const t=$("helpText").value.trim();if(!t)return pmsg("⚠️ Type a message");await addDoc(collection(db,"users",uid,"support"),{topic:t,createdAt:Date.now()});$("helpText").value="";pmsg("✅ Message sent to support");};
 window.scanPay=()=>{const a=$("scanAcct").value.trim();if(!a)return pmsg("⚠️ Enter account number");openService("To Kelly");$("detail").value=a;};
-window.recordSale=async()=>{const a=Number($("amount").value);if(!a)return pmsg("⚠️ Enter amount");
-await updateDoc(doc(db,"users",uid),{bizSales:Number(data.bizSales||0)+a,balance:Number(data.balance||0)+a});await record("credit",a,"Business Sale");await refresh();pmsg("✅ Sale recorded");};
-window.savePin=async()=>{const pin=$("pinInput").value.trim();if(pin.length!==4)return $("serviceMsg").innerText="⚠️ PIN must be 4 digits";
-await updateDoc(doc(db,"users",uid),{transferPin:pin});data.transferPin=pin;$("pinInput").value="";$("pinBox").classList.add("hidden");$("serviceMsg").innerText="✅ Transfer PIN saved!";};
-
+window.recordSale=async()=>{const a=Number($("amount").value);if(!a)return pmsg("⚠️ Enter amount");await updateDoc(doc(db,"users",uid),{bizSales:Number(data.bizSales||0)+a,balance:Number(data.balance||0)+a});await record("credit",a,"Business Sale");await refresh();pmsg("✅ Sale recorded");};
+window.savePin=async()=>{const pin=$("pinInput").value.trim();if(pin.length!==4)return $("serviceMsg").innerText="⚠️ PIN must be 4 digits";await updateDoc(doc(db,"users",uid),{transferPin:pin});data.transferPin=pin;$("pinInput").value="";$("pinBox").classList.add("hidden");$("serviceMsg").innerText="✅ Transfer PIN saved!";};
 function renderDash(){if(!data)return;$("dashName").innerText=data.fullName.toUpperCase();$("dashAcct").innerText=data.accountNumber;
 $("dashBalance").innerText=showBal?money(data.balance):"****";$("dashSavings").innerText=money(data.savings);$("bizSales").innerText=money(data.bizSales);
+$("meName").innerText=data.fullName.toUpperCase();$("meBalance").innerText=money(data.balance);
 $("pinTitle").innerText=data.transferPin?"🔐 Change Transfer PIN":"🔐 Set Transfer PIN";}
 $("eyeBtn").onclick=()=>{showBal=!showBal;renderDash();};
 $("copyBtn").onclick=()=>{navigator.clipboard.writeText(data.accountNumber);$("dashMsg").innerText="✅ Account number copied";};
-
 function showCreate(){$("createForm").classList.remove("hidden");$("loginForm").classList.add("hidden");$("tabCreate").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabLogin").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Create Account";}
 function showLogin(){$("loginForm").classList.remove("hidden");$("createForm").classList.add("hidden");$("tabLogin").className="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm";$("tabCreate").className="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm";$("title").innerText="Welcome Back";}
 $("tabCreate").onclick=showCreate;$("tabLogin").onclick=showLogin;
-
-async function openDashboard(id){uid=id;const s=await getDoc(doc(db,"users",uid));if(!s.exists())return;data=s.data();
-$("authScreen").classList.add("hidden");$("dashboard").classList.remove("hidden");renderDash();}
+async function openDashboard(id){uid=id;const s=await getDoc(doc(db,"users",uid));if(!s.exists())return;data=s.data();$("authScreen").classList.add("hidden");goHome();}
 onAuthStateChanged(auth,u=>{if(u)openDashboard(u.uid);});
-
-$("createBtn").onclick=async()=>{
-const fullName=$("fullName").value.trim(),phone=$("phone").value.trim(),password=$("password").value,confirm=$("confirmPassword").value;
-if(!fullName||!phone||password.length<6||password!==confirm){$("msg").innerText="⚠️ Check fields / passwords match";return;}
-$("createBtn").innerText="Creating...";
-try{const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
-const cred=await createUserWithEmailAndPassword(auth,email,password);
+$("createBtn").onclick=async()=>{const fullName=$("fullName").value.trim(),phone=$("phone").value.trim(),password=$("password").value,confirm=$("confirmPassword").value;
+if(!fullName||!phone||password.length<6||password!==confirm){$("msg").innerText="⚠️ Check fields / passwords match";return;}$("createBtn").innerText="Creating...";
+try{const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";const cred=await createUserWithEmailAndPassword(auth,email,password);
 const accountNumber='30'+Math.floor(10000000+Math.random()*90000000);
-await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,balance:0,savings:0,wealth:0,loan:0,points:0,bizSales:0,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
+await setDoc(doc(db,"users",cred.user.uid),{fullName,phone,email,accountNumber,balance:0,savings:0,wealth:0,loan:0,points:0,bizSales:0,dailyLimit:500000,transferPin:null,uid:cred.user.uid,createdAt:new Date()});
 openDashboard(cred.user.uid);}catch(e){$("msg").innerText="❌ "+e.message;$("createBtn").innerText="Create Account";}};
-$("loginBtn").onclick=async()=>{
-$("loginBtn").innerText="Logging in...";
+$("loginBtn").onclick=async()=>{$("loginBtn").innerText="Logging in...";
 try{const email=$("loginPhone").value.trim().replace(/[^0-9]/g,'')+"@kellybank.com";
 const cred=await signInWithEmailAndPassword(auth,email,$("loginPassword").value);openDashboard(cred.user.uid);}
 catch(e){$("msg").innerText="❌ "+e.message;$("loginBtn").innerText="Login";}};
