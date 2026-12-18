@@ -15,22 +15,22 @@
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
-<!-- AUTH -->
+<!-- AUTH: LOGIN SHOWS FIRST, NO AUTO LOGIN -->
 <div id="authScreen" class="max-w-[400px] mx-auto pt-10 px-4">
 <div class="flex flex-col items-center mb-6">
 <div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">🛡️</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY BANK</div></div></div>
-<h1 id="title" class="text-3xl font-extrabold">Create Account</h1></div>
+<h1 id="title" class="text-3xl font-extrabold">Welcome Back</h1></div>
 <div class="flex bg-white rounded-2xl p-1 mb-6">
-<button id="tabCreate" class="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm">Create Account</button>
-<button id="tabLogin" class="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm">Login</button></div>
-<div id="createForm" class="space-y-4">
+<button id="tabCreate" class="flex-1 py-3 rounded-xl text-gray-400 font-bold text-sm">Create Account</button>
+<button id="tabLogin" class="flex-1 py-3 rounded-xl bg-[#FFD700] font-bold text-sm">Login</button></div>
+<div id="createForm" class="space-y-4 hidden">
 <input id="fullName" placeholder="Full Name e.g Kelly Osaro" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="password" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <button id="createBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Create Account</button>
 <p class="text-center text-xs text-gray-500">New accounts start on <b>Tier 1</b></p></div>
-<div id="loginForm" class="space-y-4 hidden">
+<div id="loginForm" class="space-y-4">
 <input id="loginPhone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="loginPassword" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login</button>
@@ -144,7 +144,7 @@
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,getDocs,query,where,orderBy,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -405,6 +405,8 @@ function showLogin(){$("loginForm").classList.remove("hidden");$("createForm").c
 function showForgot(){$("forgotForm").classList.remove("hidden");$("loginForm").classList.add("hidden");$("createForm").classList.add("hidden");$("title").innerText="Forgot Password";$("msg").innerText="";}
 $("tabCreate").onclick=showCreate;$("tabLogin").onclick=showLogin;
 $("forgotLink").onclick=showForgot;$("backToLogin").onclick=showLogin;
+showLogin(); /* LOGIN FIRST, NO AUTO LOGIN */
+signOut(auth).catch(()=>{}); /* clear old session so it cannot enter by itself */
 $("resetBtn").onclick=async()=>{
 const phone=$("forgotPhone").value.trim(),acct=$("forgotAcct").value.trim(),np=$("newPassword").value,cp=$("confirmNewPassword").value;
 if(!phone||!acct)return $("msg").innerText="⚠️ Enter phone and account number";
@@ -424,7 +426,7 @@ $("loginPhone").value=phone;$("msg").innerText="✅ Password reset successful! L
 async function openDashboard(id){uid=id;const s=await getDoc(doc(db,"users",uid));if(!s.exists())return;data=s.data();
 if(!data.tier){data.tier=(data.bvn&&data.nin)?2:1;await updateDoc(doc(db,"users",uid),{tier:data.tier});}
 $("authScreen").classList.add("hidden");goHome();}
-onAuthStateChanged(auth,u=>{if(u)openDashboard(u.uid);});
+/* NO onAuthStateChanged auto-login here on purpose */
 $("createBtn").onclick=async()=>{const fullName=$("fullName").value.trim(),phone=$("phone").value.trim(),password=$("password").value,confirm=$("confirmPassword").value;
 if(!fullName||!phone||password.length<6||password!==confirm){$("msg").innerText="⚠️ Check fields / passwords match";return;}$("createBtn").innerText="Creating...";
 try{const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";const cred=await createUserWithEmailAndPassword(auth,email,password);
