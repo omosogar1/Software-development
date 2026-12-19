@@ -1,57 +1,242 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kelly Bank Notifications</title><script src="https://cdn.tailwindcss.com"></script>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input{outline:none}button{cursor:pointer}</style>
+<title>Kelly Bank Admin</title><script src="https://cdn.tailwindcss.com"></script>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,textarea{outline:none}button{cursor:pointer}</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
 <div id="loginScreen" class="w-full max-w-[420px] mx-auto pt-14 px-4">
 <div class="flex flex-col items-center mb-6">
-<div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4 text-3xl">🔔</div>
-<h1 class="text-3xl font-extrabold">Notifications</h1>
-<p class="text-sm text-gray-500 mt-1">Login with your Kelly Bank phone and password</p></div>
+<div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">👑</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY ADMIN</div></div></div>
+<h1 class="text-3xl font-extrabold">Admin Login</h1>
+<p class="text-sm text-gray-500 mt-1">Only Kelly Bank CEO fit enter</p></div>
 <div class="space-y-4">
-<input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="phone" type="tel" placeholder="Admin Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
 <input id="password" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
-<button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">View Notifications</button>
+<button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">Login as Admin</button>
 <a href="index.html" class="block text-center text-sm font-bold text-[#B8860B]">‹ Back to Kelly Bank</a></div>
 <p id="msg" class="text-center text-sm mt-4 font-bold"></p></div>
 
-<div id="notifScreen" class="hidden w-full max-w-[700px] mx-auto px-3 pb-16">
+<div id="adminScreen" class="hidden w-full max-w-[1100px] mx-auto px-3 md:px-6 pb-16">
 <div class="flex justify-between items-center py-5">
-<div><h1 class="text-2xl font-extrabold">🔔 Notifications</h1>
-<p class="text-sm text-gray-500">Welcome, <b id="userName">CEO</b></p></div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-black text-[#FFD700] flex items-center justify-center text-2xl">👑</div>
+<div><h1 class="text-xl md:text-2xl font-extrabold">Kelly Bank Admin</h1>
+<p class="text-sm text-gray-500">Welcome, <b id="adminName">CEO</b></p></div></div>
 <div class="flex gap-2">
-<button onclick="loadNotifs()" class="px-4 py-2 rounded-full bg-[#FFD700] font-extrabold text-sm">↻ Refresh</button>
-<a href="index.html" class="px-4 py-2 rounded-full bg-white font-extrabold text-sm">Home</a></div></div>
-<p id="count" class="text-sm text-gray-500 font-semibold"></p>
-<div id="notifList"></div>
+<button onclick="loadAll()" class="px-4 py-2 rounded-full bg-[#FFD700] font-extrabold text-sm">↻ Refresh</button>
+<button onclick="logout()" class="px-4 py-2 rounded-full bg-white text-red-500 font-extrabold text-sm">Logout</button></div></div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-black text-white rounded-3xl p-5"><p class="text-sm text-gray-300">👥 Total Users</p><h2 id="statUsers" class="text-2xl md:text-3xl font-extrabold text-[#FFD700] mt-1">0</h2></div>
+<div class="bg-white rounded-3xl p-5"><p class="text-sm text-gray-500">💰 Total Balance</p><h2 id="statBalance" class="text-xl md:text-2xl font-extrabold mt-1">₦0.00</h2></div>
+<div class="bg-white rounded-3xl p-5"><p class="text-sm text-gray-500">🪙 Total Savings</p><h2 id="statSavings" class="text-xl md:text-2xl font-extrabold mt-1">₦0.00</h2></div>
+<div class="bg-white rounded-3xl p-5"><p class="text-sm text-gray-500">🤲 Total Loans</p><h2 id="statLoans" class="text-xl md:text-2xl font-extrabold mt-1">₦0.00</h2></div></div>
+
+<div class="bg-black text-white rounded-3xl mt-4 p-5">
+<h2 class="font-extrabold text-lg text-[#FFD700]">📢 Broadcast Announcement</h2>
+<p class="text-sm text-gray-300">Send message to ALL Kelly Bank users</p>
+<input id="bcTitle" placeholder="Title e.g Important Update" class="w-full px-5 py-4 rounded-2xl bg-white text-black mt-4">
+<textarea id="bcMessage" placeholder="Message to all users..." class="w-full px-5 py-4 rounded-2xl bg-white text-black mt-3" rows="3"></textarea>
+<button onclick="broadcast()" class="w-full mt-3 py-4 rounded-full bg-[#FFD700] text-black font-extrabold">📢 Send to All Users</button>
+<p id="bcMsg" class="text-center text-sm mt-3 font-bold"></p></div>
+
+<div class="bg-white rounded-3xl mt-4 p-5">
+<h2 class="font-extrabold text-lg">🤲 Loan Requests</h2>
+<div id="loanList"><p class="text-center py-6 text-gray-500">Loading...</p></div></div>
+
+<input id="search" oninput="renderUsers(this.value)" placeholder="🔍 Search user by name, phone or account number" class="w-full px-5 py-4 rounded-full bg-white mt-4">
+<p id="userCount" class="text-sm text-gray-500 font-semibold py-3"></p>
+<div id="userList" class="grid md:grid-cols-2 gap-3"></div>
+
+<div id="userDetail" class="hidden bg-white rounded-3xl mt-5 p-5">
+<div class="flex justify-between items-center">
+<h2 class="font-extrabold text-lg">👤 User Details</h2>
+<button onclick="closeDetail()" class="px-4 py-2 rounded-full bg-[#f2f3f5] font-extrabold text-sm">Close ✕</button></div>
+<div id="detailBody"></div>
+
+<div class="bg-[#fff8d6] border-2 border-[#FFD700] rounded-3xl mt-6 p-5">
+<h3 class="font-extrabold text-lg">👑 Admin Powers</h3>
+
+<h4 class="font-extrabold mt-5">💰 Credit / Debit User</h4>
+<input id="adminAmount" type="number" placeholder="Amount ₦ e.g 5000" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
+<input id="adminReason" placeholder="Reason e.g Bonus, Correction, Refund" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
+<div class="grid grid-cols-2 gap-3 mt-3">
+<button onclick="adminMoney('credit')" class="py-4 rounded-full bg-green-600 text-white font-extrabold">↓ Credit User</button>
+<button onclick="adminMoney('debit')" class="py-4 rounded-full bg-red-500 text-white font-extrabold">↑ Debit User</button></div>
+
+<h4 class="font-extrabold mt-7">🔔 Send Notification to This User</h4>
+<input id="notifTitle" placeholder="Title e.g Welcome Bonus" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
+<textarea id="notifMessage" placeholder="Message..." class="w-full px-5 py-4 rounded-2xl bg-white mt-3" rows="3"></textarea>
+<button onclick="sendNotif()" class="w-full mt-3 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">🔔 Send Notification</button>
+
+<h4 class="font-extrabold mt-7">💳 Card Control</h4>
+<button id="freezeBtn" onclick="adminFreeze()" class="w-full mt-3 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Freeze Card</button>
+
+<h4 class="font-extrabold mt-7">🔐 Transfer PIN</h4>
+<button onclick="resetPin()" class="w-full mt-3 py-4 rounded-full bg-red-500 text-white font-extrabold">Reset User Transfer PIN</button>
+
+<h4 class="font-extrabold mt-7">⬆️ Change Tier</h4>
+<div class="flex gap-3 mt-3">
+<button onclick="setTier(1)" class="flex-1 py-4 rounded-full bg-white font-extrabold">Tier 1</button>
+<button onclick="setTier(2)" class="flex-1 py-4 rounded-full bg-white font-extrabold">Tier 2</button>
+<button onclick="setTier(3)" class="flex-1 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Tier 3</button></div>
+<p id="actionMsg" class="text-center text-sm mt-4 font-bold"></p></div>
+
+<h3 class="font-extrabold mt-6">🧾 Transactions</h3>
+<div id="detailTx"></div></div>
+
+<div class="bg-white rounded-3xl mt-5 p-5">
+<h2 class="font-extrabold text-lg">🧾 All Transactions - Whole Bank</h2>
+<div id="allTx"><p class="text-center py-6 text-gray-500">Loading...</p></div></div>
+
+<p id="adminMsg" class="text-center text-sm mt-4 font-bold"></p>
 </div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,doc,getDoc,updateDoc,collection,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,updateDoc,collection,collectionGroup,addDoc,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let uid=null;
-const $=id=>document.getElementById(id);
-window.loadNotifs=async()=>{
-$("notifList").innerHTML="<p class='text-center py-10'>⏳ Loading...</p>";
-const snap=await getDocs(query(collection(db,"users",uid,"notifications"),orderBy("createdAt","desc")));
-const list=snap.docs.map(d=>({id:d.id,...d.data()}));
-const unread=list.filter(n=>!n.read).length;
-$("count").innerText=list.length+" notification(s) • "+unread+" unread";
-$("notifList").innerHTML=list.length?list.map(n=>`
-<div class="${n.read?"bg-white":"bg-[#fff8d6] border-2 border-[#FFD700]"} rounded-3xl p-5 mt-3">
-<div class="flex justify-between gap-3"><b>${n.title}</b>
-${n.read?"<span class='text-xs text-gray-400 font-bold'>READ</span>":"<span class='text-xs bg-red-500 text-white px-2 py-1 rounded-full font-extrabold'>NEW</span>"}</div>
-<p class="text-sm text-gray-600 mt-2">${n.message}</p>
-<p class="text-xs text-gray-400 mt-3">${new Date(n.createdAt).toLocaleString()}</p></div>`).join('')
-:"<p class='text-center py-10 text-gray-500'>No notifications yet</p>";
-for(const n of list.filter(x=>!x.read)){
-await updateDoc(doc(db,"users",uid,"notifications",n.id),{read:true});}};
+const ADMIN_ACCOUNT="3090933487";
+const DAILY={1:50000,2:200000,3:2000000};
+let users=[],selectedId=null;
+const $=id=>document.getElementById(id),money=n=>"₦"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2});
+const row=(a,b)=>`<div class="flex justify-between gap-4 bg-[#f8f8f8] p-4 rounded-2xl mt-3"><span>${a}</span><b class="text-right break-all">${b}</b></div>`;
+const selectedUser=()=>users.find(u=>u.id===selectedId);
+const txHtml=(t,name="")=>{const c=t.type==="credit";return`
+<div class="flex justify-between items-center gap-3 bg-[#f8f8f8] p-4 rounded-2xl mt-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 shrink-0 rounded-full ${c?"bg-green-100 text-green-600":"bg-red-100 text-red-500"} flex items-center justify-center font-extrabold">${c?"↓":"↑"}</div>
+<div><b>${t.desc}</b><p class="text-xs text-gray-500">${name?name+" • ":""}${new Date(t.createdAt).toLocaleString()}</p></div></div>
+<b class="${c?"text-green-600":"text-red-500"}">${c?"+":"-"}${money(t.amount)}</b></div>`;};
+window.logout=async()=>{try{await signOut(auth);}catch(e){}location.reload();};
+window.closeDetail=()=>{$("userDetail").classList.add("hidden");selectedId=null;};
+window.loadAll=async()=>{await loadUsers();await loadLoans();await loadAllTx();};
+window.loadUsers=async()=>{
+$("adminMsg").innerText="⏳ Loading users...";
+const snap=await getDocs(collection(db,"users"));
+users=snap.docs.map(d=>({id:d.id,...d.data()}));
+$("statUsers").innerText=users.length;
+$("statBalance").innerText=money(users.reduce((s,u)=>s+Number(u.balance||0),0));
+$("statSavings").innerText=money(users.reduce((s,u)=>s+Number(u.savings||0),0));
+$("statLoans").innerText=money(users.reduce((s,u)=>s+Number(u.loan||0),0));
+renderUsers($("search").value);
+$("adminMsg").innerText="✅ Users loaded";};
+window.renderUsers=(f="")=>{
+const list=users.filter(u=>(u.fullName+" "+u.phone+" "+u.accountNumber).toLowerCase().includes(f.toLowerCase()));
+$("userCount").innerText=list.length+" user(s) found. Click a user to see details and transactions.";
+$("userList").innerHTML=list.length?list.map(u=>`
+<button onclick="viewUser('${u.id}')" class="flex items-center gap-3 bg-white hover:bg-[#fff8d6] p-4 rounded-3xl text-left">
+<div class="w-12 h-12 shrink-0 rounded-full bg-black text-[#FFD700] flex items-center justify-center font-extrabold overflow-hidden">${u.profilePic?`<img src="${u.profilePic}" class="w-full h-full object-cover">`:String(u.fullName||"K").charAt(0).toUpperCase()}</div>
+<div class="flex-1 min-w-0"><b class="block truncate">${u.fullName}</b>
+<p class="text-xs text-gray-500">${u.accountNumber} • ${u.phone} • Tier ${u.tier||1}${u.cardFrozen?" • ❄️ Frozen":""}</p></div>
+<div class="text-right shrink-0"><b>${money(u.balance)}</b><p class="text-xs text-gray-400">View ›</p></div>
+</button>`).join(''):"<p class='text-center py-10 text-gray-500'>No user found</p>";};
+window.viewUser=async id=>{
+selectedId=id;
+const u=selectedUser();if(!u)return;
+$("userDetail").classList.remove("hidden");
+$("detailBody").innerHTML=`
+${row("Full Name",u.fullName)}${row("Phone",u.phone)}${row("Account Number",u.accountNumber)}
+${row("Tier","Tier "+(u.tier||1))}${row("Main Balance",money(u.balance))}${row("Savings",money(u.savings))}
+${row("KWealth",money(u.wealth))}${row("Loan Debt",money(u.loan))}${row("Points",u.points||0)}
+${row("BVN",u.bvn?"✅ Verified":"❌ Not verified")}${row("NIN",u.nin?"✅ Verified":"❌ Not verified")}
+${row("Electricity Bill",u.electricityVerified?"✅ Verified":"❌ Not verified")}
+${row("Transfer PIN",u.transferPin?"✅ Set":"❌ Not set")}
+${row("Card Status",u.cardFrozen?"❄️ Frozen":"✅ Active")}`;
+$("freezeBtn").innerText=u.cardFrozen?"✅ Unfreeze Card":"❄️ Freeze Card";
+$("actionMsg").innerText="";
+$("detailTx").innerHTML="<p class='text-center py-6'>⏳ Loading transactions...</p>";
+$("userDetail").scrollIntoView({behavior:"smooth"});
+const snap=await getDocs(query(collection(db,"users",id,"transactions"),orderBy("createdAt","desc")));
+const tx=snap.docs.map(d=>d.data());
+$("detailTx").innerHTML=tx.length?tx.map(t=>txHtml(t)).join(''):"<p class='text-center py-6 text-gray-500'>No transactions yet</p>";};
+async function refreshSelected(msg){await loadAll();await viewUser(selectedId);$("actionMsg").innerText=msg;}
+window.adminMoney=async type=>{
+const u=selectedUser();if(!u)return;
+const amount=Number($("adminAmount").value),reason=$("adminReason").value.trim()||"Admin adjustment";
+if(!amount||amount<=0)return $("actionMsg").innerText="⚠️ Enter valid amount";
+if(type==="debit"&&amount>Number(u.balance||0))return $("actionMsg").innerText="❌ User balance no reach. Balance: "+money(u.balance);
+if(!confirm((type==="credit"?"Credit ":"Debit ")+money(amount)+(type==="credit"?" to ":" from ")+u.fullName+"?"))return;
+const newBalance=Number(u.balance||0)+(type==="credit"?amount:-amount);
+await updateDoc(doc(db,"users",u.id),{balance:newBalance});
+await addDoc(collection(db,"users",u.id,"transactions"),{type,amount,desc:(type==="credit"?"Admin Credit - ":"Admin Debit - ")+reason,createdAt:Date.now()});
+await refreshSelected("✅ "+(type==="credit"?"Credited ":"Debited ")+money(amount)+". New balance: "+money(newBalance));};
+window.sendNotif=async()=>{
+const u=selectedUser();if(!u)return;
+const title=$("notifTitle").value.trim(),message=$("notifMessage").value.trim();
+if(!title||!message)return $("actionMsg").innerText="⚠️ Enter notification title and message";
+await addDoc(collection(db,"users",u.id,"notifications"),{title,message,read:false,createdAt:Date.now()});
+$("notifTitle").value="";$("notifMessage").value="";
+$("actionMsg").innerText="✅ Notification sent to "+u.fullName;};
+window.broadcast=async()=>{
+const title=$("bcTitle").value.trim(),message=$("bcMessage").value.trim();
+if(!title||!message)return $("bcMsg").innerText="⚠️ Enter title and message";
+if(!confirm("Send announcement to ALL "+users.length+" users?"))return;
+$("bcMsg").innerText="⏳ Sending...";
+await addDoc(collection(db,"announcements"),{title,message,createdAt:Date.now()});
+for(const u of users){
+await addDoc(collection(db,"users",u.id,"notifications"),{title:"📢 "+title,message,read:false,createdAt:Date.now()});}
+$("bcTitle").value="";$("bcMessage").value="";
+$("bcMsg").innerText="✅ Announcement sent to "+users.length+" user(s)";};
+window.adminFreeze=async()=>{
+const u=selectedUser();if(!u)return;
+if(!confirm((u.cardFrozen?"Unfreeze ":"Freeze ")+u.fullName+" card?"))return;
+await updateDoc(doc(db,"users",u.id),{cardFrozen:!u.cardFrozen});
+await refreshSelected(u.cardFrozen?"✅ Card unfrozen":"❄️ Card frozen");};
+window.resetPin=async()=>{
+const u=selectedUser();if(!u)return;
+if(!confirm("Reset Transfer PIN for "+u.fullName+"? User go need set new PIN."))return;
+await updateDoc(doc(db,"users",u.id),{transferPin:null,pinReset:true});
+await addDoc(collection(db,"users",u.id,"notifications"),{title:"🔐 Transfer PIN Reset",message:"Admin don reset your Transfer PIN. Please set a new PIN.",read:false,createdAt:Date.now()});
+await refreshSelected("✅ Transfer PIN reset for "+u.fullName);};
+window.setTier=async tier=>{
+const u=selectedUser();if(!u)return;
+if(!confirm("Change "+u.fullName+" to Tier "+tier+"?"))return;
+await updateDoc(doc(db,"users",u.id),{tier,dailyLimit:DAILY[tier]});
+await refreshSelected("✅ Tier updated to Tier "+tier);};
+window.loadLoans=async()=>{
+try{
+const snap=await getDocs(collection(db,"loanRequests"));
+const loans=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.createdAt-a.createdAt);
+$("loanList").innerHTML=loans.length?loans.slice(0,20).map(l=>`
+<div class="bg-[#f8f8f8] p-4 rounded-2xl mt-3">
+<div class="flex justify-between gap-3"><div><b>${l.fullName||"User"}</b>
+<p class="text-xs text-gray-500">${l.accountNumber||""} • ${new Date(l.createdAt).toLocaleString()}</p></div>
+<div class="text-right"><b>${money(l.amount)}</b>
+<p class="text-xs font-extrabold ${l.status==="pending"?"text-orange-500":l.status==="approved"?"text-green-600":"text-red-500"}">${String(l.status).toUpperCase()}</p></div></div>
+${l.status==="pending"?`<div class="grid grid-cols-2 gap-3 mt-3">
+<button onclick="decideLoan('${l.id}',true)" class="py-3 rounded-full bg-green-600 text-white font-extrabold">✅ Approve</button>
+<button onclick="decideLoan('${l.id}',false)" class="py-3 rounded-full bg-red-500 text-white font-extrabold">❌ Reject</button></div>`:""}
+</div>`).join(''):"<p class='text-center py-6 text-gray-500'>No loan requests yet</p>";
+}catch(e){$("loanList").innerHTML="<p class='text-center py-6 text-gray-500'>No loan requests yet</p>";}};
+window.decideLoan=async(id,approve)=>{
+const ref=doc(db,"loanRequests",id);
+const snap=await getDoc(ref);const l=snap.data();if(!l||l.status!=="pending")return;
+if(!confirm((approve?"Approve ":"Reject ")+money(l.amount)+" loan for "+l.fullName+"?"))return;
+if(approve){
+const u=users.find(x=>x.id===l.userId);if(!u)return alert("User not found");
+await updateDoc(doc(db,"users",u.id),{balance:Number(u.balance||0)+Number(l.amount),loan:Number(u.loan||0)+Number(l.amount)});
+await addDoc(collection(db,"users",u.id,"transactions"),{type:"credit",amount:Number(l.amount),desc:"Loan Approved - Kelly Bank",createdAt:Date.now()});}
+await updateDoc(ref,{status:approve?"approved":"rejected",decidedAt:Date.now()});
+await addDoc(collection(db,"users",l.userId,"notifications"),{
+title:approve?"✅ Loan Approved":"❌ Loan Rejected",
+message:approve?"Your loan of "+money(l.amount)+" don enter your account.":"Your loan request of "+money(l.amount)+" was rejected.",
+read:false,createdAt:Date.now()});
+await loadAll();alert(approve?"✅ Loan approved":"❌ Loan rejected");};
+window.loadAllTx=async()=>{
+try{
+const snap=await getDocs(collectionGroup(db,"transactions"));
+const tx=snap.docs.map(d=>{
+const uid=d.ref.parent.parent.id;
+const u=users.find(x=>x.id===uid);
+return{...d.data(),name:u?u.fullName:"Unknown User"};})
+.sort((a,b)=>b.createdAt-a.createdAt).slice(0,50);
+$("allTx").innerHTML=tx.length?tx.map(t=>txHtml(t,t.name)).join(''):"<p class='text-center py-6 text-gray-500'>No transactions yet</p>";
+}catch(e){$("allTx").innerHTML="<p class='text-center py-6 text-red-500'>⚠️ Error loading transactions: "+e.message+"</p>";}};
 $("loginBtn").onclick=async()=>{
 const phone=$("phone").value.trim(),password=$("password").value;
 if(!phone||!password)return $("msg").innerText="⚠️ Enter phone and password";
@@ -59,11 +244,15 @@ $("loginBtn").innerText="Logging in...";
 try{
 const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
 const cred=await signInWithEmailAndPassword(auth,email,password);
-uid=cred.user.uid;
-const snap=await getDoc(doc(db,"users",uid));
-$("userName").innerText=snap.data()?.fullName||"User";
+const snap=await getDoc(doc(db,"users",cred.user.uid));
+const me=snap.data();
+if(!me||String(me.accountNumber)!==ADMIN_ACCOUNT){
+await signOut(auth);
+$("msg").innerText="❌ Access denied. This account is not admin.";
+$("loginBtn").innerText="Login as Admin";return;}
+$("adminName").innerText=me.fullName;
 $("loginScreen").classList.add("hidden");
-$("notifScreen").classList.remove("hidden");
-loadNotifs();
-}catch(e){$("msg").innerText="❌ Wrong phone or password";$("loginBtn").innerText="View Notifications";}};
+$("adminScreen").classList.remove("hidden");
+loadAll();
+}catch(e){$("msg").innerText="❌ Wrong phone or password";$("loginBtn").innerText="Login as Admin";}};
 </script></body></html>
