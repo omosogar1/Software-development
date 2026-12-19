@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelly Bank Admin</title><script src="https://cdn.tailwindcss.com"></script>
-<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,select{outline:none}button{cursor:pointer}</style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input{outline:none}button{cursor:pointer}</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
 
@@ -58,10 +58,11 @@
 <button id="freezeBtn" onclick="adminFreeze()" class="w-full mt-3 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Freeze Card</button>
 
 <h4 class="font-extrabold mt-7">⬆️ Change Tier</h4>
+<p class="text-sm text-gray-500 mt-1">Current tier dey for User Details above. Click new tier:</p>
 <div class="flex gap-3 mt-3">
-<select id="adminTier" class="flex-1 px-5 py-4 rounded-2xl bg-white">
-<option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
-<button onclick="adminTier()" class="px-6 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Update Tier</button></div>
+<button onclick="setTier(1)" class="flex-1 py-4 rounded-full bg-white font-extrabold">Tier 1</button>
+<button onclick="setTier(2)" class="flex-1 py-4 rounded-full bg-white font-extrabold">Tier 2</button>
+<button onclick="setTier(3)" class="flex-1 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Tier 3</button></div>
 <p id="actionMsg" class="text-center text-sm mt-4 font-bold"></p></div>
 
 <h3 class="font-extrabold mt-6">🧾 Transactions</h3>
@@ -123,7 +124,6 @@ ${row("Electricity Bill",u.electricityVerified?"✅ Verified":"❌ Not verified"
 ${row("Transfer PIN",u.transferPin?"✅ Set":"❌ Not set")}
 ${row("Card Status",u.cardFrozen?"❄️ Frozen":"✅ Active")}`;
 $("freezeBtn").innerText=u.cardFrozen?"✅ Unfreeze Card":"❄️ Freeze Card";
-$("adminTier").value=String(u.tier||1);
 $("actionMsg").innerText="";
 $("detailTx").innerHTML="<p class='text-center py-6'>⏳ Loading transactions...</p>";
 $("userDetail").scrollIntoView({behavior:"smooth"});
@@ -156,9 +156,8 @@ const u=selectedUser();if(!u)return;
 if(!confirm((u.cardFrozen?"Unfreeze ":"Freeze ")+u.fullName+" card?"))return;
 await updateDoc(doc(db,"users",u.id),{cardFrozen:!u.cardFrozen});
 await refreshSelected(u.cardFrozen?"✅ Card unfrozen":"❄️ Card frozen");};
-window.adminTier=async()=>{
+window.setTier=async tier=>{
 const u=selectedUser();if(!u)return;
-const tier=Number($("adminTier").value);
 if(!confirm("Change "+u.fullName+" to Tier "+tier+"?"))return;
 await updateDoc(doc(db,"users",u.id),{tier,dailyLimit:DAILY[tier]});
 await refreshSelected("✅ Tier updated to Tier "+tier);};
