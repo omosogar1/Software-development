@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelly Bank Notifications</title><script src="https://cdn.tailwindcss.com"></script>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input{outline:none}button{cursor:pointer}</style>
+</head>
+<body class="bg-[#f2f3f5] text-black min-h-screen">
+
+<div id="loginScreen" class="w-full max-w-[420px] mx-auto pt-14 px-4">
+<div class="flex flex-col items-center mb-6">
+<div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4 text-3xl">🔔</div>
+<h1 class="text-3xl font-extrabold">Notifications</h1>
+<p class="text-sm text-gray-500 mt-1">Login with your Kelly Bank phone and password</p></div>
+<div class="space-y-4">
+<input id="phone" type="tel" placeholder="Phone Number" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<input id="password" type="password" placeholder="Password" class="w-full px-5 py-4 rounded-2xl bg-white border">
+<button id="loginBtn" class="w-full py-4 rounded-2xl bg-black text-[#FFD700] font-extrabold">View Notifications</button>
+<a href="index.html" class="block text-center text-sm font-bold text-[#B8860B]">‹ Back to Kelly Bank</a></div>
+<p id="msg" class="text-center text-sm mt-4 font-bold"></p></div>
+
+<div id="notifScreen" class="hidden w-full max-w-[700px] mx-auto px-3 pb-16">
+<div class="flex justify-between items-center py-5">
+<div><h1 class="text-2xl font-extrabold">🔔 Notifications</h1>
+<p class="text-sm text-gray-500">Welcome, <b id="userName">CEO</b></p></div>
+<div class="flex gap-2">
+<button onclick="loadNotifs()" class="px-4 py-2 rounded-full bg-[#FFD700] font-extrabold text-sm">↻ Refresh</button>
+<a href="index.html" class="px-4 py-2 rounded-full bg-white font-extrabold text-sm">Home</a></div></div>
+<p id="count" class="text-sm text-gray-500 font-semibold"></p>
+<div id="notifList"></div>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,updateDoc,collection,getDocs,query,orderBy}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyA0yAeuE4OIUmlSRdARoZxaTSqm3wCZoCA",authDomain:"kelly-bank-36766.firebaseapp.com",projectId:"kelly-bank-36766",storageBucket:"kelly-bank-36766.firebasestorage.app",messagingSenderId:"1061320354015",appId:"1:1061320354015:web:14cd22d40103f11f80e16a",measurementId:"G-33GZ8WM19N"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let uid=null;
+const $=id=>document.getElementById(id);
+window.loadNotifs=async()=>{
+$("notifList").innerHTML="<p class='text-center py-10'>⏳ Loading...</p>";
+const snap=await getDocs(query(collection(db,"users",uid,"notifications"),orderBy("createdAt","desc")));
+const list=snap.docs.map(d=>({id:d.id,...d.data()}));
+const unread=list.filter(n=>!n.read).length;
+$("count").innerText=list.length+" notification(s) • "+unread+" unread";
+$("notifList").innerHTML=list.length?list.map(n=>`
+<div class="${n.read?"bg-white":"bg-[#fff8d6] border-2 border-[#FFD700]"} rounded-3xl p-5 mt-3">
+<div class="flex justify-between gap-3"><b>${n.title}</b>
+${n.read?"<span class='text-xs text-gray-400 font-bold'>READ</span>":"<span class='text-xs bg-red-500 text-white px-2 py-1 rounded-full font-extrabold'>NEW</span>"}</div>
+<p class="text-sm text-gray-600 mt-2">${n.message}</p>
+<p class="text-xs text-gray-400 mt-3">${new Date(n.createdAt).toLocaleString()}</p></div>`).join('')
+:"<p class='text-center py-10 text-gray-500'>No notifications yet</p>";
+for(const n of list.filter(x=>!x.read)){
+await updateDoc(doc(db,"users",uid,"notifications",n.id),{read:true});}};
+$("loginBtn").onclick=async()=>{
+const phone=$("phone").value.trim(),password=$("password").value;
+if(!phone||!password)return $("msg").innerText="⚠️ Enter phone and password";
+$("loginBtn").innerText="Logging in...";
+try{
+const email=phone.replace(/[^0-9]/g,'')+"@kellybank.com";
+const cred=await signInWithEmailAndPassword(auth,email,password);
+uid=cred.user.uid;
+const snap=await getDoc(doc(db,"users",uid));
+$("userName").innerText=snap.data()?.fullName||"User";
+$("loginScreen").classList.add("hidden");
+$("notifScreen").classList.remove("hidden");
+loadNotifs();
+}catch(e){$("msg").innerText="❌ Wrong phone or password";$("loginBtn").innerText="View Notifications";}};
+</script></body></html>
