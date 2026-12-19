@@ -5,7 +5,6 @@
 <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');body{font-family:Inter,sans-serif}input,textarea{outline:none}button{cursor:pointer}</style>
 </head>
 <body class="bg-[#f2f3f5] text-black min-h-screen">
-
 <div id="loginScreen" class="w-full max-w-[420px] mx-auto pt-14 px-4">
 <div class="flex flex-col items-center mb-6">
 <div class="w-20 h-20 rounded-full border-2 border-[#FFD700] flex items-center justify-center bg-black mb-4"><div class="text-center"><div class="text-2xl">👑</div><div class="text-[7px] text-[#FFD700] font-bold">KELLY ADMIN</div></div></div>
@@ -55,42 +54,34 @@
 <h2 class="font-extrabold text-lg">👤 User Details</h2>
 <button onclick="closeDetail()" class="px-4 py-2 rounded-full bg-[#f2f3f5] font-extrabold text-sm">Close ✕</button></div>
 <div id="detailBody"></div>
-
 <div class="bg-[#fff8d6] border-2 border-[#FFD700] rounded-3xl mt-6 p-5">
 <h3 class="font-extrabold text-lg">👑 Admin Powers</h3>
-
 <h4 class="font-extrabold mt-5">💰 Credit / Debit User</h4>
 <input id="adminAmount" type="number" placeholder="Amount ₦ e.g 5000" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
 <input id="adminReason" placeholder="Reason e.g Bonus, Correction, Refund" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
 <div class="grid grid-cols-2 gap-3 mt-3">
 <button onclick="adminMoney('credit')" class="py-4 rounded-full bg-green-600 text-white font-extrabold">↓ Credit User</button>
 <button onclick="adminMoney('debit')" class="py-4 rounded-full bg-red-500 text-white font-extrabold">↑ Debit User</button></div>
-
 <h4 class="font-extrabold mt-7">🔔 Send Notification to This User</h4>
 <input id="notifTitle" placeholder="Title e.g Welcome Bonus" class="w-full px-5 py-4 rounded-2xl bg-white mt-3">
 <textarea id="notifMessage" placeholder="Message..." class="w-full px-5 py-4 rounded-2xl bg-white mt-3" rows="3"></textarea>
 <button onclick="sendNotif()" class="w-full mt-3 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">🔔 Send Notification</button>
-
 <h4 class="font-extrabold mt-7">💳 Card Control</h4>
 <button id="freezeBtn" onclick="adminFreeze()" class="w-full mt-3 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Freeze Card</button>
-
 <h4 class="font-extrabold mt-7">🔐 Transfer PIN</h4>
 <button onclick="resetPin()" class="w-full mt-3 py-4 rounded-full bg-red-500 text-white font-extrabold">Reset User Transfer PIN</button>
-
 <h4 class="font-extrabold mt-7">⬆️ Change Tier</h4>
 <div class="flex gap-3 mt-3">
 <button onclick="setTier(1)" class="flex-1 py-4 rounded-full bg-white font-extrabold">Tier 1</button>
 <button onclick="setTier(2)" class="flex-1 py-4 rounded-full bg-white font-extrabold">Tier 2</button>
 <button onclick="setTier(3)" class="flex-1 py-4 rounded-full bg-black text-[#FFD700] font-extrabold">Tier 3</button></div>
 <p id="actionMsg" class="text-center text-sm mt-4 font-bold"></p></div>
-
 <h3 class="font-extrabold mt-6">🧾 Transactions</h3>
 <div id="detailTx"></div></div>
 
 <div class="bg-white rounded-3xl mt-5 p-5">
 <h2 class="font-extrabold text-lg">🧾 All Transactions - Whole Bank</h2>
 <div id="allTx"><p class="text-center py-6 text-gray-500">Loading...</p></div></div>
-
 <p id="adminMsg" class="text-center text-sm mt-4 font-bold"></p>
 </div>
 
@@ -200,9 +191,8 @@ await updateDoc(doc(db,"users",u.id),{tier,dailyLimit:DAILY[tier]});
 await refreshSelected("✅ Tier updated to Tier "+tier);};
 window.loadLoans=async()=>{
 try{
-const snap=await getDocs(query(collection(db,"loanRequests"),orderBy("createdAt","desc")));
-const loans=snap.docs.map(d=>({id:d.id,...d.data()}));
-const pending=loans.filter(l=>l.status==="pending");
+const snap=await getDocs(collection(db,"loanRequests"));
+const loans=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.createdAt-a.createdAt);
 $("loanList").innerHTML=loans.length?loans.slice(0,20).map(l=>`
 <div class="bg-[#f8f8f8] p-4 rounded-2xl mt-3">
 <div class="flex justify-between gap-3"><div><b>${l.fullName||"User"}</b>
@@ -212,7 +202,7 @@ $("loanList").innerHTML=loans.length?loans.slice(0,20).map(l=>`
 ${l.status==="pending"?`<div class="grid grid-cols-2 gap-3 mt-3">
 <button onclick="decideLoan('${l.id}',true)" class="py-3 rounded-full bg-green-600 text-white font-extrabold">✅ Approve</button>
 <button onclick="decideLoan('${l.id}',false)" class="py-3 rounded-full bg-red-500 text-white font-extrabold">❌ Reject</button></div>`:""}
-</div>`).join(''):"<p class='text-center py-6 text-gray-500'>No loan requests yet. "+pending.length+" pending.</p>";
+</div>`).join(''):"<p class='text-center py-6 text-gray-500'>No loan requests yet</p>";
 }catch(e){$("loanList").innerHTML="<p class='text-center py-6 text-gray-500'>No loan requests yet</p>";}};
 window.decideLoan=async(id,approve)=>{
 const ref=doc(db,"loanRequests",id);
@@ -230,13 +220,14 @@ read:false,createdAt:Date.now()});
 await loadAll();alert(approve?"✅ Loan approved":"❌ Loan rejected");};
 window.loadAllTx=async()=>{
 try{
-const snap=await getDocs(query(collectionGroup(db,"transactions"),orderBy("createdAt","desc")));
-const tx=snap.docs.slice(0,50).map(d=>{
+const snap=await getDocs(collectionGroup(db,"transactions"));
+const tx=snap.docs.map(d=>{
 const uid=d.ref.parent.parent.id;
 const u=users.find(x=>x.id===uid);
-return{...d.data(),name:u?u.fullName:"Unknown User"};});
+return{...d.data(),name:u?u.fullName:"Unknown User"};})
+.sort((a,b)=>b.createdAt-a.createdAt).slice(0,50);
 $("allTx").innerHTML=tx.length?tx.map(t=>txHtml(t,t.name)).join(''):"<p class='text-center py-6 text-gray-500'>No transactions yet</p>";
-}catch(e){$("allTx").innerHTML="<p class='text-center py-6 text-red-500'>⚠️ All Transactions need Firestore index. Screenshot this error give CEO assistant.</p>";}};
+}catch(e){$("allTx").innerHTML="<p class='text-center py-6 text-red-500'>⚠️ Error loading transactions: "+e.message+"</p>";}};
 $("loginBtn").onclick=async()=>{
 const phone=$("phone").value.trim(),password=$("password").value;
 if(!phone||!password)return $("msg").innerText="⚠️ Enter phone and password";
